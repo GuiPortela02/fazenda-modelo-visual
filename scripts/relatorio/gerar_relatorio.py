@@ -184,17 +184,18 @@ def slicer_safra(pagina):
         "query": {"queryState": {"Values": {"projections": [proj(col("dCalendario", "AnoSafra"))]}},
                   "sortDefinition": {"sort": [{"field": col("dCalendario", "AnoSafra"), "direction": "Descending"}]}},
         "objects": {
-            "data": [{"properties": {"mode": lit("Dropdown")}}],
+            "data": [{"properties": {"mode": lit("Basic")}}],
+            "items": [{"properties": {"background": {"solid": {"color": lit("#102B20")}}, "outline": lit("Frame"), "outlineColor": {"solid": {"color": lit("#1F4A38")}}, "outlineWeight": num(1)}}],
             "selection": [{"properties": {"singleSelect": lit(True), "strictSingleSelect": lit(True),
                                           "selectAllCheckboxEnabled": lit(False)}}],
             "header": [{"properties": {"show": lit(True), "text": lit("Safra")}}],
-            "general": [{"properties": {"filter": {"filter": filtro_in("x", "dCalendario", "AnoSafra", [SAFRA_PADRAO])["filter"]}}}],
+            "general": [{"properties": {"orientation": lit(1), "filter": {"filter": filtro_in("x", "dCalendario", "AnoSafra", [SAFRA_PADRAO])["filter"]}}}],
         },
         "visualContainerObjects": container(),
         "syncGroup": {"groupName": "AnoSafra", "fieldChanges": True, "filterChanges": True},
         "drillFilterOtherVisuals": True,
     }
-    return pagina.add("slicer_safra", W - M - 200, 8, 200, 72, vis)
+    return pagina.add("slicer_safra", W - M - 300, 8, 300, 72, vis)
 
 
 def cabecalho(pagina):
@@ -258,11 +259,14 @@ def grafico(tipo, categoria, medidas, titulo, subtitulo=None, ordenar=None, desc
     objs["valueAxis"] = [{"properties": va}]
     if objetos:
         objs.update(objetos)
+    vco = container(titulo, subtitulo)
+    if sem_dica:
+        vco["visualTooltip"] = [{"properties": {"show": lit(False)}}]
     return {
         "visualType": tipo,
         "query": q,
         "objects": objs,
-        "visualContainerObjects": container(titulo, subtitulo),
+        "visualContainerObjects": vco,
         "drillFilterOtherVisuals": True,
     }
 
@@ -287,7 +291,7 @@ def dispersao(detalhe, x, y, titulo, subtitulo=None, cor_pontos=VERDE_MEDIO):
     }
 
 
-def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=True, sinal=(), compacta=False, img_w=None):
+def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=True, sinal=(), compacta=False, img_w=None, sem_dica=False):
     """tipo = tableEx (tabela) ou pivotTable (matriz). sinal = medidas com cor por sinal."""
     if tipo == "pivotTable":
         qs = {"Rows": {"projections": [proj(c, n) for c, n in linhas]},
@@ -692,7 +696,7 @@ def pagina5():
          ("SVG Alerta sem lançamento", "Alerta")],
         "Insumos por categoria",
         "Sem lançamento: compra que chegou ao ERP com valor nulo (exceção separada na F2).",
-        ordenar=med("Insumos comprados R$"), compacta=True, img_w=90))
+        ordenar=med("Insumos comprados R$"), compacta=True, img_w=90, sem_dica=True))
     x3 = M + w1 + GAP
     p.add("efeito_preco_insumo", x3, y2, W - M - x3, h2, deneb(
         [(col("dInsumo", "descricao"), "ins"), (med("Efeito preço insumos R$"), "d")],

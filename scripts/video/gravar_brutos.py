@@ -7,7 +7,7 @@ try: ctypes.windll.shcore.SetProcessDpiAwareness(2)
 except Exception: pass
 X0, Y0, W, H = 58, 174, 2048, 1152          # area do relatorio na tela (16:9)
 TAB = {1: 236, 2: 400, 3: 568, 4: 720, 5: 886}; TABY = 1350
-SAFRA = (1920, 262); OPT = {"26/27": (1820, 310), "25/26": (1820, 358), "24/25": (1820, 405)}
+OPT = {"26/27": (1716, 256), "25/26": (1844, 256), "24/25": (1970, 256)}   # botoes (blocos) do slicer de safra
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "v3-videos", "brutos"))
 FF = (glob.glob(os.path.expanduser("~/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg*/ffmpeg*/bin/ffmpeg.exe")) or ["ffmpeg"])[0]
 
@@ -22,7 +22,7 @@ def clk(x, y, d=0.6):
 def drag(a, b, d=1.2):
     mv(*a, 0.6); time.sleep(0.2); u.mouse_event(2, 0, 0, 0, 0); time.sleep(0.15); mv(*b, d); time.sleep(0.2); u.mouse_event(4, 0, 0, 0, 0)
 def troca(de, para):
-    clk(*SAFRA); time.sleep(0.6); clk(*OPT[para], 0.5); time.sleep(1.4)
+    clk(*OPT[para], 0.8); time.sleep(2.0)
 
 def hov(x, y, d=0.8, w=0.9): mv(x, y, d); time.sleep(w)       # passa o mouse e espera o tooltip
 
