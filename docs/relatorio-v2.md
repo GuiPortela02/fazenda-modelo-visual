@@ -31,3 +31,9 @@ Com o Power BI Desktop fechado: `python scripts/relatorio/gerar_relatorio.py`. O
 - Os visuais Deneb e HTML Content vêm do AppSource: o Desktop os carrega, mas quem abrir o arquivo precisa de internet na primeira vez (ou os visuais instalados).
 - O visual de HTML mostra uma barra de rolagem fina quando o conteúdo passa da altura do contêiner.
 - A conferência automática (`conferir_relatorio.py`) lê as medidas dos visuais Deneb e das tabelas; as faixas HTML foram conferidas pelos números impressos (111,41 / 111,69 / −0,28 Mi, 202,8 mil, −2,49 / +1,11 Mi, −0,28 R$/l).
+
+## Acabamento visual (rodada 2)
+
+- Números do Deneb em pt-BR (milhar com ponto, decimal com vírgula) por expressão Vega, em eixos, rótulos e dicas.
+- Textos descritivos do dado com acento (o gerador acentua só descrições, nunca códigos, valores ou nomes de cultura). O modelo agora lê `C:\FazendaModeloVisual\data\raw` (atalho para esta pasta).
+- P1: faixa sem rolagem e barra Total na cascata. P2: barra SVG em escala fixa de ±5%. P3: gráfico de cultura em Deneb, tabela de talhões sem rolagem horizontal, cores da dispersão com legenda. P4: tabela compacta que cabe inteira. P5: medidor com escala de R$ 0,50 em R$ 0,50 e marca ANP sobre a barra.

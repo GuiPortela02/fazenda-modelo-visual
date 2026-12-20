@@ -1,12 +1,12 @@
 cod_insumo;descricao;categoria;unidade;cod_conta
 INS001;Semente de soja;Sementes;kg;1.01.001
-INS002;Semente de milho hibrido (saco 60 mil sementes);Sementes;saco;1.01.002
+INS002;Semente de milho híbrido (saco 60 mil sementes);Sementes;saco;1.01.002
 INS003;Tratamento de sementes e inoculante - soja;Sementes;dose;1.01.003
 INS004;Tratamento de sementes - milho;Sementes;dose;1.01.003
 INS010;Fosfatado MAP;Fertilizantes;kg;1.02.001
-INS011;Cloreto de potassio (KCl);Fertilizantes;kg;1.02.002
+INS011;Cloreto de potássio (KCl);Fertilizantes;kg;1.02.002
 INS012;Ureia;Fertilizantes;kg;1.02.003
-INS013;Calcario dolomitico;Corretivos;t;1.02.004
+INS013;Calcário dolomítico;Corretivos;t;1.02.004
 INS014;Micronutrientes e foliar;Fertilizantes;l;1.02.005
 INS020;Herbicida glifosato;Defensivos;l;1.03.001
 INS021;Herbicida pos-emergente (soja);Defensivos;l;1.03.001
@@ -15,5 +15,5 @@ INS023;Herbicida atrazina (milho);Defensivos;l;1.03.001
 INS030;Fungicida carboxamida + triazol;Defensivos;l;1.03.002
 INS031;Fungicida multissitio;Defensivos;l;1.03.002
 INS040;Inseticida / acaricida;Defensivos;l;1.03.003
-INS041;Inseticida biologico;Defensivos;l;1.03.003
-INS050;Adjuvante / oleo mineral;Defensivos;l;1.03.004
+INS041;Inseticida biológico;Defensivos;l;1.03.003
+INS050;Adjuvante / óleo mineral;Defensivos;l;1.03.004

@@ -13,6 +13,7 @@ Gabaritos (para conferir a limpeza) em docs/gabarito/.
 
 Uso:  python gerar_dados.py
 """
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -773,7 +774,41 @@ A_OUT = pd.DataFrame({
 # ----------------------------------------------------------------------------------------------
 # 9. ESCRITA
 # ----------------------------------------------------------------------------------------------
+# Acentos so nos textos descritivos exibidos no relatorio (codigos, valores e nomes de cultura nao mudam).
+_ACENTOS = {
+    "Tecnicas": "Técnicas", "tecnicas": "técnicas", "tecnicos": "técnicos", "tecnica": "técnica", "tecnico": "técnico",
+    "Tres": "Três", "Ipe": "Ipê", "Sao": "São", "Jose": "José", "Mao": "Mão", "Servicos": "Serviços", "Servico": "Serviço",
+    "servicos": "serviços", "agricolas": "agrícolas", "agronomicos": "agronômicos", "agronomica": "agronômica",
+    "Assistencia": "Assistência", "Combustiveis": "Combustíveis", "Maquinas": "Máquinas", "Administracao": "Administração",
+    "Producao": "Produção", "Adubacao": "Adubação", "adubacao": "adubação", "Aplicacao": "Aplicação", "Manutencao": "Manutenção",
+    "Dessecacao": "Dessecação", "Pulverizacao": "Pulverização", "Alimentacao": "Alimentação", "Comunicacao": "Comunicação",
+    "Beneficios": "Benefícios", "Salarios": "Salários", "Pecas": "Peças", "Analises": "Análises", "Area": "Área",
+    "Calcario": "Calcário", "potassio": "potássio", "hibrido": "híbrido", "biologico": "biológico", "dolomitico": "dolomítico",
+    "Agencia": "Agência", "Contabil": "Contábil", "Escritorio": "Escritório", "Orgaos": "Órgãos", "Propria": "Própria",
+    "Genetica": "Genética", "Nutricao": "Nutrição", "Laboratorio": "Laboratório", "Comercio": "Comércio", "Cuiaba": "Cuiabá",
+    "Armazens": "Armazéns", "Concessionaria": "Concessionária", "Tributos": "Tributos", "Impostos": "Impostos",
+    "licencas": "licenças", "juridico": "jurídico", "Arrendamento": "Arrendamento", "Oleo": "Óleo", "oleo": "óleo",
+    "oleos": "óleos", "Analitica": "Analítica", "Sintetica": "Sintética", "Fosfatado": "Fosfatado", "Energia": "Energia",
+    "Frota": "Frota", "Textura": "Textura", "Mecanica": "Mecânica", "mecanica": "mecânica", "Eletrica": "Elétrica",
+    "eletrica": "elétrica", "Aerea": "Aérea", "aerea": "aérea", "armazenagem": "armazenagem", "estimativa": "estimativa",
+    "Seguradora": "Seguradora", "Safristas": "Safristas", "Despesas": "Despesas", "Combustivel": "Combustível",
+}
+_COLS_ACENTO = {"descricao", "grupo", "criterio_rateio", "nome_fazenda", "municipio", "categoria"}
+_SEM_ACENTO = {"cadastro_culturas.csv"}  # nomes de cultura sao chave de ligacao com a producao
+
+
+def _acentua(v):
+    if not isinstance(v, str):
+        return v
+    return re.sub(r"[A-Za-z]+", lambda m: _ACENTOS.get(m.group(0), m.group(0)), v)
+
+
 def csv(df, nome):
+    if nome not in _SEM_ACENTO:
+        df = df.copy()
+        for c in df.columns:
+            if c in _COLS_ACENTO:
+                df[c] = df[c].map(_acentua)
     df.to_csv(RAW / nome, sep=";", index=False, encoding="utf-8", lineterminator="\r\n")
 
 

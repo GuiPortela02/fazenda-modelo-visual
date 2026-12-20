@@ -3,10 +3,10 @@
   "name": "p4_preco_quantidade_efeitos_categoria",
   "position": {
     "x": 24,
-    "y": 270,
+    "y": 258,
     "z": 5000,
-    "height": 410,
-    "width": 480,
+    "height": 422,
+    "width": 390,
     "tabOrder": 5000
   },
   "visual": {
@@ -71,7 +71,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"transform\":[{\"calculate\":\"datum.ep / 1000\",\"as\":\"Preço\"},{\"calculate\":\"datum.eq / 1000\",\"as\":\"Dose\"},{\"calculate\":\"min(datum[''Preço''], datum[''Dose''])\",\"as\":\"lo\"},{\"calculate\":\"max(datum[''Preço''], datum[''Dose''])\",\"as\":\"hi\"},{\"fold\":[\"Preço\",\"Dose\"],\"as\":[\"efeito\",\"val\"]}],\"encoding\":{\"y\":{\"field\":\"cat\",\"type\":\"nominal\",\"sort\":{\"field\":\"hi\",\"op\":\"max\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"domain\":false,\"ticks\":false,\"labelLimit\":150}}},\"layer\":[{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeWidth\":3},\"encoding\":{\"x\":{\"field\":\"lo\",\"type\":\"quantitative\",\"axis\":{\"title\":\"R$ mil (direita: aumentou o custo)\",\"format\":\",.0f\"}},\"x2\":{\"field\":\"hi\"}}},{\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":150,\"opacity\":1},\"encoding\":{\"x\":{\"field\":\"val\",\"type\":\"quantitative\"},\"color\":{\"field\":\"efeito\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Preço\",\"Dose\"],\"range\":[\"#F5B83D\",\"#3DDC97\"]},\"legend\":{\"orient\":\"top\",\"title\":null}},\"tooltip\":[{\"field\":\"cat\",\"title\":\"Categoria\"},{\"field\":\"efeito\"},{\"field\":\"val\",\"format\":\",.0f\",\"title\":\"R$ mil\"}]}},{\"mark\":{\"type\":\"rule\",\"color\":\"#8FA89A\"},\"encoding\":{\"x\":{\"datum\":0}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
+                  "Value": "'{\"transform\":[{\"calculate\":\"datum.ep / 1000\",\"as\":\"Preço\"},{\"calculate\":\"datum.eq / 1000\",\"as\":\"Dose\"},{\"calculate\":\"min(datum[''Preço''], datum[''Dose''])\",\"as\":\"lo\"},{\"calculate\":\"max(datum[''Preço''], datum[''Dose''])\",\"as\":\"hi\"},{\"fold\":[\"Preço\",\"Dose\"],\"as\":[\"efeito\",\"val\"]},{\"calculate\":\"replace(replace(replace(format(datum.val,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"as\":\"vt\"}],\"encoding\":{\"y\":{\"field\":\"cat\",\"type\":\"nominal\",\"sort\":{\"field\":\"hi\",\"op\":\"max\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"domain\":false,\"ticks\":false,\"labelLimit\":150}}},\"layer\":[{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeWidth\":3},\"encoding\":{\"x\":{\"field\":\"lo\",\"type\":\"quantitative\",\"scale\":{\"padding\":10},\"axis\":{\"title\":\"R$ mil\",\"labelExpr\":\"replace(replace(replace(format(datum.value,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\"}},\"x2\":{\"field\":\"hi\"}}},{\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":150,\"opacity\":1},\"encoding\":{\"x\":{\"field\":\"val\",\"type\":\"quantitative\"},\"color\":{\"field\":\"efeito\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Preço\",\"Dose\"],\"range\":[\"#F5B83D\",\"#3DDC97\"]},\"legend\":{\"orient\":\"top\",\"title\":null}},\"tooltip\":[{\"field\":\"cat\",\"title\":\"Categoria\"},{\"field\":\"efeito\"},{\"field\":\"vt\",\"title\":\"R$ mil\"}]}},{\"mark\":{\"type\":\"rule\",\"color\":\"#8FA89A\"},\"encoding\":{\"x\":{\"datum\":0}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
             },
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efeito preço (ouro) e efeito dose (verde) por categoria, em R$ mil'"
+                  "Value": "'Preço (ouro) x dose (verde) por categoria, R$ mil'"
                 }
               }
             }
@@ -162,7 +162,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto mais longe um ponto do zero, mais pesou. Direita: aumentou o custo. Esquerda: reduziu.'"
+                  "Value": "'Direita do zero: aumentou o custo. Esquerda: reduziu.'"
                 }
               }
             }

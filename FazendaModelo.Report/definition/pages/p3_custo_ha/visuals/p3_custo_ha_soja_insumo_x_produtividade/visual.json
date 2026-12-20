@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p3_custo_ha_soja_insumo_x_produtividade",
   "position": {
-    "x": 680,
+    "x": 760,
     "y": 426,
     "z": 9000,
     "height": 254,
-    "width": 576,
+    "width": 496,
     "tabOrder": 9000
   },
   "visual": {
@@ -71,7 +71,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"transform\":[{\"joinaggregate\":[{\"op\":\"mean\",\"field\":\"ins\",\"as\":\"mx\"},{\"op\":\"mean\",\"field\":\"prod\",\"as\":\"my\"}]}],\"layer\":[{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeDash\":[4,4]},\"encoding\":{\"x\":{\"field\":\"mx\",\"type\":\"quantitative\"}}},{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeDash\":[4,4]},\"encoding\":{\"y\":{\"field\":\"my\",\"type\":\"quantitative\"}}},{\"params\":[{\"name\":\"pincel\",\"select\":{\"type\":\"interval\"}}],\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":70},\"encoding\":{\"x\":{\"field\":\"ins\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"Insumos (R$/ha)\",\"format\":\",.0f\"}},\"y\":{\"field\":\"prod\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"Produtividade (sc/ha)\",\"format\":\".0f\"}},\"color\":{\"condition\":[{\"test\":\"datum.ins >= datum.mx && datum.prod >= datum.my\",\"value\":\"#3DDC97\"},{\"test\":\"datum.ins >= datum.mx && datum.prod < datum.my\",\"value\":\"#F06449\"}],\"value\":\"#F5B83D\"},\"opacity\":{\"condition\":{\"param\":\"pincel\",\"value\":0.95},\"value\":0.45},\"tooltip\":[{\"field\":\"tal\",\"title\":\"Talhão\"},{\"field\":\"ins\",\"format\":\",.0f\",\"title\":\"Insumos (R$/ha)\"},{\"field\":\"prod\",\"format\":\".1f\",\"title\":\"sc/ha\"}]}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
+                  "Value": "'{\"transform\":[{\"joinaggregate\":[{\"op\":\"mean\",\"field\":\"ins\",\"as\":\"mx\"},{\"op\":\"mean\",\"field\":\"prod\",\"as\":\"my\"}]},{\"calculate\":\"datum.ins >= datum.mx ? (datum.prod >= datum.my ? ''Mais insumo, rende mais'' : ''Mais insumo, rende menos'') : ''Menos insumo que a média''\",\"as\":\"grp\"},{\"calculate\":\"replace(replace(replace(format(datum.ins,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"as\":\"inst\"},{\"calculate\":\"replace(replace(replace(format(datum.prod,''.1f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"as\":\"prodt\"}],\"layer\":[{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeDash\":[4,4]},\"encoding\":{\"x\":{\"field\":\"mx\",\"type\":\"quantitative\"}}},{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeDash\":[4,4]},\"encoding\":{\"y\":{\"field\":\"my\",\"type\":\"quantitative\"}}},{\"params\":[{\"name\":\"pincel\",\"select\":{\"type\":\"interval\"}}],\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":70},\"encoding\":{\"x\":{\"field\":\"ins\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"Insumos (R$/ha)\",\"labelExpr\":\"replace(replace(replace(format(datum.value,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\"}},\"y\":{\"field\":\"prod\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"Produtividade (sc/ha)\",\"labelExpr\":\"replace(replace(replace(format(datum.value,''.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\"}},\"color\":{\"field\":\"grp\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Mais insumo, rende mais\",\"Mais insumo, rende menos\",\"Menos insumo que a média\"],\"range\":[\"#3DDC97\",\"#F06449\",\"#F5B83D\"]},\"legend\":{\"orient\":\"top\",\"title\":null,\"labelFontSize\":10,\"symbolType\":\"circle\"}},\"opacity\":{\"condition\":{\"param\":\"pincel\",\"value\":0.95},\"value\":0.45},\"tooltip\":[{\"field\":\"tal\",\"title\":\"Talhão\"},{\"field\":\"inst\",\"title\":\"Insumos (R$/ha)\"},{\"field\":\"prodt\",\"title\":\"sc/ha\"}]}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
             },
@@ -162,7 +162,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Um ponto por talhão. Verde: gasta acima da média e rende acima. Vermelho: gasta acima e rende abaixo.'"
+                  "Value": "'Um ponto por talhão. Linhas tracejadas: média dos talhões.'"
                 }
               }
             }

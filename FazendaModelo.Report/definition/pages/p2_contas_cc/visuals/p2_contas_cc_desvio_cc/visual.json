@@ -3,9 +3,9 @@
   "name": "p2_contas_cc_desvio_cc",
   "position": {
     "x": 800,
-    "y": 212,
+    "y": 226,
     "z": 7000,
-    "height": 468,
+    "height": 454,
     "width": 456,
     "tabOrder": 7000
   },
@@ -56,7 +56,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"transform\":[{\"calculate\":\"datum[''d''] / 1000\",\"as\":\"v\"}],\"encoding\":{\"y\":{\"field\":\"cc\",\"type\":\"nominal\",\"sort\":{\"field\":\"v\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"labelLimit\":220,\"domain\":false,\"ticks\":false}}},\"layer\":[{\"mark\":{\"type\":\"bar\",\"cornerRadius\":2,\"height\":{\"band\":0.62}},\"encoding\":{\"x\":{\"field\":\"v\",\"type\":\"quantitative\",\"axis\":{\"title\":null,\"format\":\",.0f\",\"grid\":true}},\"color\":{\"condition\":{\"test\":\"datum.v > 0\",\"value\":\"#F06449\"},\"value\":\"#3DDC97\"},\"tooltip\":[{\"field\":\"cc\"},{\"field\":\"v\",\"format\":\",.0f\",\"title\":\"R$ mil\"}]}},{\"mark\":{\"type\":\"text\",\"align\":{\"expr\":\"datum.v > 0 ? ''left'' : ''right''\"},\"dx\":{\"expr\":\"datum.v > 0 ? 4 : -4\"},\"fontSize\":10,\"color\":\"#E8F3EC\"},\"encoding\":{\"x\":{\"field\":\"v\",\"type\":\"quantitative\"},\"text\":{\"field\":\"v\",\"format\":\",.0f\"}}},{\"mark\":{\"type\":\"rule\",\"color\":\"#8FA89A\"},\"encoding\":{\"x\":{\"datum\":0}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
+                  "Value": "'{\"transform\":[{\"calculate\":\"datum[''d''] / 1000\",\"as\":\"v\"},{\"calculate\":\"replace(replace(replace(format(datum.v,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"as\":\"vt\"}],\"encoding\":{\"y\":{\"field\":\"cc\",\"type\":\"nominal\",\"sort\":{\"field\":\"v\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"labelLimit\":220,\"domain\":false,\"ticks\":false,\"labelPadding\":8}}},\"layer\":[{\"mark\":{\"type\":\"bar\",\"cornerRadius\":2,\"height\":{\"band\":0.62}},\"encoding\":{\"x\":{\"field\":\"v\",\"type\":\"quantitative\",\"scale\":{\"padding\":34},\"axis\":{\"title\":null,\"labelExpr\":\"replace(replace(replace(format(datum.value,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"grid\":true}},\"color\":{\"condition\":{\"test\":\"datum.v > 0\",\"value\":\"#F06449\"},\"value\":\"#3DDC97\"},\"tooltip\":[{\"field\":\"cc\"},{\"field\":\"vt\",\"title\":\"R$ mil\"}]}},{\"mark\":{\"type\":\"text\",\"align\":{\"expr\":\"datum.v > 0 ? ''left'' : ''right''\"},\"dx\":{\"expr\":\"datum.v > 0 ? 4 : -4\"},\"fontSize\":10,\"color\":\"#E8F3EC\"},\"encoding\":{\"x\":{\"field\":\"v\",\"type\":\"quantitative\"},\"text\":{\"field\":\"vt\"}}},{\"mark\":{\"type\":\"rule\",\"color\":\"#8FA89A\"},\"encoding\":{\"x\":{\"datum\":0}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
             },

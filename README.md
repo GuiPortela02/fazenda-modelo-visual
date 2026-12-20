@@ -62,11 +62,11 @@ Autor: Guilherme Portela. O preço do diesel (`data/raw/precos_diesel_anp.csv`) 
 ### Como trocar a pasta dos dados (`pPastaDados`)
 
 O caminho da pasta de dados fica em um único lugar, o parâmetro `pPastaDados`. Todas as consultas leem dele.
-O valor padrão e `C:\FazendaModelo\data\raw` (um caminho neutro, sem nome de usuário).
+O valor padrão e `C:\FazendaModeloVisual\data\raw` (um caminho neutro, sem nome de usuário).
 
 - **No Power BI:** Início > Transformar dados > Gerenciar parâmetros > `pPastaDados` > cole o caminho da pasta `data\raw` deste repositório > Fechar e aplicar.
 - **Ou, sem abrir o Power BI:** edite a primeira linha de `FazendaModelo.SemanticModel/definition/expressions.tmdl`.
-- **Atalho:** crie um link para o repositório no caminho padrão: `mklink /J C:\FazendaModelo "C:\caminho\do\repositorio"` (prompt de comando).
+- **Atalho:** crie um link para o repositório no caminho padrão: `mklink /J C:\FazendaModeloVisual "C:\caminho\do\repositorio"` (prompt de comando).
 
 Detalhes de cada consulta: [docs/power-query.md](docs/power-query.md).
 

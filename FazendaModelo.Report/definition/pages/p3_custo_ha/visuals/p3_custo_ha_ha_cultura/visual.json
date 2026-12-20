@@ -10,10 +10,10 @@
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -27,12 +27,9 @@
                 }
               },
               "queryRef": "dCultura.descricao",
-              "nativeQueryRef": "descricao"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "nativeQueryRef": "descricao",
+              "displayName": "cult"
+            },
             {
               "field": {
                 "Measure": {
@@ -46,7 +43,7 @@
               },
               "queryRef": "_Medidas.Realizado com rateio por ha",
               "nativeQueryRef": "Realizado com rateio por ha",
-              "displayName": "Realizado"
+              "displayName": "real"
             },
             {
               "field": {
@@ -61,133 +58,72 @@
               },
               "queryRef": "_Medidas.Orçado com rateio por ha",
               "nativeQueryRef": "Orçado com rateio por ha",
-              "displayName": "Orçado"
+              "displayName": "orc"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dCultura"
-                  }
-                },
-                "Property": "descricao"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": false
       }
     },
     "objects": {
-      "legend": [
+      "vega": [
         {
           "properties": {
-            "show": {
+            "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'{\"transform\":[{\"calculate\":\"replace(replace(replace(format(datum.real,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"as\":\"realt\"},{\"calculate\":\"replace(replace(replace(format(datum.orc,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"as\":\"orct\"},{\"fold\":[\"real\",\"orc\"],\"as\":[\"serie\",\"val\"]},{\"calculate\":\"datum.serie == ''real'' ? ''Realizado'' : ''Orçado''\",\"as\":\"nome\"},{\"calculate\":\"datum.serie == ''real'' ? datum.realt : datum.orct\",\"as\":\"vt\"}],\"encoding\":{\"x\":{\"field\":\"cult\",\"type\":\"nominal\",\"axis\":{\"title\":null,\"labelAngle\":0,\"labelLimit\":120,\"domain\":false,\"ticks\":false,\"labelPadding\":6}},\"xOffset\":{\"field\":\"nome\",\"type\":\"nominal\",\"sort\":[\"Realizado\",\"Orçado\"]},\"y\":{\"field\":\"val\",\"type\":\"quantitative\",\"scale\":{\"padding\":12},\"axis\":{\"title\":null,\"labelExpr\":\"replace(replace(replace(format(datum.value,'',.0f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\"}}},\"layer\":[{\"mark\":{\"type\":\"bar\",\"cornerRadius\":2},\"encoding\":{\"color\":{\"field\":\"nome\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Realizado\",\"Orçado\"],\"range\":[\"#3DDC97\",\"#F5B83D\"]},\"legend\":{\"orient\":\"top\",\"title\":null}},\"tooltip\":[{\"field\":\"cult\",\"title\":\"Cultura\"},{\"field\":\"nome\",\"title\":\"Série\"},{\"field\":\"vt\",\"title\":\"R$/ha\"}]}},{\"mark\":{\"type\":\"text\",\"dy\":-6,\"fontSize\":10,\"color\":\"#E8F3EC\"},\"encoding\":{\"text\":{\"field\":\"vt\"}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
             },
-            "labelPosition": {
+            "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "'{}'"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "provider": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "'vegaLite'"
                 }
               }
             },
-            "labelPrecision": {
+            "renderMode": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "'svg'"
                 }
               }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
+            },
+            "enableTooltips": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "enableContextMenu": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#3DDC97'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Realizado com rateio por ha"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F5B83D'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Orçado com rateio por ha"
           }
         }
       ]

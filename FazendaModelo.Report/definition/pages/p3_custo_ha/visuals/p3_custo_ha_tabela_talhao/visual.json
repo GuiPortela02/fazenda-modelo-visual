@@ -6,7 +6,7 @@
     "y": 426,
     "z": 8000,
     "height": 254,
-    "width": 640,
+    "width": 720,
     "tabOrder": 8000
   },
   "visual": {
@@ -44,36 +44,6 @@
               "queryRef": "dTalhao.cod_talhao",
               "nativeQueryRef": "cod_talhao",
               "displayName": "Talhão"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dCultura"
-                    }
-                  },
-                  "Property": "descricao"
-                }
-              },
-              "queryRef": "dCultura.descricao",
-              "nativeQueryRef": "descricao",
-              "displayName": "Cultura"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Área plantada (ha)"
-                }
-              },
-              "queryRef": "_Medidas.Área plantada (ha)",
-              "nativeQueryRef": "Área plantada (ha)",
-              "displayName": "Área"
             },
             {
               "field": {
@@ -134,21 +104,6 @@
               "queryRef": "_Medidas.SVG Diesel por ha (barra)",
               "nativeQueryRef": "SVG Diesel por ha (barra)",
               "displayName": "Diesel (barra)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Produtividade realizada (sc/ha)"
-                }
-              },
-              "queryRef": "_Medidas.Produtividade realizada (sc/ha)",
-              "nativeQueryRef": "Produtividade realizada (sc/ha)",
-              "displayName": "sc/ha"
             }
           ]
         }
@@ -172,7 +127,61 @@
         "isDefaultSort": false
       }
     },
-    "objects": {},
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "imageHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "imageWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {

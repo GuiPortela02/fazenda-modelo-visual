@@ -1,11 +1,11 @@
 cod_cc;descricao;cod_fazenda;cod_cultura;tipo_cc;criterio_rateio
 FZ01-SOJ;Fazenda Boa Vista - Soja;FZ01;SOJ;Produtivo;
 FZ01-MIL;Fazenda Boa Vista - Milho 2a safra;FZ01;MIL;Produtivo;
-FZ01-FRT;Fazenda Boa Vista - Frota e oficina;FZ01;;Indireto (frota);Area cultivada por cultura
-FZ02-SOJ;Fazenda Tres Lagoas - Soja;FZ02;SOJ;Produtivo;
-FZ02-MIL;Fazenda Tres Lagoas - Milho 2a safra;FZ02;MIL;Produtivo;
-FZ02-FRT;Fazenda Tres Lagoas - Frota e oficina;FZ02;;Indireto (frota);Area cultivada por cultura
-FZ03-SOJ;Fazenda Ipe Roxo - Soja;FZ03;SOJ;Produtivo;
-FZ03-MIL;Fazenda Ipe Roxo - Milho 2a safra;FZ03;MIL;Produtivo;
-FZ03-FRT;Fazenda Ipe Roxo - Frota e oficina;FZ03;;Indireto (frota);Area cultivada por cultura
-ADM-CEN;Administracao central;;;Administrativo;Area total das fazendas
+FZ01-FRT;Fazenda Boa Vista - Frota e oficina;FZ01;;Indireto (frota);Área cultivada por cultura
+FZ02-SOJ;Fazenda Três Lagoas - Soja;FZ02;SOJ;Produtivo;
+FZ02-MIL;Fazenda Três Lagoas - Milho 2a safra;FZ02;MIL;Produtivo;
+FZ02-FRT;Fazenda Três Lagoas - Frota e oficina;FZ02;;Indireto (frota);Área cultivada por cultura
+FZ03-SOJ;Fazenda Ipê Roxo - Soja;FZ03;SOJ;Produtivo;
+FZ03-MIL;Fazenda Ipê Roxo - Milho 2a safra;FZ03;MIL;Produtivo;
+FZ03-FRT;Fazenda Ipê Roxo - Frota e oficina;FZ03;;Indireto (frota);Área cultivada por cultura
+ADM-CEN;Administração central;;;Administrativo;Área total das fazendas

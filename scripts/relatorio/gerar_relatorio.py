@@ -287,7 +287,7 @@ def dispersao(detalhe, x, y, titulo, subtitulo=None, cor_pontos=VERDE_MEDIO):
     }
 
 
-def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=True, sinal=()):
+def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=True, sinal=(), compacta=False, img_w=None):
     """tipo = tableEx (tabela) ou pivotTable (matriz). sinal = medidas com cor por sinal."""
     if tipo == "pivotTable":
         qs = {"Rows": {"projections": [proj(c, n) for c, n in linhas]},
@@ -303,6 +303,10 @@ def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=Tru
         valores.append({"properties": {"fontColor": cor_por_sinal(med(m))},
                         "selector": {**TODOS, "metadata": f"_Medidas.{m}"}})
     objs = {}
+    if compacta:
+        valores.append({"properties": {"fontSize": num(10)}})
+        objs["grid"] = [{"properties": {"rowPadding": num(0), "imageHeight": num(16), **({"imageWidth": num(img_w)} if img_w else {})}}]
+        objs["columnHeaders"] = [{"properties": {"fontSize": num(10)}}]
     if valores:
         objs["values"] = valores
     return {
@@ -349,24 +353,31 @@ def deneb(campos, spec, titulo=None, subtitulo=None):
             "drillFilterOtherVisuals": True}
 
 
+def PT(x, fmt):
+    """Número no formato pt-BR (milhar com ponto, decimal com vírgula) dentro de uma expressão do Vega."""
+    return (f"replace(replace(replace(format({x},'{fmt}'),regexp(',','g'),'§'),regexp('[.]','g'),','),"
+            f"regexp('§','g'),'.')")
+
+
 def sinal_cor(campo):
     return {"condition": {"test": f"datum['{campo}'] > 0", "value": NEGATIVO}, "value": POSITIVO}
 
 
 def spec_barras_div(rotulo, valor, unidade=1000, fmt=",.0f"):
     """Barras divergentes: valor > 0 (acima do orçado) em vermelho. `valor` em R$; mostra em `unidade`."""
-    return {"transform": [{"calculate": f"datum['{valor}'] / {unidade}", "as": "v"}],
+    return {"transform": [{"calculate": f"datum['{valor}'] / {unidade}", "as": "v"},
+                          {"calculate": PT("datum.v", fmt), "as": "vt"}],
             "encoding": {"y": {"field": rotulo, "type": "nominal", "sort": {"field": "v", "order": "descending"},
-                               "axis": {"title": None, "labelLimit": 220, "domain": False, "ticks": False}}},
+                               "axis": {"title": None, "labelLimit": 220, "domain": False, "ticks": False, "labelPadding": 8}}},
             "layer": [
                 {"mark": {"type": "bar", "cornerRadius": 2, "height": {"band": 0.62}},
-                 "encoding": {"x": {"field": "v", "type": "quantitative",
-                                    "axis": {"title": None, "format": fmt, "grid": True}},
+                 "encoding": {"x": {"field": "v", "type": "quantitative", "scale": {"padding": 34},
+                                    "axis": {"title": None, "labelExpr": PT("datum.value", fmt), "grid": True}},
                               "color": {"condition": {"test": "datum.v > 0", "value": NEGATIVO}, "value": POSITIVO},
-                              "tooltip": [{"field": rotulo}, {"field": "v", "format": fmt, "title": "R$ mil" if unidade == 1000 else "R$"}]}},
+                              "tooltip": [{"field": rotulo}, {"field": "vt", "title": "R$ mil" if unidade == 1000 else "R$"}]}},
                 {"mark": {"type": "text", "align": {"expr": "datum.v > 0 ? 'left' : 'right'"}, "dx": {"expr": "datum.v > 0 ? 4 : -4"},
                           "fontSize": 10, "color": VERDE_ESCURO},
-                 "encoding": {"x": {"field": "v", "type": "quantitative"}, "text": {"field": "v", "format": fmt}}},
+                 "encoding": {"x": {"field": "v", "type": "quantitative"}, "text": {"field": "vt"}}},
                 {"mark": {"type": "rule", "color": APOIO}, "encoding": {"x": {"datum": 0}}}]}
 
 
@@ -395,17 +406,18 @@ def pagina1():
                "Custo realizado x orçado nos meses fechados. Escolha a safra no canto direito; a página abre na última safra fechada.")
     cabecalho(p)
     y = 86
-    p.add("kpis", M, y, W - 2 * M, 112, html_visual("HTML KPI Strip (página 1)"))
-    y2 = y + 112 + GAP
+    p.add("kpis", M, y, W - 2 * M, 116, html_visual("HTML KPI Strip (página 1)"))
+    y2 = y + 116 + GAP
     h2 = H - 40 - y2
     spec_acum = {
-        "transform": [],
+        "transform": [{"calculate": PT("datum.real", ",.0f"), "as": "realt"},
+                      {"calculate": PT("datum.orc", ",.0f"), "as": "orct"}],
         "encoding": {"x": {"field": "mes", "type": "ordinal",
                            "sort": {"field": "ord", "op": "min"},
                            "axis": {"title": None, "labelAngle": 0}}},
         "layer": [
             {"mark": {"type": "area", "color": VERDE_MEDIO, "opacity": 0.28, "line": {"color": VERDE_MEDIO, "strokeWidth": 3}},
-             "encoding": {"y": {"field": "real", "type": "quantitative", "axis": {"title": None, "format": ",.0f", "labelExpr": "datum.value/1000000 + ' Mi'"}}}},
+             "encoding": {"y": {"field": "real", "type": "quantitative", "axis": {"title": None, "labelExpr": PT("datum.value/1000000", ".0f") + " + ' Mi'"}}}},
             {"mark": {"type": "line", "color": OURO_GRAFICO, "strokeDash": [6, 4], "strokeWidth": 2.5},
              "encoding": {"y": {"field": "orc", "type": "quantitative"}}},
             {"transform": [{"filter": "datum.real != null"},
@@ -414,8 +426,8 @@ def pagina1():
              "mark": {"type": "point", "filled": True, "size": 160, "color": VERDE_MEDIO, "stroke": FUNDO, "strokeWidth": 2},
              "encoding": {"y": {"field": "real", "type": "quantitative"},
                           "tooltip": [{"field": "mes", "title": "Último mês fechado"},
-                                      {"field": "real", "format": ",.0f", "title": "Realizado acumulado (R$)"},
-                                      {"field": "orc", "format": ",.0f", "title": "Orçado acumulado (R$)"}]}}]}
+                                      {"field": "realt", "title": "Realizado acumulado (R$)"},
+                                      {"field": "orct", "title": "Orçado acumulado (R$)"}]}}]}
     p.add("acumulado", M, y2, 700, h2, deneb(
         [(col("dCalendario", "NomeMes"), "mes"), (col("dCalendario", "MesSafra"), "ord"),
          (med("Realizado acumulado safra"), "real"), (med("Orçado acumulado safra"), "orc")],
@@ -427,17 +439,32 @@ def pagina1():
                       {"window": [{"op": "row_number", "as": "rk"}], "sort": [{"field": "v", "order": "descending"}]},
                       {"window": [{"op": "sum", "field": "v", "as": "fim"}], "sort": [{"field": "rk"}],
                        "frame": [None, 0]},
-                      {"calculate": "datum.fim - datum.v", "as": "ini"}],
+                      {"calculate": "datum.fim - datum.v", "as": "ini"},
+                      {"calculate": "(datum.v > 0 ? '+' : '') + " + PT("datum.v", ".2f"), "as": "vt"}],
         "encoding": {"x": {"field": "grupo", "type": "nominal", "sort": {"field": "rk", "op": "min"},
-                           "axis": {"title": None, "labelAngle": -25, "labelLimit": 120}}},
+                           "axis": {"title": None, "labelAngle": 0, "labelLimit": 150, "labelPadding": 6, "labelExpr": "datum.value == 'Total' ? datum.value : split(split(datum.value, ' (')[0], ' ')"}}},
         "layer": [
             {"mark": {"type": "bar", "cornerRadius": 2},
-             "encoding": {"y": {"field": "ini", "type": "quantitative", "axis": {"title": "R$ milhões", "format": ".1f"}},
+             "encoding": {"y": {"field": "ini", "type": "quantitative", "scale": {"padding": 16},
+                                "axis": {"title": "R$ milhões", "labelExpr": PT("datum.value", ".1f")}},
                           "y2": {"field": "fim"},
                           "color": {"condition": {"test": "datum.v > 0", "value": NEGATIVO}, "value": POSITIVO},
-                          "tooltip": [{"field": "grupo"}, {"field": "v", "format": "+.2f", "title": "Desvio (R$ Mi)"}]}},
+                          "tooltip": [{"field": "grupo"}, {"field": "vt", "title": "Desvio (R$ Mi)"}]}},
             {"mark": {"type": "text", "dy": -6, "fontSize": 10, "color": VERDE_ESCURO},
-             "encoding": {"y": {"field": "fim", "type": "quantitative"}, "text": {"field": "v", "format": "+.2f"}}},
+             "encoding": {"y": {"field": "fim", "type": "quantitative"}, "text": {"field": "vt"}}},
+            {"transform": [{"aggregate": [{"op": "sum", "field": "v", "as": "v"}]},
+                           {"calculate": "'Total'", "as": "grupo"}, {"calculate": "99", "as": "rk"},
+                           {"calculate": "0", "as": "ini"}, {"calculate": "datum.v", "as": "fim"},
+                           {"calculate": "(datum.v > 0 ? '+' : '') + " + PT("datum.v", ".2f"), "as": "vt"}],
+             "mark": {"type": "bar", "cornerRadius": 2, "stroke": VERDE_ESCURO, "strokeWidth": 1.5},
+             "encoding": {"y": {"field": "ini", "type": "quantitative"}, "y2": {"field": "fim"},
+                          "color": {"condition": {"test": "datum.v > 0", "value": NEGATIVO}, "value": POSITIVO},
+                          "tooltip": [{"field": "grupo"}, {"field": "vt", "title": "Desvio total (R$ Mi)"}]}},
+            {"transform": [{"aggregate": [{"op": "sum", "field": "v", "as": "v"}]},
+                           {"calculate": "'Total'", "as": "grupo"}, {"calculate": "99", "as": "rk"},
+                           {"calculate": "(datum.v > 0 ? '+' : '') + " + PT("datum.v", ".2f"), "as": "vt"}],
+             "mark": {"type": "text", "dy": 12, "fontSize": 11, "fontWeight": "bold", "color": VERDE_ESCURO},
+             "encoding": {"y": {"field": "v", "type": "quantitative"}, "text": {"field": "vt"}}},
             {"mark": {"type": "rule", "color": APOIO}, "encoding": {"y": {"datum": 0}}}]}
     p.add("desvio_grupo", M + 700 + GAP, y2, W - 2 * M - 700 - GAP, h2, deneb(
         [(col("dConta", "grupo"), "grupo"), (med("Desvio R$"), "d")], spec_wf,
@@ -454,7 +481,7 @@ def pagina2():
     y = 86
     hh = H - 40 - y
     wm = 760
-    hm = 280
+    hm = 196
     p.add("matriz_contas", M, y, wm, hm, tabela(
         "pivotTable",
         [(col("dConta", "grupo"), "Grupo"), (col("dConta", "subgrupo"), "Subgrupo"), (col("dConta", "descricao"), "Conta")],
@@ -468,8 +495,8 @@ def pagina2():
         "Vermelho: gastou acima do orçado. Verde: abaixo."))
     xr = M + wm + GAP
     wr = W - M - xr
-    p.add("alerta_sem_cadastro", xr, y, wr, 110, html_visual("HTML Alerta SEM CADASTRO (página 2)"))
-    p.add("desvio_cc", xr, y + 110 + GAP, wr, hh - 110 - GAP, deneb(
+    p.add("alerta_sem_cadastro", xr, y, wr, 124, html_visual("HTML Alerta SEM CADASTRO (página 2)"))
+    p.add("desvio_cc", xr, y + 124 + GAP, wr, hh - 124 - GAP, deneb(
         [(col("dCentroCusto", "descricao"), "cc"), (med("Desvio R$"), "d")],
         spec_barras_div("cc", "d"),
         "Desvio por centro de custo, em R$ mil",
@@ -487,25 +514,43 @@ def pagina3():
     y1 = y + 120 + 4
     h1 = 200
     w3 = (W - 2 * M - 2 * GAP) / 3
-    p.add("ha_cultura", M, y1, w3, h1, grafico(
-        "clusteredColumnChart", col("dCultura", "descricao"),
-        [("Realizado com rateio por ha", "Realizado"), ("Orçado com rateio por ha", "Orçado")],
-        "R$/ha com rateio: realizado x orçado", ordenar=col("dCultura", "descricao"), desc=False,
-        rotulos=True, unidades=1, casas=0,
-        objetos={"dataPoint": cores_series([("Realizado com rateio por ha", VERDE_MEDIO),
-                                            ("Orçado com rateio por ha", OURO_GRAFICO)])}))
+    spec_hc = {
+        "transform": [{"calculate": PT("datum.real", ",.0f"), "as": "realt"},
+                      {"calculate": PT("datum.orc", ",.0f"), "as": "orct"},
+                      {"fold": ["real", "orc"], "as": ["serie", "val"]},
+                      {"calculate": "datum.serie == 'real' ? 'Realizado' : 'Orçado'", "as": "nome"},
+                      {"calculate": "datum.serie == 'real' ? datum.realt : datum.orct", "as": "vt"}],
+        "encoding": {"x": {"field": "cult", "type": "nominal", "axis": {"title": None, "labelAngle": 0, "labelLimit": 120, "domain": False, "ticks": False, "labelPadding": 6}},
+                     "xOffset": {"field": "nome", "type": "nominal", "sort": ["Realizado", "Orçado"]},
+                     "y": {"field": "val", "type": "quantitative", "scale": {"padding": 12},
+                           "axis": {"title": None, "labelExpr": PT("datum.value", ",.0f")}}},
+        "layer": [
+            {"mark": {"type": "bar", "cornerRadius": 2},
+             "encoding": {"color": {"field": "nome", "type": "nominal",
+                                    "scale": {"domain": ["Realizado", "Orçado"], "range": [VERDE_MEDIO, OURO_GRAFICO]},
+                                    "legend": {"orient": "top", "title": None}},
+                          "tooltip": [{"field": "cult", "title": "Cultura"}, {"field": "nome", "title": "Série"},
+                                      {"field": "vt", "title": "R$/ha"}]}},
+            {"mark": {"type": "text", "dy": -6, "fontSize": 10, "color": VERDE_ESCURO},
+             "encoding": {"text": {"field": "vt"}}}]}
+    p.add("ha_cultura", M, y1, w3, h1, deneb(
+        [(col("dCultura", "descricao"), "cult"), (med("Realizado com rateio por ha"), "real"),
+         (med("Orçado com rateio por ha"), "orc")], spec_hc,
+        "R$/ha com rateio: realizado x orçado"))
     spec_bullet = {
-        "transform": [{"calculate": "datum.faz + ' · ' + datum.cult", "as": "lab"}],
+        "transform": [{"calculate": "datum.faz + ' · ' + datum.cult", "as": "lab"},
+                      {"calculate": PT("datum.real", ",.0f"), "as": "realt"},
+                      {"calculate": PT("datum.orc", ",.0f"), "as": "orct"}],
         "encoding": {"y": {"field": "lab", "type": "nominal", "sort": {"field": "lab"},
                            "axis": {"title": None, "labelLimit": 170, "domain": False, "ticks": False}}},
         "layer": [
             {"mark": {"type": "bar", "color": "#1F4A38", "height": {"band": 0.7}},
-             "encoding": {"x": {"field": "orc", "type": "quantitative", "axis": {"title": "R$/ha", "format": ",.0f"}}}},
+             "encoding": {"x": {"field": "orc", "type": "quantitative", "scale": {"padding": 10}, "axis": {"title": "R$/ha", "tickCount": 4, "labelExpr": PT("datum.value", ",.0f")}}}},
             {"mark": {"type": "bar", "color": VERDE_MEDIO, "height": {"band": 0.28}},
              "encoding": {"x": {"field": "real", "type": "quantitative"},
                           "tooltip": [{"field": "lab", "title": "Fazenda · cultura"},
-                                      {"field": "real", "format": ",.0f", "title": "Realizado (R$/ha)"},
-                                      {"field": "orc", "format": ",.0f", "title": "Orçado (R$/ha)"}]}},
+                                      {"field": "realt", "title": "Realizado (R$/ha)"},
+                                      {"field": "orct", "title": "Orçado (R$/ha)"}]}},
             {"mark": {"type": "tick", "color": OURO_GRAFICO, "thickness": 3, "height": {"band": 0.78}},
              "encoding": {"x": {"field": "orc", "type": "quantitative"}}}]}
     p.add("ha_fazenda", M + w3 + GAP, y1, w3, h1, deneb(
@@ -520,21 +565,22 @@ def pagina3():
         "Produtividade e custo por saca", ordenar=col("dCultura", "descricao"), desc=False))
     y2 = y1 + h1 + GAP
     h2 = H - 40 - y2
-    wt = 640
+    wt = 720
     p.add("tabela_talhao", M, y2, wt, h2, tabela(
         "tableEx",
-        [(col("dFazenda", "fazenda"), "Fazenda"), (col("dTalhao", "cod_talhao"), "Talhão"),
-         (col("dCultura", "descricao"), "Cultura")],
-        [("Área plantada (ha)", "Área"), ("Insumos por ha", "Insumos R$/ha"),
+        [(col("dFazenda", "fazenda"), "Fazenda"), (col("dTalhao", "cod_talhao"), "Talhão")],
+        [("Insumos por ha", "Insumos R$/ha"),
          ("SVG Insumos por ha (barra)", "Insumos (barra)"),
-         ("Diesel por ha", "Diesel l/ha"), ("SVG Diesel por ha (barra)", "Diesel (barra)"),
-         ("Produtividade realizada (sc/ha)", "sc/ha")],
+         ("Diesel por ha", "Diesel l/ha"), ("SVG Diesel por ha (barra)", "Diesel (barra)")],
         "Por talhão (insumos e diesel apontados)",
         "O ERP não lança custo por talhão: insumos vêm da movimentação de estoque e diesel dos apontamentos.",
-        ordenar=med("Insumos por ha")))
+        ordenar=med("Insumos por ha"), compacta=True, img_w=70))
     spec_sc = {
         "transform": [{"joinaggregate": [{"op": "mean", "field": "ins", "as": "mx"},
-                                         {"op": "mean", "field": "prod", "as": "my"}]}],
+                                         {"op": "mean", "field": "prod", "as": "my"}]},
+                      {"calculate": "datum.ins >= datum.mx ? (datum.prod >= datum.my ? 'Mais insumo, rende mais' : 'Mais insumo, rende menos') : 'Menos insumo que a média'", "as": "grp"},
+                      {"calculate": PT("datum.ins", ",.0f"), "as": "inst"},
+                      {"calculate": PT("datum.prod", ".1f"), "as": "prodt"}],
         "layer": [
             {"mark": {"type": "rule", "color": BORDA, "strokeDash": [4, 4]},
              "encoding": {"x": {"field": "mx", "type": "quantitative"}}},
@@ -544,22 +590,22 @@ def pagina3():
              "mark": {"type": "point", "filled": True, "size": 70},
              "encoding": {
                  "x": {"field": "ins", "type": "quantitative", "scale": {"zero": False},
-                       "axis": {"title": "Insumos (R$/ha)", "format": ",.0f"}},
+                       "axis": {"title": "Insumos (R$/ha)", "labelExpr": PT("datum.value", ",.0f")}},
                  "y": {"field": "prod", "type": "quantitative", "scale": {"zero": False},
-                       "axis": {"title": "Produtividade (sc/ha)", "format": ".0f"}},
-                 "color": {"condition": [
-                     {"test": "datum.ins >= datum.mx && datum.prod >= datum.my", "value": VERDE_MEDIO},
-                     {"test": "datum.ins >= datum.mx && datum.prod < datum.my", "value": NEGATIVO}],
-                     "value": OURO_GRAFICO},
+                       "axis": {"title": "Produtividade (sc/ha)", "labelExpr": PT("datum.value", ".0f")}},
+                 "color": {"field": "grp", "type": "nominal",
+                           "scale": {"domain": ["Mais insumo, rende mais", "Mais insumo, rende menos", "Menos insumo que a média"],
+                                     "range": [VERDE_MEDIO, NEGATIVO, OURO_GRAFICO]},
+                           "legend": {"orient": "top", "title": None, "labelFontSize": 10, "symbolType": "circle"}},
                  "opacity": {"condition": {"param": "pincel", "value": 0.95}, "value": 0.45},
                  "tooltip": [{"field": "tal", "title": "Talhão"},
-                             {"field": "ins", "format": ",.0f", "title": "Insumos (R$/ha)"},
-                             {"field": "prod", "format": ".1f", "title": "sc/ha"}]}}]}
+                             {"field": "inst", "title": "Insumos (R$/ha)"},
+                             {"field": "prodt", "title": "sc/ha"}]}}]}
     p.add("soja_insumo_x_produtividade", M + wt + GAP, y2, W - 2 * M - wt - GAP, h2, deneb(
         [(col("dTalhao", "cod_talhao"), "tal"), (med("Insumos por ha"), "ins"),
          (med("Produtividade realizada (sc/ha)"), "prod")],
         spec_sc, "Soja: mais insumo por hectare rendeu mais sacas?",
-        "Um ponto por talhão. Verde: gasta acima da média e rende acima. Vermelho: gasta acima e rende abaixo."),
+        "Um ponto por talhão. Linhas tracejadas: média dos talhões."),
           filtros=[filtro_in("fSoja", "dCultura", "descricao", ["Soja"], "c")])
     return p
 
@@ -570,20 +616,21 @@ def pagina4():
                "Efeito preço = (preço pago − preço orçado) × quantidade. Efeito quantidade = preço orçado × (qtd comprada − qtd orçada). Meses fechados.")
     cabecalho(p)
     y = 86
-    p.add("decomposicao", M, y, W - 2 * M, 176, html_visual("HTML Decomposição preço x dose (página 4)"))
-    y2 = y + 176 + 8
+    p.add("decomposicao", M, y, W - 2 * M, 164, html_visual("HTML Decomposição preço x dose (página 4)"))
+    y2 = y + 164 + 8
     h2 = H - 40 - y2
-    wg = 480
+    wg = 390
     spec_db = {
         "transform": [{"calculate": "datum.ep / 1000", "as": "Preço"}, {"calculate": "datum.eq / 1000", "as": "Dose"},
                       {"calculate": "min(datum['Preço'], datum['Dose'])", "as": "lo"},
                       {"calculate": "max(datum['Preço'], datum['Dose'])", "as": "hi"},
-                      {"fold": ["Preço", "Dose"], "as": ["efeito", "val"]}],
+                      {"fold": ["Preço", "Dose"], "as": ["efeito", "val"]},
+                      {"calculate": PT("datum.val", ",.0f"), "as": "vt"}],
         "encoding": {"y": {"field": "cat", "type": "nominal", "sort": {"field": "hi", "op": "max", "order": "descending"},
                            "axis": {"title": None, "domain": False, "ticks": False, "labelLimit": 150}}},
         "layer": [
             {"mark": {"type": "rule", "color": BORDA, "strokeWidth": 3},
-             "encoding": {"x": {"field": "lo", "type": "quantitative", "axis": {"title": "R$ mil (direita: aumentou o custo)", "format": ",.0f"}},
+             "encoding": {"x": {"field": "lo", "type": "quantitative", "scale": {"padding": 10}, "axis": {"title": "R$ mil", "labelExpr": PT("datum.value", ",.0f")}},
                           "x2": {"field": "hi"}}},
             {"mark": {"type": "point", "filled": True, "size": 150, "opacity": 1},
              "encoding": {"x": {"field": "val", "type": "quantitative"},
@@ -591,19 +638,19 @@ def pagina4():
                                     "scale": {"domain": ["Preço", "Dose"], "range": [OURO_GRAFICO, VERDE_MEDIO]},
                                     "legend": {"orient": "top", "title": None}},
                           "tooltip": [{"field": "cat", "title": "Categoria"}, {"field": "efeito"},
-                                      {"field": "val", "format": ",.0f", "title": "R$ mil"}]}},
+                                      {"field": "vt", "title": "R$ mil"}]}},
             {"mark": {"type": "rule", "color": APOIO}, "encoding": {"x": {"datum": 0}}}]}
     p.add("efeitos_categoria", M, y2, wg, h2, deneb(
         [(col("dInsumo", "categoria"), "cat"), (med("Efeito preço insumos R$"), "ep"),
          (med("Efeito quantidade insumos R$"), "eq")], spec_db,
-        "Efeito preço (ouro) e efeito dose (verde) por categoria, em R$ mil",
-        "Quanto mais longe um ponto do zero, mais pesou. Direita: aumentou o custo. Esquerda: reduziu."))
+        "Preço (ouro) x dose (verde) por categoria, R$ mil",
+        "Direita do zero: aumentou o custo. Esquerda: reduziu."))
     p.add("tabela_insumo", M + wg + GAP, y2, W - 2 * M - wg - GAP, h2, tabela(
         "tableEx", [(col("dInsumo", "descricao"), "Insumo")],
         [("Insumos comprados R$", "Comprado"), ("Efeito preço insumos R$", "Efeito preço"),
          ("Efeito quantidade insumos R$", "Efeito quantidade"), ("SVG Preço x dose (pílula)", "Preço x dose")],
         "Por insumo (ordenado pelo efeito quantidade)", ordenar=med("Efeito quantidade insumos R$"),
-        sinal=("Efeito preço insumos R$", "Efeito quantidade insumos R$")))
+        sinal=("Efeito preço insumos R$", "Efeito quantidade insumos R$"), compacta=True, img_w=72))
     return p
 
 
@@ -613,24 +660,26 @@ def pagina5():
                "Diesel: R$/l pago contra a bomba (média ANP do S10 em MT, dado público real) e contra o orçado. Meses fechados.")
     slicer = cabecalho(p)
     y = 86
-    p.add("painel_diesel", M, y, W - 2 * M - 220, 132, html_visual("HTML Painel diesel (página 5)"))
-    y2 = y + 132 + GAP
+    p.add("painel_diesel", M, y, W - 2 * M - 220, 140, html_visual("HTML Painel diesel (página 5)"))
+    y2 = y + 140 + GAP
     h2 = H - 40 - y2
     w1 = 560
     hd = 210
     spec_dz = {
         "transform": [{"fold": ["pago", "anp"], "as": ["serie", "preco"]},
-                      {"calculate": "datum.serie == 'pago' ? 'Pago' : 'ANP S10 MT'", "as": "nome"}],
-        "encoding": {"x": {"field": "safra", "type": "ordinal", "axis": {"title": None, "labelAngle": 0}},
-                     "y": {"field": "preco", "type": "quantitative", "scale": {"zero": False},
-                           "axis": {"title": "R$/l", "format": ".2f"}},
+                      {"calculate": "datum.serie == 'pago' ? 'Pago' : 'ANP S10 MT'", "as": "nome"},
+                      {"calculate": PT("datum.preco", ".2f"), "as": "pt"}],
+        "encoding": {"x": {"field": "safra", "type": "ordinal", "scale": {"padding": 0.4},
+                           "axis": {"title": None, "labelAngle": 0, "labelPadding": 8}},
+                     "y": {"field": "preco", "type": "quantitative", "scale": {"zero": False, "padding": 14},
+                           "axis": {"title": "R$/l", "labelExpr": PT("datum.value", ".2f")}},
                      "color": {"field": "nome", "type": "nominal",
                                "scale": {"domain": ["Pago", "ANP S10 MT"], "range": [VERDE_MEDIO, OURO_GRAFICO]},
                                "legend": {"orient": "top", "title": None}}},
         "layer": [
             {"mark": {"type": "line", "strokeWidth": 3, "point": {"filled": True, "size": 90}}},
             {"mark": {"type": "text", "dy": {"expr": "datum.nome == 'Pago' ? 16 : -12"}, "fontSize": 10},
-             "encoding": {"text": {"field": "preco", "format": ".2f"}}}]}
+             "encoding": {"text": {"field": "pt"}}}]}
     nome_safras = p.add("diesel_safras", M, y2, w1, hd, deneb(
         [(col("dCalendario", "AnoSafra"), "safra"), (med("Custo do diesel por litro"), "pago"),
          (med("Preço ANP diesel S10 MT"), "anp")], spec_dz,
@@ -643,7 +692,7 @@ def pagina5():
          ("SVG Alerta sem lançamento", "Alerta")],
         "Insumos por categoria",
         "Sem lançamento: compra que chegou ao ERP com valor nulo (exceção separada na F2).",
-        ordenar=med("Insumos comprados R$")))
+        ordenar=med("Insumos comprados R$"), compacta=True, img_w=90))
     x3 = M + w1 + GAP
     p.add("efeito_preco_insumo", x3, y2, W - M - x3, h2, deneb(
         [(col("dInsumo", "descricao"), "ins"), (med("Efeito preço insumos R$"), "d")],

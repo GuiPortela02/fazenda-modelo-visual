@@ -1,10 +1,10 @@
 cod_atividade;descricao;grupo
 CAL;Calagem e gessagem;Preparo
-DES;Dessecacao pre-plantio;Preparo
-PLA;Plantio e adubacao de base;Plantio
-COB;Adubacao de cobertura;Tratos
-HRB;Pulverizacao de herbicida;Tratos
-MIC;Pulverizacao foliar (micronutrientes);Tratos
-FUN;Pulverizacao de fungicida;Tratos
-INS;Pulverizacao de inseticida;Tratos
+DES;Dessecação pre-plantio;Preparo
+PLA;Plantio e adubação de base;Plantio
+COB;Adubação de cobertura;Tratos
+HRB;Pulverização de herbicida;Tratos
+MIC;Pulverização foliar (micronutrientes);Tratos
+FUN;Pulverização de fungicida;Tratos
+INS;Pulverização de inseticida;Tratos
 COL;Colheita;Colheita

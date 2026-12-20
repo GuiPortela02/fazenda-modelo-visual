@@ -3,7 +3,7 @@
   "name": "p5_insumos_diesel_diesel_safras",
   "position": {
     "x": 24,
-    "y": 234,
+    "y": 242,
     "z": 5000,
     "height": 210,
     "width": 560,
@@ -71,7 +71,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"transform\":[{\"fold\":[\"pago\",\"anp\"],\"as\":[\"serie\",\"preco\"]},{\"calculate\":\"datum.serie == ''pago'' ? ''Pago'' : ''ANP S10 MT''\",\"as\":\"nome\"}],\"encoding\":{\"x\":{\"field\":\"safra\",\"type\":\"ordinal\",\"axis\":{\"title\":null,\"labelAngle\":0}},\"y\":{\"field\":\"preco\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"R$/l\",\"format\":\".2f\"}},\"color\":{\"field\":\"nome\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Pago\",\"ANP S10 MT\"],\"range\":[\"#3DDC97\",\"#F5B83D\"]},\"legend\":{\"orient\":\"top\",\"title\":null}}},\"layer\":[{\"mark\":{\"type\":\"line\",\"strokeWidth\":3,\"point\":{\"filled\":true,\"size\":90}}},{\"mark\":{\"type\":\"text\",\"dy\":{\"expr\":\"datum.nome == ''Pago'' ? 16 : -12\"},\"fontSize\":10},\"encoding\":{\"text\":{\"field\":\"preco\",\"format\":\".2f\"}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
+                  "Value": "'{\"transform\":[{\"fold\":[\"pago\",\"anp\"],\"as\":[\"serie\",\"preco\"]},{\"calculate\":\"datum.serie == ''pago'' ? ''Pago'' : ''ANP S10 MT''\",\"as\":\"nome\"},{\"calculate\":\"replace(replace(replace(format(datum.preco,''.2f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\",\"as\":\"pt\"}],\"encoding\":{\"x\":{\"field\":\"safra\",\"type\":\"ordinal\",\"scale\":{\"padding\":0.4},\"axis\":{\"title\":null,\"labelAngle\":0,\"labelPadding\":8}},\"y\":{\"field\":\"preco\",\"type\":\"quantitative\",\"scale\":{\"zero\":false,\"padding\":14},\"axis\":{\"title\":\"R$/l\",\"labelExpr\":\"replace(replace(replace(format(datum.value,''.2f''),regexp('','',''g''),''§''),regexp(''[.]'',''g''),'',''),regexp(''§'',''g''),''.'')\"}},\"color\":{\"field\":\"nome\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Pago\",\"ANP S10 MT\"],\"range\":[\"#3DDC97\",\"#F5B83D\"]},\"legend\":{\"orient\":\"top\",\"title\":null}}},\"layer\":[{\"mark\":{\"type\":\"line\",\"strokeWidth\":3,\"point\":{\"filled\":true,\"size\":90}}},{\"mark\":{\"type\":\"text\",\"dy\":{\"expr\":\"datum.nome == ''Pago'' ? 16 : -12\"},\"fontSize\":10},\"encoding\":{\"text\":{\"field\":\"pt\"}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
             },
