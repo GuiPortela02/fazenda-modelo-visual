@@ -74,21 +74,6 @@
               "queryRef": "_Medidas.Insumos sem lançamento no realizado R$",
               "nativeQueryRef": "Insumos sem lançamento no realizado R$",
               "displayName": "Sem lançamento"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "SVG Alerta sem lançamento"
-                }
-              },
-              "queryRef": "_Medidas.SVG Alerta sem lançamento",
-              "nativeQueryRef": "SVG Alerta sem lançamento",
-              "displayName": "Alerta"
             }
           ]
         }
@@ -129,13 +114,6 @@
                   "Value": "16D"
                 }
               }
-            },
-            "imageWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
-                }
-              }
             }
           }
         }
@@ -154,6 +132,70 @@
         }
       ],
       "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 1,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Medidas"
+                                    }
+                                  },
+                                  "Property": "Insumos sem lançamento no realizado R$"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#7A2E22'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8F3EC'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Medidas.Insumos sem lançamento no realizado R$"
+          }
+        },
         {
           "properties": {
             "fontSize": {

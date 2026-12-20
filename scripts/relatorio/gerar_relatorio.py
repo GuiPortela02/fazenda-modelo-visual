@@ -291,7 +291,7 @@ def dispersao(detalhe, x, y, titulo, subtitulo=None, cor_pontos=VERDE_MEDIO):
     }
 
 
-def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=True, sinal=(), compacta=False, img_w=None, sem_dica=False):
+def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=True, sinal=(), compacta=False, img_w=None, sem_dica=False, fundo_alerta=None):
     """tipo = tableEx (tabela) ou pivotTable (matriz). sinal = medidas com cor por sinal."""
     if tipo == "pivotTable":
         qs = {"Rows": {"projections": [proj(c, n) for c, n in linhas]},
@@ -306,6 +306,13 @@ def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=Tru
     for m in sinal:
         valores.append({"properties": {"fontColor": cor_por_sinal(med(m))},
                         "selector": {**TODOS, "metadata": f"_Medidas.{m}"}})
+    if fundo_alerta:   # fundo vermelho quando a medida e maior que zero (no lugar do selo SVG, que mostra codigo na dica)
+        valores.append({"properties": {"backColor": {"solid": {"color": {"expr": {"Conditional": {
+            "Cases": [{"Condition": {"Comparison": {"ComparisonKind": 1, "Left": med(fundo_alerta),
+                                                    "Right": {"Literal": {"Value": "0D"}}}},
+                       "Value": {"Literal": {"Value": "'#7A2E22'"}}}]}}}}},
+                       "fontColor": {"solid": {"color": lit("#E8F3EC")}}},
+                       "selector": {**TODOS, "metadata": f"_Medidas.{fundo_alerta}"}})
     objs = {}
     if compacta:
         valores.append({"properties": {"fontSize": num(10)}})
@@ -692,11 +699,10 @@ def pagina5():
     p.add("tabela_insumos", M, y2 + hd + GAP, w1, h2 - hd - GAP, tabela(
         "tableEx", [(col("dInsumo", "categoria"), "Categoria")],
         [("Insumos comprados R$", "Comprado"), ("Orçado de insumos R$", "Orçado"),
-         ("Insumos sem lançamento no realizado R$", "Sem lançamento"),
-         ("SVG Alerta sem lançamento", "Alerta")],
+         ("Insumos sem lançamento no realizado R$", "Sem lançamento")],
         "Insumos por categoria",
         "Sem lançamento: compra que chegou ao ERP com valor nulo (exceção separada na F2).",
-        ordenar=med("Insumos comprados R$"), compacta=True, img_w=90, sem_dica=True))
+        ordenar=med("Insumos comprados R$"), compacta=True, sem_dica=True, fundo_alerta="Insumos sem lançamento no realizado R$"))
     x3 = M + w1 + GAP
     p.add("efeito_preco_insumo", x3, y2, W - M - x3, h2, deneb(
         [(col("dInsumo", "descricao"), "ins"), (med("Efeito preço insumos R$"), "d")],
