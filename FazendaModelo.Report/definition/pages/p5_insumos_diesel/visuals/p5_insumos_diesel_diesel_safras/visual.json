@@ -1,19 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p5_insumos_diesel_diesel_safras",
   "position": {
     "x": 24,
-    "y": 194,
-    "z": 7000,
-    "height": 250,
+    "y": 234,
+    "z": 5000,
+    "height": 210,
     "width": 560,
-    "tabOrder": 7000
+    "tabOrder": 5000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -28,12 +28,8 @@
               },
               "queryRef": "dCalendario.AnoSafra",
               "nativeQueryRef": "AnoSafra",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "displayName": "safra"
+            },
             {
               "field": {
                 "Measure": {
@@ -47,7 +43,7 @@
               },
               "queryRef": "_Medidas.Custo do diesel por litro",
               "nativeQueryRef": "Custo do diesel por litro",
-              "displayName": "Pago"
+              "displayName": "pago"
             },
             {
               "field": {
@@ -62,132 +58,72 @@
               },
               "queryRef": "_Medidas.Preço ANP diesel S10 MT",
               "nativeQueryRef": "Preço ANP diesel S10 MT",
-              "displayName": "ANP S10 MT"
+              "displayName": "anp"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dCalendario"
-                  }
-                },
-                "Property": "AnoSafra"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
-      "legend": [
+      "vega": [
         {
           "properties": {
-            "show": {
+            "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'{\"transform\":[{\"fold\":[\"pago\",\"anp\"],\"as\":[\"serie\",\"preco\"]},{\"calculate\":\"datum.serie == ''pago'' ? ''Pago'' : ''ANP S10 MT''\",\"as\":\"nome\"}],\"encoding\":{\"x\":{\"field\":\"safra\",\"type\":\"ordinal\",\"axis\":{\"title\":null,\"labelAngle\":0}},\"y\":{\"field\":\"preco\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"R$/l\",\"format\":\".2f\"}},\"color\":{\"field\":\"nome\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Pago\",\"ANP S10 MT\"],\"range\":[\"#3DDC97\",\"#F5B83D\"]},\"legend\":{\"orient\":\"top\",\"title\":null}}},\"layer\":[{\"mark\":{\"type\":\"line\",\"strokeWidth\":3,\"point\":{\"filled\":true,\"size\":90}}},{\"mark\":{\"type\":\"text\",\"dy\":{\"expr\":\"datum.nome == ''Pago'' ? 16 : -12\"},\"fontSize\":10},\"encoding\":{\"text\":{\"field\":\"preco\",\"format\":\".2f\"}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
             },
-            "labelPosition": {
+            "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "'{}'"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "provider": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "'vegaLite'"
                 }
               }
             },
-            "labelPrecision": {
+            "renderMode": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "'svg'"
                 }
               }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
+            },
+            "enableTooltips": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "enableContextMenu": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1B5E3F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Custo do diesel por litro"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#7D8B83'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Preço ANP diesel S10 MT"
           }
         }
       ]

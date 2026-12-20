@@ -15,6 +15,7 @@ Projeto aberto de **análise de custos agrícolas em Power BI**, com dados 100% 
 | F3 | Modelo semântico: relacionamentos em estrela, `SEM CADASTRO`, formatos, pastas, descrições | **feita e aprovada** |
 | F4 | Medidas DAX: tabela `_Medidas` (52 medidas em pastas), orçado x realizado, acumulado da safra, safra anterior, R$/ha com rateio separado, preço x quantidade dos insumos, diesel S10 MT | **feita e aprovada** |
 | F5 | Relatório visual para a diretoria: 5 páginas (uma pergunta por página), tema "Dados no Agro - Solo e Sinal", prints em `docs/prints/` | **feita e aprovada** (106 conferências de números OK + modelo 73 OK) |
+| V2 | Projeto 02, relatório visual: tema escuro "Campo Noturno", 62 medidas (10 novas de SVG e HTML), visuais Deneb e HTML Content (versão certificada), SVG em tabelas, ver [docs/relatorio-v2.md](docs/relatorio-v2.md) | **páginas prontas**, validação em [docs/validacao-v2.md](docs/validacao-v2.md) |
 | F6 | Preparação para publicar: autoria, README, varredura, rascunho em [docs/publicacao.md](docs/publicacao.md) | **feita e publicada** |
 
 

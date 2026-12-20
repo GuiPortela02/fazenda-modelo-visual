@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "p4_preco_quantidade_card_2",
+  "name": "p3_custo_ha_pilulas",
   "position": {
-    "x": 336,
+    "x": 24,
     "y": 86,
-    "z": 5000,
-    "height": 92,
-    "width": 296,
-    "tabOrder": 5000
+    "z": 4000,
+    "height": 120,
+    "width": 1012,
+    "tabOrder": 4000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "Values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -23,67 +23,43 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Insumos comprados R$"
+                  "Property": "HTML Pílulas produtividade (página 3)"
                 }
               },
-              "queryRef": "_Medidas.Insumos comprados R$",
-              "nativeQueryRef": "Insumos comprados R$",
-              "displayName": "Insumos comprados"
+              "queryRef": "_Medidas.HTML Pílulas produtividade (página 3)",
+              "nativeQueryRef": "HTML Pílulas produtividade (página 3)"
             }
           ]
         }
       }
     },
-    "objects": {
-      "labels": [
+    "visualContainerObjects": {
+      "background": [
         {
           "properties": {
-            "fontSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "categoryLabels": [
+      "border": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "false"
                 }
               }
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
+      ],
       "title": [
         {
           "properties": {
@@ -93,11 +69,17 @@
                   "Value": "false"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Insumos comprados'"
+                  "Value": "false"
                 }
               }
             }

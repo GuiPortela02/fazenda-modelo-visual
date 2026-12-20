@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p4_preco_quantidade_tabela_insumo",
   "position": {
-    "x": 600,
-    "y": 194,
-    "z": 9000,
-    "height": 486,
-    "width": 656,
-    "tabOrder": 9000
+    "x": 520,
+    "y": 270,
+    "z": 6000,
+    "height": 410,
+    "width": 736,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -74,6 +74,21 @@
               "queryRef": "_Medidas.Efeito quantidade insumos R$",
               "nativeQueryRef": "Efeito quantidade insumos R$",
               "displayName": "Efeito quantidade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "SVG Preço x dose (pílula)"
+                }
+              },
+              "queryRef": "_Medidas.SVG Preço x dose (pílula)",
+              "nativeQueryRef": "SVG Preço x dose (pílula)",
+              "displayName": "Preço x dose"
             }
           ]
         }
@@ -93,7 +108,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -129,14 +145,14 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#C8402F'"
+                              "Value": "'#F06449'"
                             }
                           }
                         }
                       ],
                       "DefaultValue": {
                         "Literal": {
-                          "Value": "'#177A4B'"
+                          "Value": "'#3DDC97'"
                         }
                       }
                     }
@@ -187,14 +203,14 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#C8402F'"
+                              "Value": "'#F06449'"
                             }
                           }
                         }
                       ],
                       "DefaultValue": {
                         "Literal": {
-                          "Value": "'#177A4B'"
+                          "Value": "'#3DDC97'"
                         }
                       }
                     }

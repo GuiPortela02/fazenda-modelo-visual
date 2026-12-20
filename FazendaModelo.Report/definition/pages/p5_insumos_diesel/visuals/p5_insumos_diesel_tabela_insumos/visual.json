@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p5_insumos_diesel_tabela_insumos",
   "position": {
     "x": 24,
     "y": 460,
-    "z": 8000,
+    "z": 6000,
     "height": 220,
     "width": 560,
-    "tabOrder": 8000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -74,6 +74,21 @@
               "queryRef": "_Medidas.Insumos sem lançamento no realizado R$",
               "nativeQueryRef": "Insumos sem lançamento no realizado R$",
               "displayName": "Sem lançamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "SVG Alerta sem lançamento"
+                }
+              },
+              "queryRef": "_Medidas.SVG Alerta sem lançamento",
+              "nativeQueryRef": "SVG Alerta sem lançamento",
+              "displayName": "Alerta"
             }
           ]
         }
@@ -93,9 +108,11 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
+    "objects": {},
     "visualContainerObjects": {
       "title": [
         {

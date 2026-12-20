@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p3_custo_ha_tabela_talhao",
   "position": {
     "x": 24,
-    "y": 372,
-    "z": 7000,
-    "height": 308,
+    "y": 426,
+    "z": 8000,
+    "height": 254,
     "width": 640,
-    "tabOrder": 7000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "tableEx",
@@ -98,12 +98,42 @@
                       "Entity": "_Medidas"
                     }
                   },
+                  "Property": "SVG Insumos por ha (barra)"
+                }
+              },
+              "queryRef": "_Medidas.SVG Insumos por ha (barra)",
+              "nativeQueryRef": "SVG Insumos por ha (barra)",
+              "displayName": "Insumos (barra)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
                   "Property": "Diesel por ha"
                 }
               },
               "queryRef": "_Medidas.Diesel por ha",
               "nativeQueryRef": "Diesel por ha",
               "displayName": "Diesel l/ha"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "SVG Diesel por ha (barra)"
+                }
+              },
+              "queryRef": "_Medidas.SVG Diesel por ha (barra)",
+              "nativeQueryRef": "SVG Diesel por ha (barra)",
+              "displayName": "Diesel (barra)"
             },
             {
               "field": {
@@ -138,9 +168,11 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
+    "objects": {},
     "visualContainerObjects": {
       "title": [
         {

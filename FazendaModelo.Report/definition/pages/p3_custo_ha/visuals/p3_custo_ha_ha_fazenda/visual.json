@@ -1,19 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p3_custo_ha_ha_fazenda",
   "position": {
-    "x": 440,
-    "y": 86,
-    "z": 5000,
-    "height": 270,
-    "width": 400,
-    "tabOrder": 5000
+    "x": 440.0,
+    "y": 210,
+    "z": 6000,
+    "height": 200,
+    "width": 400.0,
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -28,12 +28,8 @@
               },
               "queryRef": "dFazenda.fazenda",
               "nativeQueryRef": "fazenda",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "displayName": "faz"
+            },
             {
               "field": {
                 "Column": {
@@ -46,12 +42,9 @@
                 }
               },
               "queryRef": "dCultura.descricao",
-              "nativeQueryRef": "descricao"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "nativeQueryRef": "descricao",
+              "displayName": "cult"
+            },
             {
               "field": {
                 "Measure": {
@@ -65,202 +58,84 @@
               },
               "queryRef": "_Medidas.Realizado com rateio por ha",
               "nativeQueryRef": "Realizado com rateio por ha",
-              "displayName": "R$/ha com rateio"
+              "displayName": "real"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Orçado com rateio por ha"
+                }
+              },
+              "queryRef": "_Medidas.Orçado com rateio por ha",
+              "nativeQueryRef": "Orçado com rateio por ha",
+              "displayName": "orc"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dFazenda"
-                  }
-                },
-                "Property": "fazenda"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
-      "legend": [
+      "vega": [
         {
           "properties": {
-            "show": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"transform\":[{\"calculate\":\"datum.faz + '' · '' + datum.cult\",\"as\":\"lab\"}],\"encoding\":{\"y\":{\"field\":\"lab\",\"type\":\"nominal\",\"sort\":{\"field\":\"lab\"},\"axis\":{\"title\":null,\"labelLimit\":170,\"domain\":false,\"ticks\":false}}},\"layer\":[{\"mark\":{\"type\":\"bar\",\"color\":\"#1F4A38\",\"height\":{\"band\":0.7}},\"encoding\":{\"x\":{\"field\":\"orc\",\"type\":\"quantitative\",\"axis\":{\"title\":\"R$/ha\",\"format\":\",.0f\"}}}},{\"mark\":{\"type\":\"bar\",\"color\":\"#3DDC97\",\"height\":{\"band\":0.28}},\"encoding\":{\"x\":{\"field\":\"real\",\"type\":\"quantitative\"},\"tooltip\":[{\"field\":\"lab\",\"title\":\"Fazenda · cultura\"},{\"field\":\"real\",\"format\":\",.0f\",\"title\":\"Realizado (R$/ha)\"},{\"field\":\"orc\",\"format\":\",.0f\",\"title\":\"Orçado (R$/ha)\"}]}},{\"mark\":{\"type\":\"tick\",\"color\":\"#F5B83D\",\"thickness\":3,\"height\":{\"band\":0.78}},\"encoding\":{\"x\":{\"field\":\"orc\",\"type\":\"quantitative\"}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "showTitle": {
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             },
-            "labelPosition": {
+            "enableSelection": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1B5E3F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dCultura"
-                          }
-                        },
-                        "Property": "descricao"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Soja'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#7D8B83'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dCultura"
-                          }
-                        },
-                        "Property": "descricao"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Milho 2a safra'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "40L"
+                  "Value": "false"
                 }
               }
             }
@@ -282,7 +157,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$/ha realizado com rateio, por fazenda'"
+                  "Value": "'R$/ha com rateio por fazenda e cultura'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Barra verde: realizado. Fundo: orçado. Marca ouro: meta do orçado.'"
                 }
               }
             }

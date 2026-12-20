@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p3_custo_ha_tabela_cultura",
   "position": {
-    "x": 856,
-    "y": 86,
-    "z": 6000,
-    "height": 270,
-    "width": 400,
-    "tabOrder": 6000
+    "x": 856.0,
+    "y": 210,
+    "z": 7000,
+    "height": 200,
+    "width": 400.0,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "tableEx",
@@ -93,9 +93,11 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
+    "objects": {},
     "visualContainerObjects": {
       "title": [
         {

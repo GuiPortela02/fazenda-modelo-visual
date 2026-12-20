@@ -7,7 +7,7 @@ Uso (com o Power BI Desktop FECHADO, porque ele não relê arquivos alterados po
 O script reescreve:
     FazendaModelo.Report/definition/report.json       (tema, filtro de safras do relatório)
     FazendaModelo.Report/definition/pages/            (pages.json e uma pasta por página)
-O tema fica em FazendaModelo.Report/StaticResources/RegisteredResources/DadosNoAgro_SoloESinal.json.
+O tema fica em FazendaModelo.Report/StaticResources/RegisteredResources/DadosNoAgro_CampoNoturno.json.
 
 Regras seguidas (ver docs/relatorio.md):
 - só medidas da tabela _Medidas (nenhuma soma implícita de coluna);
@@ -31,18 +31,22 @@ S_PAGE = f"{SCHEMA}/page/2.1.0/schema.json"
 S_PAGES = f"{SCHEMA}/pagesMetadata/1.1.0/schema.json"
 S_REPORT = f"{SCHEMA}/report/3.3.0/schema.json"
 
-TEMA = "DadosNoAgro_SoloESinal.json"
+TEMA = "DadosNoAgro_CampoNoturno.json"
 SAFRA_PADRAO = "2025/26"            # última safra fechada
 SAFRAS = ["2024/25", "2025/26", "2026/27"]
 
-# Cores (guia de marca, variação "Solo e Sinal"; ajustes de contraste em docs/relatorio.md)
-VERDE_ESCURO = "#143D2B"
-VERDE_MEDIO = "#1B5E3F"
-APOIO = "#4B5C53"
-OURO_GRAFICO = "#A87C12"
-CINZA = "#7D8B83"
-POSITIVO = "#177A4B"   # abaixo do orçado (economia)
-NEGATIVO = "#C8402F"   # acima do orçado (estouro)
+# Cores: Campo Noturno (fundo escuro, alto contraste). Os nomes antigos foram mantidos.
+VERDE_ESCURO = "#E8F3EC"   # texto claro
+VERDE_MEDIO = "#3DDC97"    # verde destaque
+APOIO = "#8FA89A"          # texto secundário
+OURO_GRAFICO = "#F5B83D"   # ouro (orçado)
+CINZA = "#5F7A6C"
+POSITIVO = "#3DDC97"       # abaixo do orçado (economia)
+NEGATIVO = "#F06449"       # acima do orçado (estouro)
+FUNDO, PAINEL, BORDA = "#0B1F17", "#102B20", "#1F4A38"
+
+V_DENEB = "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+V_HTML = "htmlContent443BE3AD55E043BF878BED274D3A6865"   # HTML Content "Secure" (certificado)
 
 W, H = 1280, 720
 M = 24          # margem
@@ -310,6 +314,62 @@ def tabela(tipo, linhas, medidas, titulo, subtitulo=None, ordenar=None, desc=Tru
     }
 
 
+def html_visual(medida, transparente=True):
+    """HTML Content (Secure): a medida devolve o HTML. Fundo do contêiner transparente."""
+    vco = {"background": [{"properties": {"show": lit(False)}}],
+           "border": [{"properties": {"show": lit(False)}}],
+           "title": [{"properties": {"show": lit(False)}}],
+           "visualHeader": [{"properties": {"show": lit(False)}}]}
+    return {"visualType": V_HTML,
+            "query": {"queryState": {"content": {"projections": [proj(med(medida))]}}},
+            "visualContainerObjects": vco, "drillFilterOtherVisuals": True}
+
+
+def deneb(campos, spec, titulo=None, subtitulo=None):
+    """Deneb (Vega-Lite). campos = [(campo, nome)]; o nome vira o campo no spec (use ASCII simples)."""
+    spec = dict(spec)
+    spec.setdefault("$schema", "https://vega.github.io/schema/vega-lite/v5.json")
+    spec.setdefault("data", {"name": "dataset"})
+    spec.setdefault("width", "container")
+    spec.setdefault("height", "container")
+    spec.setdefault("background", None)
+    spec["config"] = {"view": {"stroke": None}, "font": "Segoe UI",
+                      "axis": {"labelColor": APOIO, "titleColor": APOIO, "domainColor": BORDA, "tickColor": BORDA,
+                               "gridColor": "#1A3A2D", "labelFontSize": 10, "titleFontSize": 10},
+                      "legend": {"labelColor": APOIO, "titleColor": APOIO},
+                      "text": {"color": VERDE_ESCURO}, **spec.get("config", {})}
+    props = {"jsonSpec": lit(json.dumps(spec, ensure_ascii=False, separators=(",", ":"))),
+             "jsonConfig": lit("{}"), "provider": lit("vegaLite"), "renderMode": lit("svg"),
+             "enableTooltips": lit(True), "enableContextMenu": lit(True),
+             "enableHighlight": lit(False), "enableSelection": lit(False)}
+    return {"visualType": V_DENEB,
+            "query": {"queryState": {"dataset": {"projections": [proj(c, n) for c, n in campos]}}},
+            "objects": {"vega": [{"properties": props}]},
+            "visualContainerObjects": container(titulo, subtitulo),
+            "drillFilterOtherVisuals": True}
+
+
+def sinal_cor(campo):
+    return {"condition": {"test": f"datum['{campo}'] > 0", "value": NEGATIVO}, "value": POSITIVO}
+
+
+def spec_barras_div(rotulo, valor, unidade=1000, fmt=",.0f"):
+    """Barras divergentes: valor > 0 (acima do orçado) em vermelho. `valor` em R$; mostra em `unidade`."""
+    return {"transform": [{"calculate": f"datum['{valor}'] / {unidade}", "as": "v"}],
+            "encoding": {"y": {"field": rotulo, "type": "nominal", "sort": {"field": "v", "order": "descending"},
+                               "axis": {"title": None, "labelLimit": 220, "domain": False, "ticks": False}}},
+            "layer": [
+                {"mark": {"type": "bar", "cornerRadius": 2, "height": {"band": 0.62}},
+                 "encoding": {"x": {"field": "v", "type": "quantitative",
+                                    "axis": {"title": None, "format": fmt, "grid": True}},
+                              "color": {"condition": {"test": "datum.v > 0", "value": NEGATIVO}, "value": POSITIVO},
+                              "tooltip": [{"field": rotulo}, {"field": "v", "format": fmt, "title": "R$ mil" if unidade == 1000 else "R$"}]}},
+                {"mark": {"type": "text", "align": {"expr": "datum.v > 0 ? 'left' : 'right'"}, "dx": {"expr": "datum.v > 0 ? 4 : -4"},
+                          "fontSize": 10, "color": VERDE_ESCURO},
+                 "encoding": {"x": {"field": "v", "type": "quantitative"}, "text": {"field": "v", "format": fmt}}},
+                {"mark": {"type": "rule", "color": APOIO}, "encoding": {"x": {"datum": 0}}}]}
+
+
 def cores_series(pares):
     """pares = [(medida, cor)] para fixar a cor de cada série."""
     return [{"properties": {"fill": cor(c)}, "selector": {"metadata": f"_Medidas.{m}"}} for m, c in pares]
@@ -334,37 +394,55 @@ def pagina1():
                "A safra está dentro do orçado?",
                "Custo realizado x orçado nos meses fechados. Escolha a safra no canto direito; a página abre na última safra fechada.")
     cabecalho(p)
-    wc = (W - 2 * M - 3 * GAP) / 4
     y = 86
-    cards = [
-        ("Realizado (meses fechados)", "Realizado", 1000000, 2, False),
-        ("Orçado (meses fechados)", "Orçado", 1000000, 2, False),
-        ("Desvio R$", "Desvio R$", 1000000, 2, True),
-        ("Desvio %", "Desvio %", None, None, True),
-    ]
-    for i, (m, n, u, c, s) in enumerate(cards):
-        p.add(f"card_{i + 1}", M + i * (wc + GAP), y, wc, 92, card(m, n, u, c, s))
-    y2 = y + 92 + GAP
+    p.add("kpis", M, y, W - 2 * M, 112, html_visual("HTML KPI Strip (página 1)"))
+    y2 = y + 112 + GAP
     h2 = H - 40 - y2
-    p.add("acumulado", M, y2, 700, h2, grafico(
-        "lineChart", col("dCalendario", "NomeMes"),
-        [("Realizado acumulado safra", "Realizado acumulado"),
-         ("Orçado acumulado safra", "Orçado acumulado"),
-         ("Realizado acumulado safra anterior", "Realizado da safra anterior")],
+    spec_acum = {
+        "transform": [],
+        "encoding": {"x": {"field": "mes", "type": "ordinal",
+                           "sort": {"field": "ord", "op": "min"},
+                           "axis": {"title": None, "labelAngle": 0}}},
+        "layer": [
+            {"mark": {"type": "area", "color": VERDE_MEDIO, "opacity": 0.28, "line": {"color": VERDE_MEDIO, "strokeWidth": 3}},
+             "encoding": {"y": {"field": "real", "type": "quantitative", "axis": {"title": None, "format": ",.0f", "labelExpr": "datum.value/1000000 + ' Mi'"}}}},
+            {"mark": {"type": "line", "color": OURO_GRAFICO, "strokeDash": [6, 4], "strokeWidth": 2.5},
+             "encoding": {"y": {"field": "orc", "type": "quantitative"}}},
+            {"transform": [{"filter": "datum.real != null"},
+                           {"joinaggregate": [{"op": "max", "field": "ord", "as": "mx"}]},
+                           {"filter": "datum.ord == datum.mx"}],
+             "mark": {"type": "point", "filled": True, "size": 160, "color": VERDE_MEDIO, "stroke": FUNDO, "strokeWidth": 2},
+             "encoding": {"y": {"field": "real", "type": "quantitative"},
+                          "tooltip": [{"field": "mes", "title": "Último mês fechado"},
+                                      {"field": "real", "format": ",.0f", "title": "Realizado acumulado (R$)"},
+                                      {"field": "orc", "format": ",.0f", "title": "Orçado acumulado (R$)"}]}}]}
+    p.add("acumulado", M, y2, 700, h2, deneb(
+        [(col("dCalendario", "NomeMes"), "mes"), (col("dCalendario", "MesSafra"), "ord"),
+         (med("Realizado acumulado safra"), "real"), (med("Orçado acumulado safra"), "orc")],
+        spec_acum,
         "Custo acumulado na safra (set-ago), em R$ milhões",
-        "Na safra em andamento, o realizado para no último mês fechado e o orçado segue até agosto.",
-        ordenar=col("dCalendario", "NomeMes"), desc=False, unidades=1000000,
-        objetos={"dataPoint": cores_series([("Realizado acumulado safra", VERDE_MEDIO),
-                                            ("Orçado acumulado safra", OURO_GRAFICO),
-                                            ("Realizado acumulado safra anterior", CINZA)]),
-                 "lineStyles": [{"properties": {"strokeWidth": num(3)}}]}))
-    p.add("desvio_grupo", M + 700 + GAP, y2, W - 2 * M - 700 - GAP, h2, grafico(
-        "waterfallChart", col("dConta", "grupo"), [("Desvio R$", "Desvio R$")],
+        "Verde: realizado, até o último mês fechado. Ouro tracejado: orçado, até agosto."))
+    spec_wf = {
+        "transform": [{"calculate": "datum.d / 1000000", "as": "v"},
+                      {"window": [{"op": "row_number", "as": "rk"}], "sort": [{"field": "v", "order": "descending"}]},
+                      {"window": [{"op": "sum", "field": "v", "as": "fim"}], "sort": [{"field": "rk"}],
+                       "frame": [None, 0]},
+                      {"calculate": "datum.fim - datum.v", "as": "ini"}],
+        "encoding": {"x": {"field": "grupo", "type": "nominal", "sort": {"field": "rk", "op": "min"},
+                           "axis": {"title": None, "labelAngle": -25, "labelLimit": 120}}},
+        "layer": [
+            {"mark": {"type": "bar", "cornerRadius": 2},
+             "encoding": {"y": {"field": "ini", "type": "quantitative", "axis": {"title": "R$ milhões", "format": ".1f"}},
+                          "y2": {"field": "fim"},
+                          "color": {"condition": {"test": "datum.v > 0", "value": NEGATIVO}, "value": POSITIVO},
+                          "tooltip": [{"field": "grupo"}, {"field": "v", "format": "+.2f", "title": "Desvio (R$ Mi)"}]}},
+            {"mark": {"type": "text", "dy": -6, "fontSize": 10, "color": VERDE_ESCURO},
+             "encoding": {"y": {"field": "fim", "type": "quantitative"}, "text": {"field": "v", "format": "+.2f"}}},
+            {"mark": {"type": "rule", "color": APOIO}, "encoding": {"y": {"datum": 0}}}]}
+    p.add("desvio_grupo", M + 700 + GAP, y2, W - 2 * M - 700 - GAP, h2, deneb(
+        [(col("dConta", "grupo"), "grupo"), (med("Desvio R$"), "d")], spec_wf,
         "De onde vem o desvio (por grupo de contas)",
-        "Vermelho: acima do orçado. Verde: abaixo. A última barra é o desvio total.",
-        ordenar=med("Desvio R$"), legenda=False, rotulos=True, unidades=1000000, casas=2,
-        objetos={"sentimentColors": [{"properties": {"increaseFill": cor(NEGATIVO), "decreaseFill": cor(POSITIVO),
-                                                     "totalFill": cor(VERDE_ESCURO)}}]}))
+        "Vermelho: acima do orçado. Verde: abaixo. Cascata em R$ milhões."))
     return p
 
 
@@ -375,34 +453,27 @@ def pagina2():
     cabecalho(p)
     y = 86
     hh = H - 40 - y
-    wm = 700
-    hm = 176
+    wm = 760
+    hm = 280
     p.add("matriz_contas", M, y, wm, hm, tabela(
         "pivotTable",
         [(col("dConta", "grupo"), "Grupo"), (col("dConta", "subgrupo"), "Subgrupo"), (col("dConta", "descricao"), "Conta")],
         [("Realizado (meses fechados)", "Realizado"), ("Orçado (meses fechados)", "Orçado"),
-         ("Desvio R$", "Desvio R$"), ("Desvio %", "Desvio %")],
+         ("Desvio R$", "Desvio R$"), ("Desvio %", "Desvio %"), ("SVG Desvio % por conta", "Desvio (barra)")],
         "Plano de contas: realizado x orçado", sinal=("Desvio R$", "Desvio %")))
-    objs_sub = {"dataPoint": [{"properties": {"fill": cor_por_sinal(med("Desvio R$"))}, "selector": TODOS}]}
-    objs_sub.update(eixo_rotulos_largos(40))
-    p.add("desvio_subgrupo", M, y + hm + GAP, wm, hh - hm - GAP, grafico(
-        "clusteredBarChart", col("dConta", "subgrupo"), [("Desvio R$", "Desvio R$")],
+    p.add("desvio_subgrupo", M, y + hm + GAP, wm, hh - hm - GAP, deneb(
+        [(col("dConta", "subgrupo"), "sub"), (med("Desvio R$"), "d")],
+        spec_barras_div("sub", "d"),
         "Desvio por subgrupo de contas, em R$ mil",
-        "Vermelho: gastou acima do orçado. Verde: abaixo.",
-        ordenar=med("Desvio R$"), legenda=False, rotulos=True, unidades=1000, casas=0, objetos=objs_sub))
+        "Vermelho: gastou acima do orçado. Verde: abaixo."))
     xr = M + wm + GAP
     wr = W - M - xr
-    p.add("card_sem_cadastro", xr, y, wr, 96,
-          card("Realizado (meses fechados)", "Lançado em centro de custo SEM CADASTRO", 1000, 1,
-               subtitulo=None),
-          filtros=[filtro_in("fSemCadastro", "dCentroCusto", "cod_cc", ["SEM CADASTRO"], "c")])
-    p.add("desvio_cc", xr, y + 96 + GAP, wr, hh - 96 - GAP, grafico(
-        "clusteredBarChart", col("dCentroCusto", "descricao"), [("Desvio R$", "Desvio R$")],
+    p.add("alerta_sem_cadastro", xr, y, wr, 110, html_visual("HTML Alerta SEM CADASTRO (página 2)"))
+    p.add("desvio_cc", xr, y + 110 + GAP, wr, hh - 110 - GAP, deneb(
+        [(col("dCentroCusto", "descricao"), "cc"), (med("Desvio R$"), "d")],
+        spec_barras_div("cc", "d"),
         "Desvio por centro de custo, em R$ mil",
-        "SEM CADASTRO não tem orçado: todo o valor é desvio até alguém reclassificar.",
-        ordenar=med("Desvio R$"), legenda=False, rotulos=True, unidades=1000, casas=0,
-        objetos={"dataPoint": [{"properties": {"fill": cor_por_sinal(med("Desvio R$"))}, "selector": TODOS}],
-                 **eixo_rotulos_largos(50)}))
+        "SEM CADASTRO não tem orçado: todo o valor é desvio até alguém reclassificar."))
     return p
 
 
@@ -412,30 +483,42 @@ def pagina3():
                "R$/ha com rateio de frota e administração pela área. Safra inteira. Em 2026/27 a área do milho ainda é planejada.")
     cabecalho(p)
     y = 86
-    h1 = 270
+    p.add("pilulas", M, y, W - 2 * M - 220, 120, html_visual("HTML Pílulas produtividade (página 3)"))
+    y1 = y + 120 + 4
+    h1 = 200
     w3 = (W - 2 * M - 2 * GAP) / 3
-    p.add("ha_cultura", M, y, w3, h1, grafico(
+    p.add("ha_cultura", M, y1, w3, h1, grafico(
         "clusteredColumnChart", col("dCultura", "descricao"),
         [("Realizado com rateio por ha", "Realizado"), ("Orçado com rateio por ha", "Orçado")],
         "R$/ha com rateio: realizado x orçado", ordenar=col("dCultura", "descricao"), desc=False,
         rotulos=True, unidades=1, casas=0,
         objetos={"dataPoint": cores_series([("Realizado com rateio por ha", VERDE_MEDIO),
                                             ("Orçado com rateio por ha", OURO_GRAFICO)])}))
-    p.add("ha_fazenda", M + w3 + GAP, y, w3, h1, grafico(
-        "clusteredBarChart", col("dFazenda", "fazenda"),
-        [("Realizado com rateio por ha", "R$/ha com rateio")],
-        "R$/ha realizado com rateio, por fazenda", serie=col("dCultura", "descricao"),
-        ordenar=col("dFazenda", "fazenda"), desc=False, rotulos=True, unidades=1, casas=0,
-        objetos={"legend": [{"properties": {"show": lit(True), "showTitle": lit(False)}}],
-                 "dataPoint": cores_valores(col("dCultura", "descricao"),
-                                            [("Soja", VERDE_MEDIO), ("Milho 2a safra", CINZA)]),
-                 **eixo_rotulos_largos(40)}))
-    p.add("tabela_cultura", M + 2 * (w3 + GAP), y, w3, h1, tabela(
+    spec_bullet = {
+        "transform": [{"calculate": "datum.faz + ' · ' + datum.cult", "as": "lab"}],
+        "encoding": {"y": {"field": "lab", "type": "nominal", "sort": {"field": "lab"},
+                           "axis": {"title": None, "labelLimit": 170, "domain": False, "ticks": False}}},
+        "layer": [
+            {"mark": {"type": "bar", "color": "#1F4A38", "height": {"band": 0.7}},
+             "encoding": {"x": {"field": "orc", "type": "quantitative", "axis": {"title": "R$/ha", "format": ",.0f"}}}},
+            {"mark": {"type": "bar", "color": VERDE_MEDIO, "height": {"band": 0.28}},
+             "encoding": {"x": {"field": "real", "type": "quantitative"},
+                          "tooltip": [{"field": "lab", "title": "Fazenda · cultura"},
+                                      {"field": "real", "format": ",.0f", "title": "Realizado (R$/ha)"},
+                                      {"field": "orc", "format": ",.0f", "title": "Orçado (R$/ha)"}]}},
+            {"mark": {"type": "tick", "color": OURO_GRAFICO, "thickness": 3, "height": {"band": 0.78}},
+             "encoding": {"x": {"field": "orc", "type": "quantitative"}}}]}
+    p.add("ha_fazenda", M + w3 + GAP, y1, w3, h1, deneb(
+        [(col("dFazenda", "fazenda"), "faz"), (col("dCultura", "descricao"), "cult"),
+         (med("Realizado com rateio por ha"), "real"), (med("Orçado com rateio por ha"), "orc")],
+        spec_bullet, "R$/ha com rateio por fazenda e cultura",
+        "Barra verde: realizado. Fundo: orçado. Marca ouro: meta do orçado."))
+    p.add("tabela_cultura", M + 2 * (w3 + GAP), y1, w3, h1, tabela(
         "tableEx", [(col("dCultura", "descricao"), "Cultura")],
         [("Área plantada (ha)", "Área"), ("Produtividade realizada (sc/ha)", "sc/ha"),
          ("Custo total por saca (com rateio)", "R$/saca")],
         "Produtividade e custo por saca", ordenar=col("dCultura", "descricao"), desc=False))
-    y2 = y + h1 + GAP
+    y2 = y1 + h1 + GAP
     h2 = H - 40 - y2
     wt = 640
     p.add("tabela_talhao", M, y2, wt, h2, tabela(
@@ -443,15 +526,40 @@ def pagina3():
         [(col("dFazenda", "fazenda"), "Fazenda"), (col("dTalhao", "cod_talhao"), "Talhão"),
          (col("dCultura", "descricao"), "Cultura")],
         [("Área plantada (ha)", "Área"), ("Insumos por ha", "Insumos R$/ha"),
-         ("Diesel por ha", "Diesel l/ha"), ("Produtividade realizada (sc/ha)", "sc/ha")],
+         ("SVG Insumos por ha (barra)", "Insumos (barra)"),
+         ("Diesel por ha", "Diesel l/ha"), ("SVG Diesel por ha (barra)", "Diesel (barra)"),
+         ("Produtividade realizada (sc/ha)", "sc/ha")],
         "Por talhão (insumos e diesel apontados)",
         "O ERP não lança custo por talhão: insumos vêm da movimentação de estoque e diesel dos apontamentos.",
         ordenar=med("Insumos por ha")))
-    p.add("soja_insumo_x_produtividade", M + wt + GAP, y2, W - 2 * M - wt - GAP, h2, dispersao(
-        col("dTalhao", "cod_talhao"), ("Insumos por ha", "Insumos (R$/ha)"),
-        ("Produtividade realizada (sc/ha)", "Produtividade (sc/ha)"),
-        "Soja: mais insumo por hectare rendeu mais sacas?",
-        "Um ponto por talhão. Safra 2026/27 ainda sem colheita."),
+    spec_sc = {
+        "transform": [{"joinaggregate": [{"op": "mean", "field": "ins", "as": "mx"},
+                                         {"op": "mean", "field": "prod", "as": "my"}]}],
+        "layer": [
+            {"mark": {"type": "rule", "color": BORDA, "strokeDash": [4, 4]},
+             "encoding": {"x": {"field": "mx", "type": "quantitative"}}},
+            {"mark": {"type": "rule", "color": BORDA, "strokeDash": [4, 4]},
+             "encoding": {"y": {"field": "my", "type": "quantitative"}}},
+            {"params": [{"name": "pincel", "select": {"type": "interval"}}],
+             "mark": {"type": "point", "filled": True, "size": 70},
+             "encoding": {
+                 "x": {"field": "ins", "type": "quantitative", "scale": {"zero": False},
+                       "axis": {"title": "Insumos (R$/ha)", "format": ",.0f"}},
+                 "y": {"field": "prod", "type": "quantitative", "scale": {"zero": False},
+                       "axis": {"title": "Produtividade (sc/ha)", "format": ".0f"}},
+                 "color": {"condition": [
+                     {"test": "datum.ins >= datum.mx && datum.prod >= datum.my", "value": VERDE_MEDIO},
+                     {"test": "datum.ins >= datum.mx && datum.prod < datum.my", "value": NEGATIVO}],
+                     "value": OURO_GRAFICO},
+                 "opacity": {"condition": {"param": "pincel", "value": 0.95}, "value": 0.45},
+                 "tooltip": [{"field": "tal", "title": "Talhão"},
+                             {"field": "ins", "format": ",.0f", "title": "Insumos (R$/ha)"},
+                             {"field": "prod", "format": ".1f", "title": "sc/ha"}]}}]}
+    p.add("soja_insumo_x_produtividade", M + wt + GAP, y2, W - 2 * M - wt - GAP, h2, deneb(
+        [(col("dTalhao", "cod_talhao"), "tal"), (med("Insumos por ha"), "ins"),
+         (med("Produtividade realizada (sc/ha)"), "prod")],
+        spec_sc, "Soja: mais insumo por hectare rendeu mais sacas?",
+        "Um ponto por talhão. Verde: gasta acima da média e rende acima. Vermelho: gasta acima e rende abaixo."),
           filtros=[filtro_in("fSoja", "dCultura", "descricao", ["Soja"], "c")])
     return p
 
@@ -461,31 +569,39 @@ def pagina4():
                "O desvio dos insumos veio do preço ou da dose?",
                "Efeito preço = (preço pago − preço orçado) × quantidade. Efeito quantidade = preço orçado × (qtd comprada − qtd orçada). Meses fechados.")
     cabecalho(p)
-    wc = (W - 2 * M - 3 * GAP) / 4
     y = 86
-    cards = [
-        ("Orçado de insumos R$", "Orçado de insumos", False),
-        ("Insumos comprados R$", "Insumos comprados", False),
-        ("Efeito preço insumos R$", "Efeito preço", True),
-        ("Efeito quantidade insumos R$", "Efeito quantidade", True),
-    ]
-    for i, (m, n, s) in enumerate(cards):
-        p.add(f"card_{i + 1}", M + i * (wc + GAP), y, wc, 92, card(m, n, 1000000, 2, s))
-    y2 = y + 92 + GAP
+    p.add("decomposicao", M, y, W - 2 * M, 176, html_visual("HTML Decomposição preço x dose (página 4)"))
+    y2 = y + 176 + 8
     h2 = H - 40 - y2
-    wg = 560
-    p.add("efeitos_categoria", M, y2, wg, h2, grafico(
-        "clusteredBarChart", col("dInsumo", "categoria"),
-        [("Efeito preço insumos R$", "Efeito preço"), ("Efeito quantidade insumos R$", "Efeito quantidade")],
-        "Efeito preço e efeito quantidade por categoria, em R$ mil",
-        "Barra para a direita: aumentou o custo. Para a esquerda: reduziu.",
-        ordenar=med("Efeito quantidade insumos R$"), rotulos=True, unidades=1000, casas=0,
-        objetos={"dataPoint": cores_series([("Efeito preço insumos R$", OURO_GRAFICO),
-                                            ("Efeito quantidade insumos R$", APOIO)])}))
+    wg = 480
+    spec_db = {
+        "transform": [{"calculate": "datum.ep / 1000", "as": "Preço"}, {"calculate": "datum.eq / 1000", "as": "Dose"},
+                      {"calculate": "min(datum['Preço'], datum['Dose'])", "as": "lo"},
+                      {"calculate": "max(datum['Preço'], datum['Dose'])", "as": "hi"},
+                      {"fold": ["Preço", "Dose"], "as": ["efeito", "val"]}],
+        "encoding": {"y": {"field": "cat", "type": "nominal", "sort": {"field": "hi", "op": "max", "order": "descending"},
+                           "axis": {"title": None, "domain": False, "ticks": False, "labelLimit": 150}}},
+        "layer": [
+            {"mark": {"type": "rule", "color": BORDA, "strokeWidth": 3},
+             "encoding": {"x": {"field": "lo", "type": "quantitative", "axis": {"title": "R$ mil (direita: aumentou o custo)", "format": ",.0f"}},
+                          "x2": {"field": "hi"}}},
+            {"mark": {"type": "point", "filled": True, "size": 150, "opacity": 1},
+             "encoding": {"x": {"field": "val", "type": "quantitative"},
+                          "color": {"field": "efeito", "type": "nominal",
+                                    "scale": {"domain": ["Preço", "Dose"], "range": [OURO_GRAFICO, VERDE_MEDIO]},
+                                    "legend": {"orient": "top", "title": None}},
+                          "tooltip": [{"field": "cat", "title": "Categoria"}, {"field": "efeito"},
+                                      {"field": "val", "format": ",.0f", "title": "R$ mil"}]}},
+            {"mark": {"type": "rule", "color": APOIO}, "encoding": {"x": {"datum": 0}}}]}
+    p.add("efeitos_categoria", M, y2, wg, h2, deneb(
+        [(col("dInsumo", "categoria"), "cat"), (med("Efeito preço insumos R$"), "ep"),
+         (med("Efeito quantidade insumos R$"), "eq")], spec_db,
+        "Efeito preço (ouro) e efeito dose (verde) por categoria, em R$ mil",
+        "Quanto mais longe um ponto do zero, mais pesou. Direita: aumentou o custo. Esquerda: reduziu."))
     p.add("tabela_insumo", M + wg + GAP, y2, W - 2 * M - wg - GAP, h2, tabela(
         "tableEx", [(col("dInsumo", "descricao"), "Insumo")],
         [("Insumos comprados R$", "Comprado"), ("Efeito preço insumos R$", "Efeito preço"),
-         ("Efeito quantidade insumos R$", "Efeito quantidade")],
+         ("Efeito quantidade insumos R$", "Efeito quantidade"), ("SVG Preço x dose (pílula)", "Preço x dose")],
         "Por insumo (ordenado pelo efeito quantidade)", ordenar=med("Efeito quantidade insumos R$"),
         sinal=("Efeito preço insumos R$", "Efeito quantidade insumos R$")))
     return p
@@ -496,45 +612,44 @@ def pagina5():
                "Compramos diesel e insumos melhor que o previsto?",
                "Diesel: R$/l pago contra a bomba (média ANP do S10 em MT, dado público real) e contra o orçado. Meses fechados.")
     slicer = cabecalho(p)
-    wc = (W - 2 * M - 2 * GAP) / 3
     y = 86
-    cards = [
-        ("Preço pago vs ANP S10 MT (R$/l)", "Diesel: pago − ANP S10 MT (R$/l)", 1, None, True),
-        ("Efeito preço diesel R$", "Diesel: efeito preço vs orçado", 1000, 0, True),
-        ("Efeito quantidade diesel R$", "Diesel: efeito litros vs orçado", 1000, 0, True),
-    ]
-    for i, (m, n, u, c, s) in enumerate(cards):
-        p.add(f"card_{i + 1}", M + i * (wc + GAP), y, wc, 92, card(m, n, u, c, s))
-    y2 = y + 92 + GAP
+    p.add("painel_diesel", M, y, W - 2 * M - 220, 132, html_visual("HTML Painel diesel (página 5)"))
+    y2 = y + 132 + GAP
     h2 = H - 40 - y2
     w1 = 560
-    hd = 250
-    nome_safras = p.add("diesel_safras", M, y2, w1, hd, grafico(
-        "clusteredBarChart", col("dCalendario", "AnoSafra"),
-        [("Custo do diesel por litro", "Pago"), ("Preço ANP diesel S10 MT", "ANP S10 MT")],
-        "R$/l pago x bomba (ANP), todas as safras",
-        "Este gráfico ignora o filtro de safra.",
-        ordenar=col("dCalendario", "AnoSafra"), desc=False, rotulos=True, unidades=1, casas=2,
-        objetos={"dataPoint": cores_series([("Custo do diesel por litro", VERDE_MEDIO),
-                                            ("Preço ANP diesel S10 MT", CINZA)])}))
+    hd = 210
+    spec_dz = {
+        "transform": [{"fold": ["pago", "anp"], "as": ["serie", "preco"]},
+                      {"calculate": "datum.serie == 'pago' ? 'Pago' : 'ANP S10 MT'", "as": "nome"}],
+        "encoding": {"x": {"field": "safra", "type": "ordinal", "axis": {"title": None, "labelAngle": 0}},
+                     "y": {"field": "preco", "type": "quantitative", "scale": {"zero": False},
+                           "axis": {"title": "R$/l", "format": ".2f"}},
+                     "color": {"field": "nome", "type": "nominal",
+                               "scale": {"domain": ["Pago", "ANP S10 MT"], "range": [VERDE_MEDIO, OURO_GRAFICO]},
+                               "legend": {"orient": "top", "title": None}}},
+        "layer": [
+            {"mark": {"type": "line", "strokeWidth": 3, "point": {"filled": True, "size": 90}}},
+            {"mark": {"type": "text", "dy": {"expr": "datum.nome == 'Pago' ? 16 : -12"}, "fontSize": 10},
+             "encoding": {"text": {"field": "preco", "format": ".2f"}}}]}
+    nome_safras = p.add("diesel_safras", M, y2, w1, hd, deneb(
+        [(col("dCalendario", "AnoSafra"), "safra"), (med("Custo do diesel por litro"), "pago"),
+         (med("Preço ANP diesel S10 MT"), "anp")], spec_dz,
+        "R$/l pago x bomba (ANP), todas as safras", "Este gráfico ignora o filtro de safra."))
     p.interacoes.append({"source": slicer, "target": nome_safras, "type": "NoFilter"})
     p.add("tabela_insumos", M, y2 + hd + GAP, w1, h2 - hd - GAP, tabela(
         "tableEx", [(col("dInsumo", "categoria"), "Categoria")],
         [("Insumos comprados R$", "Comprado"), ("Orçado de insumos R$", "Orçado"),
-         ("Insumos sem lançamento no realizado R$", "Sem lançamento")],
+         ("Insumos sem lançamento no realizado R$", "Sem lançamento"),
+         ("SVG Alerta sem lançamento", "Alerta")],
         "Insumos por categoria",
         "Sem lançamento: compra que chegou ao ERP com valor nulo (exceção separada na F2).",
         ordenar=med("Insumos comprados R$")))
     x3 = M + w1 + GAP
-    objs_ins = {"dataPoint": [{"properties": {"fill": cor_por_sinal(med("Efeito preço insumos R$"))},
-                               "selector": TODOS}]}
-    objs_ins.update(eixo_rotulos_largos(40))
-    p.add("efeito_preco_insumo", x3, y2, W - M - x3, h2, grafico(
-        "clusteredBarChart", col("dInsumo", "descricao"), [("Efeito preço insumos R$", "Efeito preço")],
+    p.add("efeito_preco_insumo", x3, y2, W - M - x3, h2, deneb(
+        [(col("dInsumo", "descricao"), "ins"), (med("Efeito preço insumos R$"), "d")],
+        spec_barras_div("ins", "d"),
         "Efeito preço por insumo, em R$ mil",
-        "(Preço pago − preço orçado) × quantidade comprada. Vermelho: pagou acima do orçado.",
-        ordenar=med("Efeito preço insumos R$"), legenda=False, rotulos=True, unidades=1000, casas=0,
-        objetos=objs_ins))
+        "(Preço pago − preço orçado) × quantidade comprada. Vermelho: pagou acima do orçado."))
     return p
 
 
@@ -558,6 +673,7 @@ def gera_report_json():
         "filterConfig": {"filters": [
             {**filtro_in("fSafrasDoProjeto", "dCalendario", "AnoSafra", SAFRAS), "displayName": "Safras do projeto"}]},
         "objects": {"section": [{"properties": {"verticalAlignment": lit("Top")}}]},
+        "publicCustomVisuals": [V_DENEB, V_HTML],
         "resourcePackages": [
             {"name": "SharedResources", "type": "SharedResources",
              "items": [{"name": "CY26SU05", "path": "BaseThemes/CY26SU05.json", "type": "BaseTheme"}]},

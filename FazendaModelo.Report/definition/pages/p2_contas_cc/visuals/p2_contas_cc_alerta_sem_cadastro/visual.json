@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "p4_preco_quantidade_card_1",
+  "name": "p2_contas_cc_alerta_sem_cadastro",
   "position": {
-    "x": 24,
+    "x": 800,
     "y": 86,
-    "z": 4000,
-    "height": 92,
-    "width": 296,
-    "tabOrder": 4000
+    "z": 6000,
+    "height": 110,
+    "width": 456,
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "Values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -23,67 +23,43 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Orçado de insumos R$"
+                  "Property": "HTML Alerta SEM CADASTRO (página 2)"
                 }
               },
-              "queryRef": "_Medidas.Orçado de insumos R$",
-              "nativeQueryRef": "Orçado de insumos R$",
-              "displayName": "Orçado de insumos"
+              "queryRef": "_Medidas.HTML Alerta SEM CADASTRO (página 2)",
+              "nativeQueryRef": "HTML Alerta SEM CADASTRO (página 2)"
             }
           ]
         }
       }
     },
-    "objects": {
-      "labels": [
+    "visualContainerObjects": {
+      "background": [
         {
           "properties": {
-            "fontSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "categoryLabels": [
+      "border": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "false"
                 }
               }
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
+      ],
       "title": [
         {
           "properties": {
@@ -93,11 +69,17 @@
                   "Value": "false"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Orçado de insumos'"
+                  "Value": "false"
                 }
               }
             }

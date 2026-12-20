@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p1_visao_executiva_slicer_safra",
   "position": {
     "x": 1056,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "dCalendario.AnoSafra",
-              "nativeQueryRef": "AnoSafra",
-              "active": true
+              "nativeQueryRef": "AnoSafra"
             }
           ]
         }
@@ -160,6 +159,7 @@
         }
       ]
     },
+    "visualContainerObjects": {},
     "syncGroup": {
       "groupName": "AnoSafra",
       "fieldChanges": true,

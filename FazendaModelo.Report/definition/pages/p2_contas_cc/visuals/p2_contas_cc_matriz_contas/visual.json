@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p2_contas_cc_matriz_contas",
   "position": {
     "x": 24,
     "y": 86,
     "z": 4000,
-    "height": 176,
-    "width": 700,
+    "height": 280,
+    "width": 760,
     "tabOrder": 4000
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "dConta.grupo",
               "nativeQueryRef": "grupo",
-              "active": true,
               "displayName": "Grupo"
             },
             {
@@ -44,7 +43,6 @@
               },
               "queryRef": "dConta.subgrupo",
               "nativeQueryRef": "subgrupo",
-              "active": false,
               "displayName": "Subgrupo"
             },
             {
@@ -60,7 +58,6 @@
               },
               "queryRef": "dConta.descricao",
               "nativeQueryRef": "descricao",
-              "active": false,
               "displayName": "Conta"
             }
           ]
@@ -126,6 +123,21 @@
               "queryRef": "_Medidas.Desvio %",
               "nativeQueryRef": "Desvio %",
               "displayName": "Desvio %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "SVG Desvio % por conta"
+                }
+              },
+              "queryRef": "_Medidas.SVG Desvio % por conta",
+              "nativeQueryRef": "SVG Desvio % por conta",
+              "displayName": "Desvio (barra)"
             }
           ]
         }
@@ -164,14 +176,14 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#C8402F'"
+                              "Value": "'#F06449'"
                             }
                           }
                         }
                       ],
                       "DefaultValue": {
                         "Literal": {
-                          "Value": "'#177A4B'"
+                          "Value": "'#3DDC97'"
                         }
                       }
                     }
@@ -222,14 +234,14 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#C8402F'"
+                              "Value": "'#F06449'"
                             }
                           }
                         }
                       ],
                       "DefaultValue": {
                         "Literal": {
-                          "Value": "'#177A4B'"
+                          "Value": "'#3DDC97'"
                         }
                       }
                     }

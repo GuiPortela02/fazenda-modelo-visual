@@ -1,19 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p3_custo_ha_soja_insumo_x_produtividade",
   "position": {
     "x": 680,
-    "y": 372,
-    "z": 8000,
-    "height": 308,
+    "y": 426,
+    "z": 9000,
+    "height": 254,
     "width": 576,
-    "tabOrder": 8000
+    "tabOrder": 9000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -28,12 +28,8 @@
               },
               "queryRef": "dTalhao.cod_talhao",
               "nativeQueryRef": "cod_talhao",
-              "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
+              "displayName": "tal"
+            },
             {
               "field": {
                 "Measure": {
@@ -47,13 +43,8 @@
               },
               "queryRef": "_Medidas.Insumos por ha",
               "nativeQueryRef": "Insumos por ha",
-              "active": true,
-              "displayName": "Insumos (R$/ha)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "displayName": "ins"
+            },
             {
               "field": {
                 "Measure": {
@@ -67,77 +58,69 @@
               },
               "queryRef": "_Medidas.Produtividade realizada (sc/ha)",
               "nativeQueryRef": "Produtividade realizada (sc/ha)",
-              "displayName": "Produtividade (sc/ha)"
+              "displayName": "prod"
             }
           ]
         }
       }
     },
     "objects": {
-      "dataPoint": [
+      "vega": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1B5E3F'"
-                    }
-                  }
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"transform\":[{\"joinaggregate\":[{\"op\":\"mean\",\"field\":\"ins\",\"as\":\"mx\"},{\"op\":\"mean\",\"field\":\"prod\",\"as\":\"my\"}]}],\"layer\":[{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeDash\":[4,4]},\"encoding\":{\"x\":{\"field\":\"mx\",\"type\":\"quantitative\"}}},{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeDash\":[4,4]},\"encoding\":{\"y\":{\"field\":\"my\",\"type\":\"quantitative\"}}},{\"params\":[{\"name\":\"pincel\",\"select\":{\"type\":\"interval\"}}],\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":70},\"encoding\":{\"x\":{\"field\":\"ins\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"Insumos (R$/ha)\",\"format\":\",.0f\"}},\"y\":{\"field\":\"prod\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"Produtividade (sc/ha)\",\"format\":\".0f\"}},\"color\":{\"condition\":[{\"test\":\"datum.ins >= datum.mx && datum.prod >= datum.my\",\"value\":\"#3DDC97\"},{\"test\":\"datum.ins >= datum.mx && datum.prod < datum.my\",\"value\":\"#F06449\"}],\"value\":\"#F5B83D\"},\"opacity\":{\"condition\":{\"param\":\"pincel\",\"value\":0.95},\"value\":0.45},\"tooltip\":[{\"field\":\"tal\",\"title\":\"Talhão\"},{\"field\":\"ins\",\"format\":\",.0f\",\"title\":\"Insumos (R$/ha)\"},{\"field\":\"prod\",\"format\":\".1f\",\"title\":\"sc/ha\"}]}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             },
-            "showAxisTitle": {
+            "enableSelection": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -179,7 +162,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Um ponto por talhão. Safra 2026/27 ainda sem colheita.'"
+                  "Value": "'Um ponto por talhão. Verde: gasta acima da média e rende acima. Vermelho: gasta acima e rende abaixo.'"
                 }
               }
             }

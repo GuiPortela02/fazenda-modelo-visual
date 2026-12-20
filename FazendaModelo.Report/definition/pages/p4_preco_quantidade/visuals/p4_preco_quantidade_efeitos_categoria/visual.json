@@ -1,19 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p4_preco_quantidade_efeitos_categoria",
   "position": {
     "x": 24,
-    "y": 194,
-    "z": 8000,
-    "height": 486,
-    "width": 560,
-    "tabOrder": 8000
+    "y": 270,
+    "z": 5000,
+    "height": 410,
+    "width": 480,
+    "tabOrder": 5000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -28,12 +28,8 @@
               },
               "queryRef": "dInsumo.categoria",
               "nativeQueryRef": "categoria",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "displayName": "cat"
+            },
             {
               "field": {
                 "Measure": {
@@ -47,7 +43,7 @@
               },
               "queryRef": "_Medidas.Efeito preço insumos R$",
               "nativeQueryRef": "Efeito preço insumos R$",
-              "displayName": "Efeito preço"
+              "displayName": "ep"
             },
             {
               "field": {
@@ -62,132 +58,72 @@
               },
               "queryRef": "_Medidas.Efeito quantidade insumos R$",
               "nativeQueryRef": "Efeito quantidade insumos R$",
-              "displayName": "Efeito quantidade"
+              "displayName": "eq"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Medidas"
-                  }
-                },
-                "Property": "Efeito quantidade insumos R$"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "objects": {
-      "legend": [
+      "vega": [
         {
           "properties": {
-            "show": {
+            "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'{\"transform\":[{\"calculate\":\"datum.ep / 1000\",\"as\":\"Preço\"},{\"calculate\":\"datum.eq / 1000\",\"as\":\"Dose\"},{\"calculate\":\"min(datum[''Preço''], datum[''Dose''])\",\"as\":\"lo\"},{\"calculate\":\"max(datum[''Preço''], datum[''Dose''])\",\"as\":\"hi\"},{\"fold\":[\"Preço\",\"Dose\"],\"as\":[\"efeito\",\"val\"]}],\"encoding\":{\"y\":{\"field\":\"cat\",\"type\":\"nominal\",\"sort\":{\"field\":\"hi\",\"op\":\"max\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"domain\":false,\"ticks\":false,\"labelLimit\":150}}},\"layer\":[{\"mark\":{\"type\":\"rule\",\"color\":\"#1F4A38\",\"strokeWidth\":3},\"encoding\":{\"x\":{\"field\":\"lo\",\"type\":\"quantitative\",\"axis\":{\"title\":\"R$ mil (direita: aumentou o custo)\",\"format\":\",.0f\"}},\"x2\":{\"field\":\"hi\"}}},{\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":150,\"opacity\":1},\"encoding\":{\"x\":{\"field\":\"val\",\"type\":\"quantitative\"},\"color\":{\"field\":\"efeito\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Preço\",\"Dose\"],\"range\":[\"#F5B83D\",\"#3DDC97\"]},\"legend\":{\"orient\":\"top\",\"title\":null}},\"tooltip\":[{\"field\":\"cat\",\"title\":\"Categoria\"},{\"field\":\"efeito\"},{\"field\":\"val\",\"format\":\",.0f\",\"title\":\"R$ mil\"}]}},{\"mark\":{\"type\":\"rule\",\"color\":\"#8FA89A\"},\"encoding\":{\"x\":{\"datum\":0}}}],\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"background\":null,\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\",\"domainColor\":\"#1F4A38\",\"tickColor\":\"#1F4A38\",\"gridColor\":\"#1A3A2D\",\"labelFontSize\":10,\"titleFontSize\":10},\"legend\":{\"labelColor\":\"#8FA89A\",\"titleColor\":\"#8FA89A\"},\"text\":{\"color\":\"#E8F3EC\"}}}'"
                 }
               }
             },
-            "labelPosition": {
+            "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "'{}'"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "provider": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "'vegaLite'"
                 }
               }
             },
-            "labelPrecision": {
+            "renderMode": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "'svg'"
                 }
               }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
+            },
+            "enableTooltips": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "enableContextMenu": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#A87C12'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Efeito preço insumos R$"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4B5C53'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Efeito quantidade insumos R$"
           }
         }
       ]
@@ -206,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efeito preço e efeito quantidade por categoria, em R$ mil'"
+                  "Value": "'Efeito preço (ouro) e efeito dose (verde) por categoria, em R$ mil'"
                 }
               }
             }
@@ -226,7 +162,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barra para a direita: aumentou o custo. Para a esquerda: reduziu.'"
+                  "Value": "'Quanto mais longe um ponto do zero, mais pesou. Direita: aumentou o custo. Esquerda: reduziu.'"
                 }
               }
             }

@@ -152,9 +152,11 @@ def le_visuais():
         if tipo == "slicer":
             continue
         medidas, colunas = [], []
-        for papel in ("Category", "Rows", "Series", "Values", "Y"):
+        for papel in ("Category", "Rows", "Series", "Values", "Y", "dataset"):
             for p in q.get(papel, {}).get("projections", []):
                 k, t, c = campo(p)
+                if k == "Measure" and c.startswith(("SVG ", "HTML ")):
+                    continue   # medidas de visual (texto SVG/HTML), sem valor numérico para conferir
                 (medidas if k == "Measure" else colunas).append((t, c) if k == "Column" else c)
         filtros = []
         for f in v.get("filterConfig", {}).get("filters", []):
