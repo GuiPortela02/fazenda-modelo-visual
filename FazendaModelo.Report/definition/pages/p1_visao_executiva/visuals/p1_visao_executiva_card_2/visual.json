@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p1_visao_executiva_card_2",
   "position": {
-    "x": 336.0,
+    "x": 336,
     "y": 86,
     "z": 5000,
     "height": 92,
-    "width": 296.0,
+    "width": 296,
     "tabOrder": 5000
   },
   "visual": {

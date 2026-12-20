@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p4_preco_quantidade_card_3",
   "position": {
-    "x": 648.0,
+    "x": 648,
     "y": 86,
     "z": 6000,
     "height": 92,
-    "width": 296.0,
+    "width": 296,
     "tabOrder": 6000
   },
   "visual": {

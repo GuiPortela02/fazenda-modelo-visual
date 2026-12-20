@@ -750,6 +750,180 @@ table _Medidas
 		displayFolder: Diesel
 		lineageTag: b30f09a3-4709-01f8-5813-6d868142a808
 
+	/// Mini-barra SVG divergente centrada no zero com o Desvio % (limitado a ±15%). Vermelho: acima do orçado. Verde: abaixo. Uso: coluna extra da matriz de contas (categoria de dados: URL da imagem).
+	measure 'SVG Desvio % por conta' =
+			VAR _p = [Desvio %]
+			VAR _lim = 0.15
+			VAR _v = MAX ( -_lim, MIN ( _lim, _p ) )
+			VAR _c = 70
+			VAR _len = ABS ( _v ) / _lim * ( _c - 2 )
+			VAR _x = IF ( _v >= 0, _c, _c - _len )
+			VAR _cor = IF ( _p > 0, "%23F06449", "%233DDC97" )
+			RETURN
+			    IF (
+			        ISBLANK ( _p ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='16' viewBox='0 0 140 16'><rect x='69' y='1' width='2' height='14' fill='%238FA89A'/><rect x='" & FORMAT ( _x, "0.0", "en-US" ) & "' y='4' width='" & FORMAT ( _len, "0.0", "en-US" ) & "' height='8' rx='2' fill='" & _cor & "'><animate attributeName='opacity' from='0' to='1' dur='0.8s' fill='freeze'/></rect></svg>"
+			    )
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: 48fb6a28-e957-48fd-ac50-533784956076
+		dataCategory: ImageUrl
+
+	/// Barra SVG proporcional ao R$/ha de insumos de cada talhão, na escala do maior talhão visível. Uso: tabela por talhão (categoria de dados: URL da imagem).
+	measure 'SVG Insumos por ha (barra)' =
+			VAR _v = [Insumos por ha]
+			VAR _mx = MAXX ( ALLSELECTED ( dTalhao[cod_talhao] ), [Insumos por ha] )
+			VAR _w = IF ( _mx > 0, _v / _mx * 112, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'><rect x='2' y='4' width='" & FORMAT ( _w, "0.0", "en-US" ) & "' height='8' rx='2' fill='%233DDC97'><animate attributeName='opacity' from='0' to='1' dur='0.8s' fill='freeze'/></rect></svg>"
+			    )
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: 01b0fff5-b7fa-4153-9434-e258db1de24d
+		dataCategory: ImageUrl
+
+	/// Barra SVG proporcional aos litros de diesel por ha de cada talhão, na escala do maior talhão visível. Uso: tabela por talhão (categoria de dados: URL da imagem).
+	measure 'SVG Diesel por ha (barra)' =
+			VAR _v = [Diesel por ha]
+			VAR _mx = MAXX ( ALLSELECTED ( dTalhao[cod_talhao] ), [Diesel por ha] )
+			VAR _w = IF ( _mx > 0, _v / _mx * 112, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'><rect x='2' y='4' width='" & FORMAT ( _w, "0.0", "en-US" ) & "' height='8' rx='2' fill='%23F5B83D'><animate attributeName='opacity' from='0' to='1' dur='0.8s' fill='freeze'/></rect></svg>"
+			    )
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: ebc06574-ca30-499d-803f-19d250a6e40a
+		dataCategory: ImageUrl
+
+	/// Duas barras divergentes por insumo: efeito preço (dourado) e efeito quantidade/dose (claro). Direita do centro: aumentou o custo. Esquerda: reduziu. Escala do maior efeito visível. Uso: tabela por insumo (categoria de dados: URL da imagem).
+	measure 'SVG Preço x dose (pílula)' =
+			VAR _a = [Efeito preço insumos R$]
+			VAR _b = [Efeito quantidade insumos R$]
+			VAR _mx = MAXX ( ALLSELECTED ( dInsumo[descricao] ), MAX ( ABS ( [Efeito preço insumos R$] ), ABS ( [Efeito quantidade insumos R$] ) ) )
+			VAR _la = IF ( _mx > 0, ABS ( _a ) / _mx * 66, 0 )
+			VAR _lb = IF ( _mx > 0, ABS ( _b ) / _mx * 66, 0 )
+			VAR _xa = IF ( _a >= 0, 70, 70 - _la )
+			VAR _xb = IF ( _b >= 0, 70, 70 - _lb )
+			RETURN
+			    IF (
+			        ISBLANK ( _a ) && ISBLANK ( _b ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='20' viewBox='0 0 140 20'><rect x='69' y='1' width='2' height='18' fill='%238FA89A'/><rect x='" & FORMAT ( _xa, "0.0", "en-US" ) & "' y='3' width='" & FORMAT ( _la, "0.0", "en-US" ) & "' height='6' rx='2' fill='%23F5B83D'/><rect x='" & FORMAT ( _xb, "0.0", "en-US" ) & "' y='11' width='" & FORMAT ( _lb, "0.0", "en-US" ) & "' height='6' rx='2' fill='%23E8F3EC'/></svg>"
+			    )
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: e32f0aec-8219-4a70-be25-2ca5f562232c
+		dataCategory: ImageUrl
+
+	/// Selo vermelho pulsante com o valor (R$ mil) das compras de insumos sem lançamento no realizado. Só aparece quando o valor é maior que zero. Uso: tabela de insumos por categoria (categoria de dados: URL da imagem).
+	measure 'SVG Alerta sem lançamento' =
+			VAR _s = [Insumos sem lançamento no realizado R$]
+			RETURN
+			    IF (
+			        _s > 0,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='20' viewBox='0 0 110 20'><rect width='110' height='20' rx='10' fill='%23F06449'><animate attributeName='opacity' values='1;0.55;1' dur='1.6s' repeatCount='indefinite'/></rect><text x='55' y='14' text-anchor='middle' font-family='Segoe UI' font-size='11' font-weight='700' fill='%230B1F17'>R$ " & FORMAT ( _s / 1000, "#,0.0", "pt-BR" ) & " mil</text></svg>",
+			        BLANK ()
+			    )
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: 1286e3bd-d043-427d-b662-1e36e80e0138
+		dataCategory: ImageUrl
+
+	/// Faixa 4 em 1 em HTML (versão certificada): realizado, orçado, desvio R$ e desvio % dos meses fechados, com entrada animada, barras que crescem e sparkline SVG do acumulado da safra.
+	measure 'HTML KPI Strip (página 1)' =
+			VAR _r = [Realizado (meses fechados)]
+			VAR _o = [Orçado (meses fechados)]
+			VAR _d = [Desvio R$]
+			VAR _p = [Desvio %]
+			VAR _cor = IF ( _d > 0, "#F06449", "#3DDC97" )
+			VAR _mx = MAX ( _r, _o )
+			VAR _wr = FORMAT ( IF ( _mx > 0, _r / _mx * 100, 0 ), "0.0", "en-US" )
+			VAR _wo = FORMAT ( IF ( _mx > 0, _o / _mx * 100, 0 ), "0.0", "en-US" )
+			VAR _wd = FORMAT ( MIN ( 100, ABS ( _p ) / 0.1 * 100 ), "0.0", "en-US" )
+			VAR _pts = ADDCOLUMNS ( VALUES ( dCalendario[MesSafra] ), "@r", [Realizado acumulado safra], "@o", [Orçado acumulado safra] )
+			VAR _top = MAX ( MAXX ( _pts, [@r] ), MAXX ( _pts, [@o] ) )
+			VAR _lr = CONCATENATEX ( FILTER ( _pts, NOT ISBLANK ( [@r] ) ), FORMAT ( ( dCalendario[MesSafra] - 1 ) / 11 * 220, "0.0", "en-US" ) & "," & FORMAT ( 46 - DIVIDE ( [@r], _top ) * 42, "0.0", "en-US" ), " ", dCalendario[MesSafra], ASC )
+			VAR _lo = CONCATENATEX ( FILTER ( _pts, NOT ISBLANK ( [@o] ) ), FORMAT ( ( dCalendario[MesSafra] - 1 ) / 11 * 220, "0.0", "en-US" ) & "," & FORMAT ( 46 - DIVIDE ( [@o], _top ) * 42, "0.0", "en-US" ), " ", dCalendario[MesSafra], ASC )
+			VAR _css = "<style>.w{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-family:'Segoe UI',sans-serif;color:#E8F3EC}.c{position:relative;background:#102B20;border:1px solid #1F4A38;border-radius:10px;padding:10px 14px;overflow:hidden;animation:up .7s ease both}.c:nth-child(2){animation-delay:.12s}.c:nth-child(3){animation-delay:.24s}.c:nth-child(4){animation-delay:.36s}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.l{font-size:11px;color:#8FA89A;text-transform:uppercase;letter-spacing:.07em}.v{font-size:27px;font-weight:700;margin:2px 0 6px}.u{font-size:13px;color:#8FA89A;font-weight:400}.b{height:6px;border-radius:3px;background:#0B1F17;overflow:hidden}.b i{display:block;height:100%;border-radius:3px;animation:g 1.1s ease both}@keyframes g{from{width:0}}.s{position:absolute;right:10px;top:14px}.d{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}</style>"
+			VAR _spark = "<svg class='s' width='110' height='40' viewBox='0 0 220 48'><polyline points='" & _lo & "' fill='none' stroke='#F5B83D' stroke-width='3' stroke-dasharray='6 5' opacity='.8'/><polyline class='d' pathLength='1' points='" & _lr & "' fill='none' stroke='#3DDC97' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+			RETURN
+			    _css & "<div class='w'>"
+			    & "<div class='c'>" & _spark & "<div class='l'>Realizado</div><div class='v'>R$ " & FORMAT ( _r / 1000000, "#,0.00", "pt-BR" ) & "<span class='u'> Mi</span></div><div class='b'><i style='width:" & _wr & "%;background:#3DDC97'></i></div></div>"
+			    & "<div class='c'><div class='l'>Orçado</div><div class='v'>R$ " & FORMAT ( _o / 1000000, "#,0.00", "pt-BR" ) & "<span class='u'> Mi</span></div><div class='b'><i style='width:" & _wo & "%;background:#F5B83D'></i></div></div>"
+			    & "<div class='c'><div class='l'>Desvio R$</div><div class='v' style='color:" & _cor & "'>" & IF ( _d > 0, "+", "" ) & "R$ " & FORMAT ( _d / 1000000, "#,0.00", "pt-BR" ) & "<span class='u'> Mi</span></div><div class='b'><i style='width:" & _wd & "%;background:" & _cor & "'></i></div></div>"
+			    & "<div class='c'><div class='l'>Desvio %</div><div class='v' style='color:" & _cor & "'>" & IF ( _p > 0, "+", "" ) & FORMAT ( _p * 100, "0.0", "pt-BR" ) & "%</div><div class='b'><i style='width:" & _wd & "%;background:" & _cor & "'></i></div></div>"
+			    & "</div>"
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: b57f0e1e-34ac-4d15-bba3-b239c4190989
+
+	/// Cartão de qualidade de dado em HTML (versão certificada): valor, número de lançamentos e peso do que foi lançado em centro de custo SEM CADASTRO, com indicador pulsante.
+	measure 'HTML Alerta SEM CADASTRO (página 2)' =
+			VAR _v = CALCULATE ( [Realizado (meses fechados)], dCentroCusto[cod_cc] = "SEM CADASTRO" )
+			VAR _n = CALCULATE ( COUNTROWS ( fRealizado ), dCentroCusto[cod_cc] = "SEM CADASTRO", KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			VAR _pct = DIVIDE ( _v, [Realizado (meses fechados)] )
+			VAR _w = FORMAT ( MIN ( 100, _pct / 0.01 * 100 ), "0.0", "en-US" )
+			VAR _css = "<style>.w{font-family:'Segoe UI',sans-serif;color:#E8F3EC;padding:4px 6px}.h{display:flex;align-items:center;gap:8px;font-size:11px;color:#F06449;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.p{width:10px;height:10px;border-radius:50%;background:#F06449;animation:pl 1.5s ease-in-out infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(240,100,73,.7)}70%{box-shadow:0 0 0 12px rgba(240,100,73,0)}100%{box-shadow:0 0 0 0 rgba(240,100,73,0)}}.v{font-size:30px;font-weight:700;margin:4px 0 2px;animation:up .8s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.t{font-size:12px;color:#8FA89A}.b{height:5px;border-radius:3px;background:#0B1F17;margin-top:8px;overflow:hidden}.b i{display:block;height:100%;background:#F06449;animation:g 1.2s ease both}@keyframes g{from{width:0}}</style>"
+			RETURN
+			    _css & "<div class='w'><div class='h'><span class='p'></span>Sem cadastro</div><div class='v'>R$ " & FORMAT ( _v / 1000, "#,0.0", "pt-BR" ) & "<span class='t'> mil</span></div><div class='t'>" & FORMAT ( _n, "#,0", "pt-BR" ) & " lançamentos em centro de custo inexistente · " & FORMAT ( _pct * 100, "0.00", "pt-BR" ) & "% do realizado</div><div class='b'><i style='width:" & _w & "%'></i></div></div>"
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: c3f84226-d374-4186-8347-63913bc8b485
+
+	/// Duas pílulas em HTML (versão certificada) com produtividade (sc/ha) e custo por saca com rateio da soja e do milho 2a safra, na safra filtrada.
+	measure 'HTML Pílulas produtividade (página 3)' =
+			VAR _ps = CALCULATE ( [Produtividade realizada (sc/ha)], dCultura[descricao] = "Soja" )
+			VAR _cs = CALCULATE ( [Custo total por saca (com rateio)], dCultura[descricao] = "Soja" )
+			VAR _pm = CALCULATE ( [Produtividade realizada (sc/ha)], dCultura[descricao] = "Milho 2a safra" )
+			VAR _cm = CALCULATE ( [Custo total por saca (com rateio)], dCultura[descricao] = "Milho 2a safra" )
+			VAR _css = "<style>.w{display:flex;gap:12px;font-family:'Segoe UI',sans-serif;color:#E8F3EC}.k{flex:1;background:#102B20;border:1px solid #1F4A38;border-left:4px solid #3DDC97;border-radius:10px;padding:8px 12px;animation:up .7s ease both}.k.m{border-left-color:#F5B83D;animation-delay:.15s}@keyframes up{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}.l{font-size:11px;color:#8FA89A;text-transform:uppercase;letter-spacing:.07em}.v{font-size:20px;font-weight:700}.u{font-size:12px;color:#8FA89A;font-weight:400}</style>"
+			RETURN
+			    _css & "<div class='w'><div class='k'><div class='l'>Soja</div><div class='v'>" & FORMAT ( _ps, "0.0", "pt-BR" ) & "<span class='u'> sc/ha</span></div><div class='v'>R$ " & FORMAT ( _cs, "#,0.00", "pt-BR" ) & "<span class='u'> /sc</span></div></div><div class='k m'><div class='l'>Milho 2a safra</div><div class='v'>" & FORMAT ( _pm, "0.0", "pt-BR" ) & "<span class='u'> sc/ha</span></div><div class='v'>R$ " & FORMAT ( _cm, "#,0.00", "pt-BR" ) & "<span class='u'> /sc</span></div></div></div>"
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: 275354b8-7a24-4abb-9d41-be38690279ba
+
+	/// Equação visual em HTML (versão certificada): orçado de insumos, efeito preço e efeito quantidade (barras proporcionais animadas) e o valor comprado.
+	measure 'HTML Decomposição preço x dose (página 4)' =
+			VAR _o = [Orçado de insumos R$]
+			VAR _c = [Insumos comprados R$]
+			VAR _ep = [Efeito preço insumos R$]
+			VAR _eq = [Efeito quantidade insumos R$]
+			VAR _mx = MAX ( ABS ( _ep ), ABS ( _eq ) )
+			VAR _wp = FORMAT ( IF ( _mx > 0, ABS ( _ep ) / _mx * 100, 0 ), "0.0", "en-US" )
+			VAR _wq = FORMAT ( IF ( _mx > 0, ABS ( _eq ) / _mx * 100, 0 ), "0.0", "en-US" )
+			VAR _cp = IF ( _ep > 0, "#F06449", "#3DDC97" )
+			VAR _cq = IF ( _eq > 0, "#F06449", "#3DDC97" )
+			VAR _css = "<style>.w{font-family:'Segoe UI',sans-serif;color:#E8F3EC;padding:2px 6px}.e{display:flex;align-items:baseline;gap:16px;font-size:13px;color:#8FA89A;margin-bottom:8px}.e b{font-size:22px;color:#E8F3EC}.e .a{color:#3DDC97;font-size:20px}.r{display:grid;grid-template-columns:130px 1fr 130px;align-items:center;gap:10px;margin:7px 0;font-size:12px;color:#8FA89A;text-transform:uppercase;letter-spacing:.06em}.t{height:12px;background:#0B1F17;border-radius:6px;overflow:hidden}.t i{display:block;height:100%;border-radius:6px;animation:g 1.2s ease both}@keyframes g{from{width:0}}.n{font-size:17px;font-weight:700;text-align:right;text-transform:none;letter-spacing:0}</style>"
+			RETURN
+			    _css & "<div class='w'><div class='e'><span>Orçado<br><b>R$ " & FORMAT ( _o / 1000000, "#,0.00", "pt-BR" ) & " Mi</b></span><span class='a'>→</span><span>Comprado<br><b>R$ " & FORMAT ( _c / 1000000, "#,0.00", "pt-BR" ) & " Mi</b></span></div>"
+			    & "<div class='r'><span>Efeito preço</span><div class='t'><i style='width:" & _wp & "%;background:" & _cp & "'></i></div><span class='n' style='color:" & _cp & "'>" & IF ( _ep > 0, "+", "" ) & "R$ " & FORMAT ( _ep / 1000000, "#,0.00", "pt-BR" ) & " Mi</span></div>"
+			    & "<div class='r'><span>Efeito dose</span><div class='t'><i style='width:" & _wq & "%;background:" & _cq & "'></i></div><span class='n' style='color:" & _cq & "'>" & IF ( _eq > 0, "+", "" ) & "R$ " & FORMAT ( _eq / 1000000, "#,0.00", "pt-BR" ) & " Mi</span></div></div>"
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: ed30f340-e5af-4c45-9a9e-529077050643
+
+	/// Medidor horizontal em HTML (versão certificada): R$/l pago pela fazenda contra a média ANP do S10 em MT (dado público real), com efeito preço e efeito litros contra o orçado.
+	measure 'HTML Painel diesel (página 5)' =
+			VAR _pago = [Custo do diesel por litro]
+			VAR _anp = [Preço ANP diesel S10 MT]
+			VAR _dif = [Preço pago vs ANP S10 MT (R$/l)]
+			VAR _ep = [Efeito preço diesel R$]
+			VAR _eq = [Efeito quantidade diesel R$]
+			VAR _lo = MIN ( _pago, _anp ) - 0.8
+			VAR _hi = MAX ( _pago, _anp ) + 0.5
+			VAR _pp = FORMAT ( DIVIDE ( _pago - _lo, _hi - _lo ) * 100, "0.0", "en-US" )
+			VAR _pa = FORMAT ( DIVIDE ( _anp - _lo, _hi - _lo ) * 100, "0.0", "en-US" )
+			VAR _c1 = IF ( _dif > 0, "#F06449", "#3DDC97" )
+			VAR _c2 = IF ( _ep > 0, "#F06449", "#3DDC97" )
+			VAR _c3 = IF ( _eq > 0, "#F06449", "#3DDC97" )
+			VAR _css = "<style>.w{font-family:'Segoe UI',sans-serif;color:#E8F3EC;padding:2px 6px}.g{display:flex;gap:28px;align-items:baseline;margin-bottom:10px}.l{font-size:11px;color:#8FA89A;text-transform:uppercase;letter-spacing:.07em}.v{font-size:24px;font-weight:700}.m{position:relative;height:16px;background:#0B1F17;border-radius:8px;margin:20px 0 6px}.f{position:absolute;left:0;top:0;height:100%;border-radius:8px;animation:g 1.4s ease both}@keyframes g{from{width:0}}.k{position:absolute;top:-6px;width:3px;height:28px;background:#F5B83D;border-radius:2px}.k span{position:absolute;top:-16px;left:-22px;font-size:11px;color:#F5B83D;white-space:nowrap}.s{display:flex;justify-content:space-between;font-size:11px;color:#8FA89A}.x{display:flex;gap:28px;margin-top:12px}.x div{animation:up .8s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.x b{font-size:18px}</style>"
+			RETURN
+			    _css & "<div class='w'><div class='g'><div><div class='l'>Pago pela fazenda</div><div class='v'>R$ " & FORMAT ( _pago, "0.00", "pt-BR" ) & "/l</div></div><div><div class='l'>ANP S10 MT (bomba)</div><div class='v' style='color:#F5B83D'>R$ " & FORMAT ( _anp, "0.00", "pt-BR" ) & "/l</div></div><div><div class='l'>Diferença</div><div class='v' style='color:" & _c1 & "'>" & IF ( _dif > 0, "+", "" ) & "R$ " & FORMAT ( _dif, "0.00", "pt-BR" ) & "/l</div></div></div>"
+			    & "<div class='m'><div class='f' style='width:" & _pp & "%;background:" & _c1 & "'></div><div class='k' style='left:" & _pa & "%'><span>ANP</span></div></div>"
+			    & "<div class='s'><span>R$ " & FORMAT ( _lo, "0.00", "pt-BR" ) & "</span><span>R$ " & FORMAT ( _hi, "0.00", "pt-BR" ) & "</span></div>"
+			    & "<div class='x'><div><div class='l'>Efeito preço vs orçado</div><b style='color:" & _c2 & "'>" & IF ( _ep > 0, "+", "" ) & "R$ " & FORMAT ( _ep / 1000, "#,0", "pt-BR" ) & " mil</b></div><div><div class='l'>Efeito litros vs orçado</div><b style='color:" & _c3 & "'>" & IF ( _eq > 0, "+", "" ) & "R$ " & FORMAT ( _eq / 1000, "#,0", "pt-BR" ) & " mil</b></div></div></div>"
+		displayFolder: Visual (SVG e HTML)
+		lineageTag: 12ac2752-4cf1-4f8a-9a13-3307314c34de
+
 	column 'Coluna oculta'
 		isHidden
 		lineageTag: c613ebba-2f3d-7689-50cf-15bfba60015d

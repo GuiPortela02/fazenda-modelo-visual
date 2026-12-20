@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "p3_custo_ha_ha_fazenda",
   "position": {
-    "x": 440.0,
+    "x": 440,
     "y": 86,
     "z": 5000,
     "height": 270,
-    "width": 400.0,
+    "width": 400,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,7 +27,26 @@
                 }
               },
               "queryRef": "dFazenda.fazenda",
-              "nativeQueryRef": "fazenda"
+              "nativeQueryRef": "fazenda",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dCultura"
+                    }
+                  },
+                  "Property": "descricao"
+                }
+              },
+              "queryRef": "dCultura.descricao",
+              "nativeQueryRef": "descricao"
             }
           ]
         },
@@ -49,24 +68,6 @@
               "displayName": "R$/ha com rateio"
             }
           ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dCultura"
-                    }
-                  },
-                  "Property": "descricao"
-                }
-              },
-              "queryRef": "dCultura.descricao",
-              "nativeQueryRef": "descricao"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -84,8 +85,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

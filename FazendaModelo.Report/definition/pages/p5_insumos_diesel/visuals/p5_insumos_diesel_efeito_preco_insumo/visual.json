@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "p5_insumos_diesel_efeito_preco_insumo",
   "position": {
     "x": 600,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dInsumo.descricao",
-              "nativeQueryRef": "descricao"
+              "nativeQueryRef": "descricao",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

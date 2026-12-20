@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "p3_custo_ha_soja_insumo_x_produtividade",
   "position": {
     "x": 680,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dTalhao.cod_talhao",
-              "nativeQueryRef": "cod_talhao"
+              "nativeQueryRef": "cod_talhao",
+              "active": true
             }
           ]
         },
@@ -46,6 +47,7 @@
               },
               "queryRef": "_Medidas.Insumos por ha",
               "nativeQueryRef": "Insumos por ha",
+              "active": true,
               "displayName": "Insumos (R$/ha)"
             }
           ]
