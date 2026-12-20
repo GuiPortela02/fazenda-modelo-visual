@@ -1,12 +1,12 @@
 # Publicação no GitHub (rascunho, nada foi publicado)
 
-Este arquivo só prepara a publicação. O repositório continua **local**, sem remoto.
+Este arquivo só prepara a publicação (projeto 02). O repositório continua **local**, sem remoto.
 
 ## Sugestões
 
-- **Nome do repositório:** `fazenda-modelo`
+- **Nome do repositório:** `fazenda-modelo-visual`
 - **Visibilidade:** público
-- **Descrição curta (GitHub):** Projeto aberto de custos agrícolas em Power BI (PBIP/TMDL): dados fictícios, Power Query, modelo em estrela, DAX e relatório para a diretoria.
+- **Descrição curta (GitHub):** Projeto aberto de custos agrícolas em Power BI (PBIP/TMDL): dados fictícios, Power Query, modelo em estrela, DAX e relatório visual com Deneb, HTML Content e SVG (visuais certificados).
 - **Topics (8):** `power-bi`, `dax`, `power-query`, `pbip`, `tmdl`, `agronegocio`, `data-modeling`, `portfolio`
 - **Licenças:** MIT (código) e CC BY 4.0 (dados e docs), explicadas no README. O GitHub mostra só uma licença na lateral; não é problema.
 - **Autoria:** todos os commits estão em nome de Guilherme Portela, com o e-mail noreply do GitHub (`119377580+GuiPortela02@users.noreply.github.com`), para não expor o e-mail pessoal.
