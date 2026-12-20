@@ -1,0 +1,44 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parâmetros
+
+queryGroup Staging
+
+queryGroup Fatos
+
+queryGroup Dimensões
+
+queryGroup Exceções
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["pPastaDados","pDataCorte","fnCaminhoArquivo","fnLerCsv","fnTextoParaData","fnTextoParaNumero","fnNormalizarCodigo","fnLimparEspacos","fnChaveFornecedor","fnDespivotarAbaOrcamento","stg_Lancamentos","stg_Apontamentos","stg_InsumosMov","stg_Producao","stg_PlanoContas","stg_CentrosCusto","stg_Talhoes","stg_Fazendas","stg_Culturas","stg_Atividades","stg_Insumos","stg_PrecoDiesel","stg_OrcamentoPremissas","stg_Orcamento","stg_FornecedoresPadrao","stg_LancamentosTratados","stg_ApontamentosTratados","fRealizado","fExcecoes","fOrcado","fOperacoes","fInsumos","fProducao","fPrecoDiesel","fPremissas","dCalendario","dConta","dFazenda","dCentroCusto","dTalhao","dCultura","dAtividade","dInsumo"]
+
+ref table fRealizado
+ref table fExcecoes
+ref table fOrcado
+ref table fOperacoes
+ref table fInsumos
+ref table fProducao
+ref table fPrecoDiesel
+ref table fPremissas
+ref table dCalendario
+ref table dConta
+ref table dCentroCusto
+ref table dTalhao
+ref table dCultura
+ref table dAtividade
+ref table dInsumo
+ref table dFazenda
+ref table _Medidas
+
+ref cultureInfo pt-BR
+

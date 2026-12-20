@@ -1,0 +1,88 @@
+/// Registros descartados ou isolados na limpeza, com o motivo. Sem relacionamentos de propósito: serve para auditoria do que ficou fora dos fatos.
+table fExcecoes
+	lineageTag: 0d149b56-2db0-5031-a241-27a346bff32d
+
+	/// Arquivo de origem do registro.
+	column arquivo
+		dataType: string
+		lineageTag: 1ace83f7-ca42-57d1-89b7-67afc355eaff
+		summarizeBy: none
+		sourceColumn: arquivo
+
+	/// Identificador do registro na origem.
+	column id_registro
+		dataType: string
+		lineageTag: d2ea9659-3a42-54ca-9f99-fd393af6c78f
+		summarizeBy: none
+		sourceColumn: id_registro
+
+	/// Motivo da exceção.
+	column motivo
+		dataType: string
+		lineageTag: 94ad9ffc-8a0b-5150-b6a3-dddfcf3354d6
+		summarizeBy: none
+		sourceColumn: motivo
+
+	/// Data do registro, como veio da origem.
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 43043df9-efb6-5df8-a201-b097db47e193
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cod_conta
+		dataType: string
+		lineageTag: 1ef4e7a9-1feb-546b-847d-3c92a1c81161
+		summarizeBy: none
+		sourceColumn: cod_conta
+
+	column cod_cc
+		dataType: string
+		lineageTag: d1f80bc4-fa6d-5e6f-bc15-e10077d95549
+		summarizeBy: none
+		sourceColumn: cod_cc
+
+	column documento
+		dataType: string
+		lineageTag: 23a1a2ab-80cb-5cea-a318-5e17d8907751
+		summarizeBy: none
+		sourceColumn: documento
+
+	/// Valor original informado.
+	column valor_original
+		dataType: string
+		formatString: "R$" #,0.00
+		lineageTag: 44b5b272-f53e-52e1-bd7d-148060f01eb7
+		summarizeBy: none
+		sourceColumn: valor_original
+
+	/// Observação sobre o tratamento.
+	column observacao
+		dataType: string
+		lineageTag: a3d86476-06dd-510b-87f8-84f96977fa2a
+		summarizeBy: none
+		sourceColumn: observacao
+
+	partition fExcecoes = m
+		mode: import
+		queryGroup: Exceções
+		source =
+				let
+					// Excecoes: registros que NAO entram no realizado porque falta informacao que nao pode ser inventada.
+					// Hoje: lancamentos com valor nulo. Corrigir na origem (ERP) e recarregar.
+					Tratados = stg_LancamentosTratados,
+					SoExcecoes = Table.SelectRows(Tratados, each [motivo_excecao] <> null),
+					ComArquivo = Table.AddColumn(SoExcecoes, "arquivo", each "lancamentos_realizados.csv", type text),
+					ComObservacao = Table.AddColumn(ComArquivo, "observacao", each "Fora de fRealizado. Pedir o valor ao responsavel pelo ERP; nenhum valor foi estimado.", type text),
+					Renomeado = Table.RenameColumns(ComObservacao, {{"id_lancamento", "id_registro"}, {"motivo_excecao", "motivo"}, {"cod_conta_ok", "cod_conta"}, {"cod_cc_ok", "cod_cc"}, {"valor", "valor_original"}}),
+					Resultado = Table.Sort(Renomeado, {{"id_registro", Order.Ascending}}),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"arquivo", "id_registro", "motivo", "data", "cod_conta", "cod_cc", "documento", "valor_original", "observacao"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"arquivo", type text}, {"id_registro", type text}, {"motivo", type text}, {"data", type date}, {"cod_conta", type text}, {"cod_cc", type text}, {"documento", type text}, {"valor_original", type text}, {"observacao", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

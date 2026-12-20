@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p3_custo_ha_tabela_cultura",
+  "position": {
+    "x": 856.0,
+    "y": 86,
+    "z": 6000,
+    "height": 270,
+    "width": 400.0,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dCultura"
+                    }
+                  },
+                  "Property": "descricao"
+                }
+              },
+              "queryRef": "dCultura.descricao",
+              "nativeQueryRef": "descricao",
+              "displayName": "Cultura"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Área plantada (ha)"
+                }
+              },
+              "queryRef": "_Medidas.Área plantada (ha)",
+              "nativeQueryRef": "Área plantada (ha)",
+              "displayName": "Área"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Produtividade realizada (sc/ha)"
+                }
+              },
+              "queryRef": "_Medidas.Produtividade realizada (sc/ha)",
+              "nativeQueryRef": "Produtividade realizada (sc/ha)",
+              "displayName": "sc/ha"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Custo total por saca (com rateio)"
+                }
+              },
+              "queryRef": "_Medidas.Custo total por saca (com rateio)",
+              "nativeQueryRef": "Custo total por saca (com rateio)",
+              "displayName": "R$/saca"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dCultura"
+                  }
+                },
+                "Property": "descricao"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Produtividade e custo por saca'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,102 @@
+/// Lançamentos contábeis realizados (razão), já limpos. Uma linha por lançamento. Valores em reais. Realizado até 30/11/2026.
+table fRealizado
+	lineageTag: 1ac04f78-062e-5ce1-a4a4-63ea6de7a786
+
+	/// Identificador do lançamento.
+	column id_lancamento
+		dataType: string
+		displayFolder: Detalhe do lançamento
+		lineageTag: 9e49b51e-3d3e-5c91-ac67-0be80bd5295b
+		summarizeBy: none
+		sourceColumn: id_lancamento
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 3ba5fcb5-523f-5f39-9396-272af7ec7dee
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cod_conta
+		dataType: string
+		isHidden
+		lineageTag: 3d45c11d-475c-5f03-8100-dc83fc340b85
+		summarizeBy: none
+		sourceColumn: cod_conta
+
+	column cod_cc
+		dataType: string
+		isHidden
+		lineageTag: b615ee08-e343-5073-ab4c-5ec484c3bacf
+		summarizeBy: none
+		sourceColumn: cod_cc
+
+	/// Fornecedor (nome padronizado).
+	column fornecedor
+		dataType: string
+		displayFolder: Detalhe do lançamento
+		lineageTag: 3895beb8-2875-5666-a61d-f2a88861f8bf
+		summarizeBy: none
+		sourceColumn: fornecedor
+
+	/// Número do documento.
+	column documento
+		dataType: string
+		displayFolder: Detalhe do lançamento
+		lineageTag: 7f5f7869-ae80-53a4-96d8-90249e2aa30d
+		summarizeBy: none
+		sourceColumn: documento
+
+	/// Sistema ou arquivo de origem do lançamento.
+	column origem
+		dataType: string
+		displayFolder: Detalhe do lançamento
+		lineageTag: ece2712d-7fbb-56d9-97a0-d325f375fab1
+		summarizeBy: none
+		sourceColumn: origem
+
+	/// Histórico (descrição livre) do lançamento.
+	column historico
+		dataType: string
+		displayFolder: Detalhe do lançamento
+		lineageTag: 6f4e9633-b39f-5c33-9ca8-e030fdff9e84
+		summarizeBy: none
+		sourceColumn: historico
+
+	/// Valor do lançamento em reais.
+	column valor
+		dataType: decimal
+		formatString: "R$" #,0.00
+		lineageTag: e8a2abac-9858-5189-bdf1-5fb75569187c
+		summarizeBy: sum
+		sourceColumn: valor
+
+	/// Correções aplicadas ao lançamento na limpeza (trilha de auditoria).
+	column ajustes
+		dataType: string
+		displayFolder: Auditoria
+		lineageTag: 5e75e66b-3248-54cd-ba3d-dae08ea6d4ef
+		summarizeBy: none
+		sourceColumn: ajustes
+
+	partition fRealizado = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+					// Realizado: lancamentos limpos (sem excecoes). Uma linha por lancamento verdadeiro.
+					Tratados = stg_LancamentosTratados,
+					SemExcecoes = Table.SelectRows(Tratados, each [motivo_excecao] = null),
+					SemValorTexto = Table.RemoveColumns(SemExcecoes, {"valor"}),
+					Renomeado = Table.RenameColumns(SemValorTexto, {{"cod_conta_ok", "cod_conta"}, {"cod_cc_ok", "cod_cc"}, {"fornecedor_ok", "fornecedor"}, {"valor_num", "valor"}}),
+					Resultado = Table.Sort(Renomeado, {{"data", Order.Ascending}, {"id_lancamento", Order.Ascending}}),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"id_lancamento", "data", "cod_conta", "cod_cc", "fornecedor", "documento", "origem", "historico", "valor", "ajustes"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"id_lancamento", type text}, {"data", type date}, {"cod_conta", type text}, {"cod_cc", type text}, {"fornecedor", type text}, {"documento", type text}, {"origem", type text}, {"historico", type text}, {"valor", Currency.Type}, {"ajustes", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

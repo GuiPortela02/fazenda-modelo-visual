@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p5_insumos_diesel_titulo",
+  "position": {
+    "x": 24,
+    "y": 10,
+    "z": 1000,
+    "height": 64,
+    "width": 960,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Compramos diesel e insumos melhor que o previsto?",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Black",
+                      "fontSize": "20pt",
+                      "color": "#143D2B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Diesel: R$/l pago contra a bomba (média ANP do S10 em MT, dado público real) e contra o orçado. Meses fechados.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#4B5C53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

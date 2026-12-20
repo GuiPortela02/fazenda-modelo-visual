@@ -1,0 +1,96 @@
+relationship rel_fRealizado_data__dCalendario
+	fromColumn: fRealizado.data
+	toColumn: dCalendario.Data
+
+relationship rel_fRealizado_cod_conta__dConta
+	fromColumn: fRealizado.cod_conta
+	toColumn: dConta.cod_conta
+
+relationship rel_fRealizado_cod_cc__dCentroCusto
+	fromColumn: fRealizado.cod_cc
+	toColumn: dCentroCusto.cod_cc
+
+relationship rel_fOrcado_data__dCalendario
+	fromColumn: fOrcado.data
+	toColumn: dCalendario.Data
+
+relationship rel_fOrcado_cod_conta__dConta
+	fromColumn: fOrcado.cod_conta
+	toColumn: dConta.cod_conta
+
+relationship rel_fOrcado_cod_cc__dCentroCusto
+	fromColumn: fOrcado.cod_cc
+	toColumn: dCentroCusto.cod_cc
+
+relationship rel_fOperacoes_data__dCalendario
+	fromColumn: fOperacoes.data
+	toColumn: dCalendario.Data
+
+relationship rel_fOperacoes_cod_talhao__dTalhao
+	fromColumn: fOperacoes.cod_talhao
+	toColumn: dTalhao.cod_talhao
+
+relationship rel_fOperacoes_cod_cultura__dCultura
+	fromColumn: fOperacoes.cod_cultura
+	toColumn: dCultura.cod_cultura
+
+relationship rel_fOperacoes_cod_atividade__dAtividade
+	fromColumn: fOperacoes.cod_atividade
+	toColumn: dAtividade.cod_atividade
+
+relationship rel_fInsumos_data__dCalendario
+	fromColumn: fInsumos.data
+	toColumn: dCalendario.Data
+
+relationship rel_fInsumos_cod_talhao__dTalhao
+	fromColumn: fInsumos.cod_talhao
+	toColumn: dTalhao.cod_talhao
+
+relationship rel_fInsumos_cod_cultura__dCultura
+	fromColumn: fInsumos.cod_cultura
+	toColumn: dCultura.cod_cultura
+
+relationship rel_fInsumos_cod_atividade__dAtividade
+	fromColumn: fInsumos.cod_atividade
+	toColumn: dAtividade.cod_atividade
+
+relationship rel_fInsumos_cod_insumo__dInsumo
+	fromColumn: fInsumos.cod_insumo
+	toColumn: dInsumo.cod_insumo
+
+relationship rel_fProducao_data_safra__dCalendario
+	fromColumn: fProducao.data_safra
+	toColumn: dCalendario.Data
+
+relationship rel_fProducao_cod_talhao__dTalhao
+	fromColumn: fProducao.cod_talhao
+	toColumn: dTalhao.cod_talhao
+
+relationship rel_fProducao_cod_cultura__dCultura
+	fromColumn: fProducao.cod_cultura
+	toColumn: dCultura.cod_cultura
+
+relationship rel_fPremissas_data_safra__dCalendario
+	fromColumn: fPremissas.data_safra
+	toColumn: dCalendario.Data
+
+relationship rel_fPremissas_cod_cultura__dCultura
+	fromColumn: fPremissas.cod_cultura
+	toColumn: dCultura.cod_cultura
+
+relationship rel_fPrecoDiesel_mes__dCalendario
+	fromColumn: fPrecoDiesel.mes
+	toColumn: dCalendario.Data
+
+relationship rel_dTalhao_cod_fazenda__dFazenda
+	fromColumn: dTalhao.cod_fazenda
+	toColumn: dFazenda.cod_fazenda
+
+relationship rel_dCentroCusto_cod_fazenda__dFazenda
+	fromColumn: dCentroCusto.cod_fazenda
+	toColumn: dFazenda.cod_fazenda
+
+relationship rel_dCentroCusto_cod_cultura__dCultura
+	fromColumn: dCentroCusto.cod_cultura
+	toColumn: dCultura.cod_cultura
+

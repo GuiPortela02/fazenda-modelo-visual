@@ -1,0 +1,4 @@
+# Dados brutos: preservar bytes e finais de linha (CSV em padrao ERP, CRLF)
+data/raw/* -text
+docs/gabarito/* -text
+*.xlsx binary

@@ -1,0 +1,84 @@
+/// Preço médio mensal do diesel (S10 e comum) por estado (GO, MS e MT), série pública da ANP (Levantamento de Preços de Combustíveis). Único dado real do modelo; o restante é fictício.
+table fPrecoDiesel
+	lineageTag: cfb8a002-e589-5c03-a3b3-42b43f5d4cc8
+
+	column mes
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 4d46594c-4df9-52e2-ad12-dfd09f7b0b8e
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Estado do levantamento (GO, MS ou MT).
+	column uf
+		dataType: string
+		lineageTag: ea013162-db4e-54dd-9e3c-d9dc5604fb12
+		summarizeBy: none
+		sourceColumn: uf
+
+	/// Produto pesquisado (Diesel S10 ou Diesel comum).
+	column produto
+		dataType: string
+		lineageTag: b5d11117-2e73-5135-a095-039b6ed5760e
+		summarizeBy: none
+		sourceColumn: produto
+
+	/// Número de postos pesquisados no mês.
+	column n_postos
+		dataType: int64
+		lineageTag: 9d98994e-2658-530a-b325-12d37df1e775
+		summarizeBy: none
+		sourceColumn: n_postos
+
+	/// Preço médio de revenda, em reais por litro.
+	column preco_medio_revenda
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 9f866551-581e-5c4a-aaa3-7ff79f4a01e0
+		summarizeBy: none
+		sourceColumn: preco_medio_revenda
+
+	/// Preço mínimo de revenda, em reais por litro.
+	column preco_minimo_revenda
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: dc334af5-665a-5fac-8f91-43f47c4e772a
+		summarizeBy: none
+		sourceColumn: preco_minimo_revenda
+
+	/// Preço máximo de revenda, em reais por litro.
+	column preco_maximo_revenda
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 16843ac2-f370-5b30-ae15-faa7e908adc9
+		summarizeBy: none
+		sourceColumn: preco_maximo_revenda
+
+	/// Fonte do dado.
+	column fonte
+		dataType: string
+		lineageTag: 966ee65c-0afc-5813-867b-a60f8507a9b5
+		summarizeBy: none
+		sourceColumn: fonte
+
+	partition fPrecoDiesel = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+					// Preco do diesel (ANP, dado publico real): serie mensal por UF, jan/2023 a dez/2025.
+					Fonte = stg_PrecoDiesel,
+					Convertido = Table.TransformColumns(Fonte, {{"mes", fnTextoParaData, type nullable date}, {"n_postos", each Number.RoundDown(fnTextoParaNumero(_) ?? 0), Int64.Type},
+						{"preco_medio_revenda", fnTextoParaNumero, type nullable number}, {"preco_minimo_revenda", fnTextoParaNumero, type nullable number},
+						{"preco_maximo_revenda", fnTextoParaNumero, type nullable number}}),
+					Resultado = Table.SelectColumns(Convertido, {"mes", "uf", "produto", "n_postos", "preco_medio_revenda", "preco_minimo_revenda", "preco_maximo_revenda", "fonte"}),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"mes", "uf", "produto", "n_postos", "preco_medio_revenda", "preco_minimo_revenda", "preco_maximo_revenda", "fonte"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"mes", type date}, {"uf", type text}, {"produto", type text}, {"n_postos", Int64.Type}, {"preco_medio_revenda", type number}, {"preco_minimo_revenda", type number}, {"preco_maximo_revenda", type number}, {"fonte", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

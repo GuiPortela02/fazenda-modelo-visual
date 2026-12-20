@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_visao_executiva",
+    "p2_contas_cc",
+    "p3_custo_ha",
+    "p4_preco_quantidade",
+    "p5_insumos_diesel"
+  ],
+  "activePageName": "p1_visao_executiva"
+}

@@ -1,0 +1,763 @@
+/// Tabela só para guardar as medidas DAX do projeto, organizadas em pastas (Realizado, Orçado, Desvio, Por hectare, Produção, Diesel). Não tem dados.
+table _Medidas
+	lineageTag: 7adc272f-aa1d-4a34-5e0a-a989f5bb3548
+
+	/// Auxiliar. VERDADEIRO quando o filtro de datas cobre só meses inteiros. O orçado tem grão mensal e não pode ser lido por dia.
+	measure '_Contexto em meses inteiros' =
+			VAR DiasNoContexto = COUNTROWS ( dCalendario )
+			VAR DiasDosMesesInteiros =
+			    CALCULATE (
+			        COUNTROWS ( dCalendario ),
+			        REMOVEFILTERS ( dCalendario ),
+			        VALUES ( dCalendario[InicioMes] )
+			    )
+			RETURN
+			    DiasNoContexto = DiasDosMesesInteiros
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: ec70794e-a83a-b024-25d9-7d7ee67f0772
+
+	/// Auxiliar. VERDADEIRO quando o filtro de datas cobre só safras inteiras (set-ago). Produção e premissas têm grão de safra.
+	measure '_Contexto em safras inteiras' =
+			VAR DiasNoContexto = COUNTROWS ( dCalendario )
+			VAR DiasDasSafrasInteiras =
+			    CALCULATE (
+			        COUNTROWS ( dCalendario ),
+			        REMOVEFILTERS ( dCalendario ),
+			        VALUES ( dCalendario[AnoSafra] )
+			    )
+			RETURN
+			    DiasNoContexto = DiasDasSafrasInteiras
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: ed9fb6be-d3cb-10d8-86c4-db298ac326c2
+
+	/// Custo realizado (lançamentos do ERP já tratados na F2). Não inclui os 9 lançamentos com valor nulo, que ficam em fExcecoes.
+	measure Realizado = SUM ( fRealizado[valor] )
+		formatString: "R$" #,0.00
+		displayFolder: Realizado
+		lineageTag: 1b006c02-9825-7f58-e7be-71e4a0d6c49f
+
+	/// Realizado só dos meses fechados (até pDataCorte, hoje 30/11/2026, coluna dCalendario[MesFechado]). É a base de comparação com o orçado.
+	measure 'Realizado (meses fechados)' =
+			CALCULATE (
+			    [Realizado],
+			    KEEPFILTERS ( dCalendario[MesFechado] = TRUE () )
+			)
+		formatString: "R$" #,0.00
+		displayFolder: Realizado
+		lineageTag: fd01d642-5697-648f-ab0b-aea6dd194807
+
+	/// Realizado acumulado desde 1º de setembro (início do ano-safra) até a última data do filtro, limitado ao último mês fechado. Em meses ainda não fechados fica em branco.
+	measure 'Realizado acumulado safra' =
+			VAR UltimoDiaFechado =
+			    CALCULATE (
+			        MAX ( dCalendario[Data] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        dCalendario[MesFechado] = TRUE ()
+			    )
+			VAR PrimeiroDia = MIN ( dCalendario[Data] )
+			VAR UltimoDia = MIN ( MAX ( dCalendario[Data] ), UltimoDiaFechado )
+			VAR InicioSafra =
+			    DATE ( IF ( MONTH ( UltimoDia ) >= 9, YEAR ( UltimoDia ), YEAR ( UltimoDia ) - 1 ), 9, 1 )
+			RETURN
+			    IF (
+			        PrimeiroDia <= UltimoDiaFechado,
+			        CALCULATE ( [Realizado], DATESBETWEEN ( dCalendario[Data], InicioSafra, UltimoDia ) )
+			    )
+		formatString: "R$" #,0.00
+		displayFolder: Realizado
+		lineageTag: 448b1a17-5bef-f84a-e354-04284ccf6586
+
+	/// O mesmo acumulado, um ano antes: de 1º de setembro da safra anterior até o mesmo dia do ano anterior. Em out/2026 soma set-out/2025.
+	measure 'Realizado acumulado safra anterior' =
+			VAR UltimoDiaFechado =
+			    CALCULATE (
+			        MAX ( dCalendario[Data] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        dCalendario[MesFechado] = TRUE ()
+			    )
+			VAR PrimeiroDia = MIN ( dCalendario[Data] )
+			VAR UltimoDia = MIN ( MAX ( dCalendario[Data] ), UltimoDiaFechado )
+			VAR InicioSafra =
+			    DATE ( IF ( MONTH ( UltimoDia ) >= 9, YEAR ( UltimoDia ), YEAR ( UltimoDia ) - 1 ), 9, 1 )
+			VAR InicioSafraAnterior = EDATE ( InicioSafra, -12 )
+			VAR UltimoDiaAnterior = EDATE ( UltimoDia, -12 )
+			VAR Resultado =
+			    CALCULATE (
+			        [Realizado],
+			        DATESBETWEEN ( dCalendario[Data], InicioSafraAnterior, UltimoDiaAnterior )
+			    )
+			RETURN
+			    IF ( PrimeiroDia <= UltimoDiaFechado, Resultado )
+		formatString: "R$" #,0.00
+		displayFolder: Realizado
+		lineageTag: cfe95622-dffd-d319-9dba-3f17f23ab9f6
+
+	/// Realizado dos mesmos dias, um ano antes, considerando só os meses fechados do filtro. Na safra em andamento compara set-nov/2026 com set-nov/2025.
+	measure 'Realizado safra anterior (mesmo período)' =
+			VAR DatasFechadas =
+			    CALCULATETABLE (
+			        VALUES ( dCalendario[Data] ),
+			        KEEPFILTERS ( dCalendario[MesFechado] = TRUE () )
+			    )
+			RETURN
+			    CALCULATE ( [Realizado], DATEADD ( DatasFechadas, -1, YEAR ) )
+		formatString: "R$" #,0.00
+		displayFolder: Realizado
+		lineageTag: 01053c6c-1d01-82a1-6049-4f29db56c4ca
+
+	/// Realizado (meses fechados) menos o realizado do mesmo período da safra anterior. Em branco quando não há safra anterior para comparar.
+	measure 'Variação vs safra anterior R$' =
+			VAR Atual = [Realizado (meses fechados)]
+			VAR Anterior = [Realizado safra anterior (mesmo período)]
+			RETURN
+			    IF ( NOT ISBLANK ( Anterior ), Atual - Anterior )
+		formatString: "R$" #,0.00
+		displayFolder: Realizado
+		lineageTag: f524be93-979e-4b7b-af1c-9a84631bbb14
+
+	/// Variação do realizado contra o mesmo período da safra anterior, em %. Usa DIVIDE: sem base, fica em branco.
+	measure 'Variação vs safra anterior %' =
+			DIVIDE (
+			    [Variação vs safra anterior R$],
+			    [Realizado safra anterior (mesmo período)]
+			)
+		formatString: 0.0%
+		displayFolder: Realizado
+		lineageTag: 1424cc8b-a0c3-eae4-01cc-f1650768cce6
+
+	/// Orçamento (grão mensal: mês x conta x centro de custo, ligado pelo dia 01 do mês). Fica em branco se o filtro de datas pega só parte de um mês (por exemplo, um dia), porque o orçado não existe por dia.
+	measure Orçado = IF ( [_Contexto em meses inteiros], SUM ( fOrcado[valor] ) )
+		formatString: "R$" #,0.00
+		displayFolder: Orçado
+		lineageTag: c18fe576-70f9-fb15-917d-7a585cc69042
+
+	/// Orçado só dos meses fechados (até pDataCorte). Compara com o realizado sem contar meses que ainda não aconteceram.
+	measure 'Orçado (meses fechados)' =
+			CALCULATE (
+			    [Orçado],
+			    KEEPFILTERS ( dCalendario[MesFechado] = TRUE () )
+			)
+		formatString: "R$" #,0.00
+		displayFolder: Orçado
+		lineageTag: 742fc1fa-ff3b-70e4-cdff-b957c93cac3c
+
+	/// Orçado acumulado desde 1º de setembro até o fim do período do filtro. É a curva completa da safra, inclusive meses futuros.
+	measure 'Orçado acumulado safra' =
+			VAR UltimoDia = MAX ( dCalendario[Data] )
+			VAR InicioSafra =
+			    DATE ( IF ( MONTH ( UltimoDia ) >= 9, YEAR ( UltimoDia ), YEAR ( UltimoDia ) - 1 ), 9, 1 )
+			RETURN
+			    CALCULATE ( [Orçado], DATESBETWEEN ( dCalendario[Data], InicioSafra, UltimoDia ) )
+		formatString: "R$" #,0.00
+		displayFolder: Orçado
+		lineageTag: dbd59edf-945b-b75e-e5b2-6e715848edad
+
+	/// Orçado acumulado desde 1º de setembro, só até o último mês fechado. É o par do Realizado acumulado safra.
+	measure 'Orçado acumulado safra (meses fechados)' =
+			VAR UltimoDiaFechado =
+			    CALCULATE (
+			        MAX ( dCalendario[Data] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        dCalendario[MesFechado] = TRUE ()
+			    )
+			VAR PrimeiroDia = MIN ( dCalendario[Data] )
+			VAR UltimoDia = MIN ( MAX ( dCalendario[Data] ), UltimoDiaFechado )
+			VAR InicioSafra =
+			    DATE ( IF ( MONTH ( UltimoDia ) >= 9, YEAR ( UltimoDia ), YEAR ( UltimoDia ) - 1 ), 9, 1 )
+			RETURN
+			    IF (
+			        PrimeiroDia <= UltimoDiaFechado,
+			        CALCULATE ( [Orçado], DATESBETWEEN ( dCalendario[Data], InicioSafra, UltimoDia ) )
+			    )
+		formatString: "R$" #,0.00
+		displayFolder: Orçado
+		lineageTag: 9da97225-dc13-1040-feb5-66e8a8cba82f
+
+	/// Realizado menos orçado, só nos meses fechados. Positivo = gastou mais que o orçado. Em branco quando o filtro pega parte de um mês.
+	measure 'Desvio R$' =
+			VAR Real = [Realizado (meses fechados)]
+			VAR Orc = [Orçado (meses fechados)]
+			RETURN
+			    IF ( [_Contexto em meses inteiros], Real - Orc )
+		formatString: "R$" #,0.00
+		displayFolder: Desvio
+		lineageTag: 82d43599-dd22-98da-fbd3-45e47791a6a1
+
+	/// Desvio R$ dividido pelo orçado dos meses fechados. Positivo = acima do orçado. Usa DIVIDE: sem orçado, fica em branco (sem erro de divisão).
+	measure 'Desvio %' = DIVIDE ( [Desvio R$], [Orçado (meses fechados)] )
+		formatString: 0.0%
+		displayFolder: Desvio
+		lineageTag: e43a70fc-cc95-5ac4-d556-3414d06adf3a
+
+	/// Realizado acumulado safra menos orçado acumulado safra, os dois até o último mês fechado.
+	measure 'Desvio acumulado safra R$' =
+			VAR Real = [Realizado acumulado safra]
+			VAR Orc = [Orçado acumulado safra (meses fechados)]
+			RETURN
+			    IF ( [_Contexto em meses inteiros], Real - Orc )
+		formatString: "R$" #,0.00
+		displayFolder: Desvio
+		lineageTag: 81c2fb14-698b-98e0-522a-27e61d6ba1ff
+
+	/// Desvio acumulado safra dividido pelo orçado acumulado safra (meses fechados).
+	measure 'Desvio acumulado safra %' = DIVIDE ( [Desvio acumulado safra R$], [Orçado acumulado safra (meses fechados)] )
+		formatString: 0.0%
+		displayFolder: Desvio
+		lineageTag: a6b1f5f7-2873-855e-1a36-af3b9492c572
+
+	/// Área plantada por cultura na safra (fProducao). Talhão com soja e milho 2ª safra soma as duas áreas. Lida sempre no nível da safra, mesmo com filtro de mês. Com várias safras no filtro, soma os hectares de cada safra.
+	measure 'Área plantada (ha)' =
+			CALCULATE (
+			    SUM ( fProducao[area_ha] ),
+			    REMOVEFILTERS ( dCalendario ),
+			    VALUES ( dCalendario[AnoSafra] )
+			)
+		formatString: #,0.0 "ha"
+		displayFolder: Por hectare
+		lineageTag: 892391b4-42bd-cbbf-80b6-fc5483e96142
+
+	/// Área física dos talhões (dTalhao), sem contar duas vezes o talhão com soja e milho.
+	measure 'Área física (ha)' = SUM ( dTalhao[area_ha] )
+		formatString: #,0.0 "ha"
+		displayFolder: Por hectare
+		lineageTag: a9e70fc1-58dc-feda-98da-f595ff3ff5db
+
+	/// Realizado só dos centros de custo produtivos (soja e milho de cada fazenda). Sem frota, administração e SEM CADASTRO.
+	measure 'Realizado direto' = CALCULATE ( [Realizado], KEEPFILTERS ( dCentroCusto[tipo_cc] = "Produtivo" ) )
+		formatString: "R$" #,0.00
+		displayFolder: Por hectare
+		lineageTag: 87752d3a-1173-45c2-9e41-dc6e68a6a1c8
+
+	/// Orçado só dos centros de custo produtivos (soja e milho de cada fazenda).
+	measure 'Orçado direto' = CALCULATE ( [Orçado], KEEPFILTERS ( dCentroCusto[tipo_cc] = "Produtivo" ) )
+		formatString: "R$" #,0.00
+		displayFolder: Por hectare
+		lineageTag: 1699b4c0-0953-f101-292b-2f1d853d82d9
+
+	/// Medida separada de rateio. Parte da frota e da administração que cabe a cada fazenda e cultura. Frota de cada fazenda: pela área plantada de cada cultura na fazenda. Administração central: entre fazendas pela área física, depois entre culturas pela área plantada. Critérios do cadastro (criterio_rateio).
+	measure 'Custo indireto rateado (realizado)' =
+			VAR Grade =
+			    CROSSJOIN (
+			        VALUES ( dCalendario[AnoSafra] ),
+			        CALCULATETABLE (
+			            SUMMARIZE ( dCentroCusto, dCentroCusto[cod_fazenda], dCentroCusto[cod_cultura] ),
+			            KEEPFILTERS ( dCentroCusto[tipo_cc] = "Produtivo" )
+			        )
+			    )
+			RETURN
+			    SUMX (
+			        Grade,
+			        VAR Safra = dCalendario[AnoSafra]
+			        VAR Fazenda = dCentroCusto[cod_fazenda]
+			        VAR Cultura = dCentroCusto[cod_cultura]
+			        VAR AreaCultura =
+			            CALCULATE (
+			                SUM ( fProducao[area_ha] ),
+			                REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra,
+			                REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dFazenda[cod_fazenda] = Fazenda, dCultura[cod_cultura] = Cultura
+			            )
+			        VAR AreaFazenda =
+			            CALCULATE (
+			                SUM ( fProducao[area_ha] ),
+			                REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra,
+			                REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dFazenda[cod_fazenda] = Fazenda
+			            )
+			        VAR AreaFisicaFazenda =
+			            CALCULATE (
+			                SUM ( dTalhao[area_ha] ),
+			                REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ),
+			                dFazenda[cod_fazenda] = Fazenda
+			            )
+			        VAR AreaFisicaTotal =
+			            CALCULATE ( SUM ( dTalhao[area_ha] ), REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ) )
+			        VAR Frota =
+			            CALCULATE (
+			                [Realizado],
+			                REMOVEFILTERS ( dCentroCusto ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dCentroCusto[cod_fazenda] = Fazenda, dCentroCusto[tipo_cc] = "Indireto (frota)"
+			            )
+			        VAR Adm =
+			            CALCULATE (
+			                [Realizado],
+			                REMOVEFILTERS ( dCentroCusto ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dCentroCusto[tipo_cc] = "Administrativo"
+			            )
+			        RETURN
+			            ( Frota + Adm * DIVIDE ( AreaFisicaFazenda, AreaFisicaTotal ) ) * DIVIDE ( AreaCultura, AreaFazenda )
+			    )
+		formatString: "R$" #,0.00
+		displayFolder: Por hectare\Rateio
+		lineageTag: a770fe57-b5c9-bc97-4528-cb922436d5f9
+
+	/// Mesmo rateio do Custo indireto rateado (realizado), aplicado ao orçado da frota e da administração.
+	measure 'Custo indireto rateado (orçado)' =
+			VAR Grade =
+			    CROSSJOIN (
+			        VALUES ( dCalendario[AnoSafra] ),
+			        CALCULATETABLE (
+			            SUMMARIZE ( dCentroCusto, dCentroCusto[cod_fazenda], dCentroCusto[cod_cultura] ),
+			            KEEPFILTERS ( dCentroCusto[tipo_cc] = "Produtivo" )
+			        )
+			    )
+			RETURN
+			    SUMX (
+			        Grade,
+			        VAR Safra = dCalendario[AnoSafra]
+			        VAR Fazenda = dCentroCusto[cod_fazenda]
+			        VAR Cultura = dCentroCusto[cod_cultura]
+			        VAR AreaCultura =
+			            CALCULATE (
+			                SUM ( fProducao[area_ha] ),
+			                REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra,
+			                REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dFazenda[cod_fazenda] = Fazenda, dCultura[cod_cultura] = Cultura
+			            )
+			        VAR AreaFazenda =
+			            CALCULATE (
+			                SUM ( fProducao[area_ha] ),
+			                REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra,
+			                REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dFazenda[cod_fazenda] = Fazenda
+			            )
+			        VAR AreaFisicaFazenda =
+			            CALCULATE (
+			                SUM ( dTalhao[area_ha] ),
+			                REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ),
+			                dFazenda[cod_fazenda] = Fazenda
+			            )
+			        VAR AreaFisicaTotal =
+			            CALCULATE ( SUM ( dTalhao[area_ha] ), REMOVEFILTERS ( dTalhao ), REMOVEFILTERS ( dFazenda ) )
+			        VAR Frota =
+			            CALCULATE (
+			                [Orçado],
+			                REMOVEFILTERS ( dCentroCusto ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dCentroCusto[cod_fazenda] = Fazenda, dCentroCusto[tipo_cc] = "Indireto (frota)"
+			            )
+			        VAR Adm =
+			            CALCULATE (
+			                [Orçado],
+			                REMOVEFILTERS ( dCentroCusto ), REMOVEFILTERS ( dFazenda ), REMOVEFILTERS ( dCultura ),
+			                dCentroCusto[tipo_cc] = "Administrativo"
+			            )
+			        RETURN
+			            ( Frota + Adm * DIVIDE ( AreaFisicaFazenda, AreaFisicaTotal ) ) * DIVIDE ( AreaCultura, AreaFazenda )
+			    )
+		formatString: "R$" #,0.00
+		displayFolder: Por hectare\Rateio
+		lineageTag: 48a50a8f-8f09-9a63-2219-73be54d113ac
+
+	/// Realizado direto (inclui SEM CADASTRO, para nada sumir) mais a parte rateada da frota e da administração. No total, é igual ao Realizado.
+	measure 'Realizado com rateio' =
+			VAR Direto =
+			    CALCULATE ( [Realizado], KEEPFILTERS ( dCentroCusto[tipo_cc] IN { "Produtivo", "SEM CADASTRO" } ) )
+			RETURN
+			    Direto + [Custo indireto rateado (realizado)]
+		formatString: "R$" #,0.00
+		displayFolder: Por hectare\Rateio
+		lineageTag: d2167917-67c3-92c0-5163-74ddd5f64e47
+
+	/// Orçado direto mais a parte rateada do orçado da frota e da administração. No total, é igual ao Orçado.
+	measure 'Orçado com rateio' =
+			VAR Direto =
+			    CALCULATE ( [Orçado], KEEPFILTERS ( dCentroCusto[tipo_cc] IN { "Produtivo", "SEM CADASTRO" } ) )
+			RETURN
+			    Direto + [Custo indireto rateado (orçado)]
+		formatString: "R$" #,0.00
+		displayFolder: Por hectare\Rateio
+		lineageTag: 01ef3678-ba8d-b2ae-1970-38cd2e366b79
+
+	/// Realizado direto dividido pela área plantada. Em branco com filtro de talhão ou de centro de custo (o ERP não lança custo por talhão).
+	measure 'Realizado direto por ha' =
+			IF (
+			    NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dCentroCusto ) ),
+			    DIVIDE ( [Realizado direto], [Área plantada (ha)] )
+			)
+		formatString: """R$"" #,0.00"" /ha"""
+		displayFolder: Por hectare
+		lineageTag: eb711234-bc75-3481-7676-e7fa602292f2
+
+	/// Orçado direto dividido pela área plantada. Em branco com filtro de talhão ou de centro de custo.
+	measure 'Orçado direto por ha' =
+			IF (
+			    NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dCentroCusto ) ),
+			    DIVIDE ( [Orçado direto], [Área plantada (ha)] )
+			)
+		formatString: """R$"" #,0.00"" /ha"""
+		displayFolder: Por hectare
+		lineageTag: 1c582254-73d7-5809-df54-c814b16436a0
+
+	/// Custo total por hectare plantado (direto + frota e administração rateadas). Em branco com filtro de talhão ou de centro de custo.
+	measure 'Realizado com rateio por ha' =
+			IF (
+			    NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dCentroCusto ) ),
+			    DIVIDE ( [Realizado com rateio], [Área plantada (ha)] )
+			)
+		formatString: """R$"" #,0.00"" /ha"""
+		displayFolder: Por hectare
+		lineageTag: 95c32c52-239d-a2e7-9b8d-3730413a80c7
+
+	/// Orçado total por hectare plantado (direto + frota e administração rateadas). Em branco com filtro de talhão ou de centro de custo.
+	measure 'Orçado com rateio por ha' =
+			IF (
+			    NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dCentroCusto ) ),
+			    DIVIDE ( [Orçado com rateio], [Área plantada (ha)] )
+			)
+		formatString: """R$"" #,0.00"" /ha"""
+		displayFolder: Por hectare
+		lineageTag: 009ec394-f33f-b1e0-9bff-2da9f94ba426
+
+	/// Valor dos insumos aplicados (fInsumos) por hectare plantado. Funciona também por talhão, porque a movimentação de insumos tem talhão.
+	measure 'Insumos por ha' =
+			IF (
+			    NOT ISFILTERED ( dCentroCusto ),
+			    DIVIDE ( SUM ( fInsumos[valor] ), [Área plantada (ha)] )
+			)
+		formatString: """R$"" #,0.00"" /ha"""
+		displayFolder: Por hectare
+		lineageTag: f269e0ca-e950-114c-51de-c72955fe7555
+
+	/// Produção colhida em sacas de 60 kg. Só aparece quando o filtro de datas cobre safras inteiras (a produção é da safra, não do mês).
+	measure 'Produção realizada (sc)' = IF ( [_Contexto em safras inteiras], SUM ( fProducao[producao_realizada_sc] ) )
+		formatString: #,0 "sc"
+		displayFolder: Produção
+		lineageTag: 595c61c4-6f54-c89e-e234-cc68ee1cbb58
+
+	/// Área plantada x produtividade orçada, em sacas. Só com safras inteiras no filtro.
+	measure 'Produção orçada (sc)' =
+			IF (
+			    [_Contexto em safras inteiras],
+			    SUMX ( fProducao, fProducao[area_ha] * fProducao[produtividade_orcada_sc_ha] )
+			)
+		formatString: #,0 "sc"
+		displayFolder: Produção
+		lineageTag: 2470fefa-0149-7566-9ed7-b731886a433d
+
+	/// Área dos talhões que já têm produção registrada. Só com safras inteiras no filtro.
+	measure 'Área colhida (ha)' =
+			IF (
+			    [_Contexto em safras inteiras],
+			    CALCULATE ( SUM ( fProducao[area_ha] ), NOT ISBLANK ( fProducao[producao_realizada_sc] ) )
+			)
+		formatString: #,0.0 "ha"
+		displayFolder: Produção
+		lineageTag: 3bf84e12-94c5-b471-38ab-a6b96f4160b1
+
+	/// Produção realizada dividida pela área colhida. Só para uma cultura por vez (saca de soja e saca de milho não se somam).
+	measure 'Produtividade realizada (sc/ha)' =
+			IF (
+			    HASONEVALUE ( dCultura[cod_cultura] ),
+			    DIVIDE ( [Produção realizada (sc)], [Área colhida (ha)] )
+			)
+		formatString: #,0.0 "sc/ha"
+		displayFolder: Produção
+		lineageTag: ec653aab-f275-17fd-65b2-737e6863223f
+
+	/// Produção orçada dividida pela área plantada. Só para uma cultura por vez e safras inteiras.
+	measure 'Produtividade orçada (sc/ha)' =
+			IF (
+			    HASONEVALUE ( dCultura[cod_cultura] ) && [_Contexto em safras inteiras],
+			    DIVIDE ( [Produção orçada (sc)], SUM ( fProducao[area_ha] ) )
+			)
+		formatString: #,0.0 "sc/ha"
+		displayFolder: Produção
+		lineageTag: 83af6087-a5ea-5bef-6e44-d23d7eac0a7d
+
+	/// Realizado direto dividido pela produção colhida. Uma cultura por vez, safras inteiras e já colhidas. Em branco com filtro de talhão ou de centro de custo.
+	measure 'Custo direto por saca' =
+			IF (
+			    HASONEVALUE ( dCultura[cod_cultura] )
+			        && NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dCentroCusto ) ),
+			    DIVIDE ( [Realizado direto], [Produção realizada (sc)] )
+			)
+		formatString: """R$"" #,0.00"" /sc"""
+		displayFolder: Produção
+		lineageTag: 33de868c-fe6e-09fd-cecd-e4af1a9425cf
+
+	/// Realizado com rateio (direto + frota e administração) dividido pela produção colhida. Uma cultura por vez, safras inteiras e já colhidas.
+	measure 'Custo total por saca (com rateio)' =
+			IF (
+			    HASONEVALUE ( dCultura[cod_cultura] )
+			        && NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dCentroCusto ) ),
+			    DIVIDE ( [Realizado com rateio], [Produção realizada (sc)] )
+			)
+		formatString: """R$"" #,0.00"" /sc"""
+		displayFolder: Produção
+		lineageTag: 1ee8d9eb-c8a2-7391-cbad-52b2f7db8993
+
+	/// Valor da movimentação de insumos (fInsumos) nos meses fechados. Base da decomposição preço x quantidade. Respeita filtro de conta (dConta) pela conta do cadastro de insumos.
+	measure 'Insumos comprados R$' =
+			CALCULATE (
+			    SUM ( fInsumos[valor] ),
+			    KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ),
+			    TREATAS ( VALUES ( dConta[cod_conta] ), dInsumo[cod_conta] )
+			)
+		formatString: "R$" #,0.00
+		displayFolder: Desvio\Preço x quantidade
+		lineageTag: 9ef8296d-19d8-48ea-51d5-fe717891c2ed
+
+	/// Orçado das contas de insumo (sementes, fertilizantes e defensivos, contas 1.01 a 1.03) nos meses fechados, para as contas que aparecem no filtro.
+	measure 'Orçado de insumos R$' =
+			VAR ContasInsumo =
+			    CALCULATETABLE (
+			        VALUES ( dInsumo[cod_conta] ),
+			        TREATAS ( VALUES ( dConta[cod_conta] ), dInsumo[cod_conta] )
+			    )
+			RETURN
+			    CALCULATE ( [Orçado (meses fechados)], TREATAS ( ContasInsumo, dConta[cod_conta] ) )
+		formatString: "R$" #,0.00
+		displayFolder: Desvio\Preço x quantidade
+		lineageTag: bc12503b-7fcb-c4d8-9766-de0fe9b9577a
+
+	/// Parte do desvio dos insumos causada por preço: (preço pago - preço orçado) x quantidade comprada. Meses fechados, calculado por safra x cultura x insumo. Em branco com filtro de atividade ou de centro de custo (use fazenda e cultura).
+	measure 'Efeito preço insumos R$' =
+			VAR InsumosVisiveis =
+			    CALCULATETABLE (
+			        VALUES ( dInsumo[cod_insumo] ),
+			        TREATAS ( VALUES ( dConta[cod_conta] ), dInsumo[cod_conta] )
+			    )
+			VAR Grade =
+			    CROSSJOIN ( VALUES ( dCalendario[AnoSafra] ), VALUES ( dCultura[cod_cultura] ), InsumosVisiveis )
+			VAR Resultado =
+			    SUMX (
+			        Grade,
+			        VAR Safra = dCalendario[AnoSafra]
+			        VAR Insumo = dInsumo[cod_insumo]
+			        VAR QtdReal =
+			            CALCULATE ( SUM ( fInsumos[quantidade] ), KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        VAR ValorReal =
+			            CALCULATE ( SUM ( fInsumos[valor] ), KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        VAR PrecoOrc =
+			            CALCULATE (
+			                MAX ( fPremissas[preco_unitario] ),
+			                REMOVEFILTERS ( dCalendario ),
+			                dCalendario[AnoSafra] = Safra,
+			                TREATAS ( { Insumo }, fPremissas[cod_item] )
+			            )
+			        -- (preço pago - preço orçado) x qtd = valor pago - preço orçado x qtd.
+			        -- Sem dividir valor por quantidade: R$ / número arredonda para 4 casas no DAX.
+			        RETURN
+			            IF ( NOT ISBLANK ( PrecoOrc ) && NOT ISBLANK ( QtdReal ), ValorReal - PrecoOrc * QtdReal )
+			    )
+			RETURN
+			    IF ( NOT ( ISFILTERED ( dAtividade ) || ISFILTERED ( dCentroCusto ) ), Resultado )
+		formatString: "R$" #,0.00
+		displayFolder: Desvio\Preço x quantidade
+		lineageTag: d35ab1d0-045c-43a2-c03d-e22d7725c95a
+
+	/// Parte do desvio dos insumos causada por quantidade (dose x área): (quantidade comprada - quantidade orçada) x preço orçado. Quantidade orçada = dose/ha da premissa x área plantada, proporcional ao orçado da conta nos meses fechados. Efeito preço + efeito quantidade = Insumos comprados R$ - Orçado de insumos R$.
+	measure 'Efeito quantidade insumos R$' =
+			VAR InsumosVisiveis =
+			    CALCULATETABLE (
+			        VALUES ( dInsumo[cod_insumo] ),
+			        TREATAS ( VALUES ( dConta[cod_conta] ), dInsumo[cod_conta] )
+			    )
+			VAR Grade =
+			    CROSSJOIN ( VALUES ( dCalendario[AnoSafra] ), VALUES ( dCultura[cod_cultura] ), InsumosVisiveis )
+			VAR Resultado =
+			    SUMX (
+			        Grade,
+			        VAR Safra = dCalendario[AnoSafra]
+			        VAR Insumo = dInsumo[cod_insumo]
+			        VAR Conta = LOOKUPVALUE ( dInsumo[cod_conta], dInsumo[cod_insumo], Insumo )
+			        VAR QtdReal =
+			            CALCULATE ( SUM ( fInsumos[quantidade] ), KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        VAR ValorReal =
+			            CALCULATE ( SUM ( fInsumos[valor] ), KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        VAR PrecoOrc =
+			            CALCULATE (
+			                MAX ( fPremissas[preco_unitario] ),
+			                REMOVEFILTERS ( dCalendario ),
+			                dCalendario[AnoSafra] = Safra,
+			                TREATAS ( { Insumo }, fPremissas[cod_item] )
+			            )
+			        VAR DoseOrc =
+			            CALCULATE (
+			                MAX ( fPremissas[quantidade_por_ha] ),
+			                REMOVEFILTERS ( dCalendario ),
+			                dCalendario[AnoSafra] = Safra,
+			                TREATAS ( { Insumo }, fPremissas[cod_item] )
+			            )
+			        VAR AreaSafra =
+			            CALCULATE ( SUM ( fProducao[area_ha] ), REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra )
+			        VAR OrcContaPeriodo =
+			            CALCULATE (
+			                SUM ( fOrcado[valor] ),
+			                KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ),
+			                TREATAS ( { Conta }, dConta[cod_conta] )
+			            )
+			        VAR OrcContaSafra =
+			            CALCULATE (
+			                SUM ( fOrcado[valor] ),
+			                REMOVEFILTERS ( dCalendario ),
+			                dCalendario[AnoSafra] = Safra,
+			                TREATAS ( { Conta }, dConta[cod_conta] )
+			            )
+			        VAR FracaoPeriodo = DIVIDE ( CONVERT ( OrcContaPeriodo, DOUBLE ), CONVERT ( OrcContaSafra, DOUBLE ) )
+			        VAR QtdOrc = DoseOrc * AreaSafra * FracaoPeriodo
+			        RETURN
+			            SWITCH (
+			                TRUE (),
+			                ISBLANK ( ValorReal ) && ( ISBLANK ( QtdOrc ) || QtdOrc = 0 ), BLANK (),
+			                ISBLANK ( PrecoOrc ), ValorReal,
+			                PrecoOrc * QtdReal - PrecoOrc * QtdOrc
+			            )
+			    )
+			RETURN
+			    IF ( NOT ( ISFILTERED ( dAtividade ) || ISFILTERED ( dCentroCusto ) ), Resultado )
+		formatString: "R$" #,0.00
+		displayFolder: Desvio\Preço x quantidade
+		lineageTag: 7efb1a53-e877-320d-d097-d940b7590d46
+
+	/// Conciliação entre a movimentação de insumos (fInsumos) e o ERP (fRealizado): valor de insumos cujo lançamento não está no realizado (valor nulo no ERP, enviado para fExcecoes). Usa TREATAS pelo id_lancamento, sem relacionamento físico entre as duas fatos.
+	measure 'Insumos sem lançamento no realizado R$' =
+			VAR ValorInsumos = SUM ( fInsumos[valor] )
+			VAR ValorNoRealizado =
+			    CALCULATE (
+			        SUM ( fRealizado[valor] ),
+			        REMOVEFILTERS (),
+			        TREATAS ( VALUES ( fInsumos[id_lancamento] ), fRealizado[id_lancamento] )
+			    )
+			RETURN
+			    ValorInsumos - ValorNoRealizado
+		formatString: "R$" #,0.00
+		displayFolder: Desvio\Preço x quantidade
+		lineageTag: d14d15aa-dfa5-910a-31e7-aff0da69082a
+
+	/// Média simples do preço médio mensal de revenda da ANP, diesel S10, Mato Grosso, nos meses do filtro. Fonte: ANP (dado público). É sempre MT e S10, mesmo com filtro de UF ou produto.
+	measure 'Preço ANP diesel S10 MT' =
+			CALCULATE (
+			    AVERAGE ( fPrecoDiesel[preco_medio_revenda] ),
+			    fPrecoDiesel[uf] = "MT",
+			    fPrecoDiesel[produto] = "Diesel S10"
+			)
+		formatString: """R$"" #,0.000"" /l"""
+		displayFolder: Diesel
+		lineageTag: 6e40f32e-1030-220c-6b2f-6085a128dd5e
+
+	/// Litros de diesel apontados nas operações de campo (fOperacoes).
+	measure 'Litros de diesel' = SUM ( fOperacoes[litros_diesel] )
+		formatString: #,0 "l"
+		displayFolder: Diesel
+		lineageTag: e7e9e74d-413f-5463-39c1-d6a6c42c4fbb
+
+	/// Realizado da conta 2.01.001 (Diesel S10).
+	measure 'Diesel realizado R$' = CALCULATE ( [Realizado], KEEPFILTERS ( dConta[cod_conta] = "2.01.001" ) )
+		formatString: "R$" #,0.00
+		displayFolder: Diesel
+		lineageTag: e06368d7-7bc6-3ea7-be64-15f17821fa93
+
+	/// Orçado da conta 2.01.001 (Diesel S10).
+	measure 'Diesel orçado R$' = CALCULATE ( [Orçado], KEEPFILTERS ( dConta[cod_conta] = "2.01.001" ) )
+		formatString: "R$" #,0.00
+		displayFolder: Diesel
+		lineageTag: 5e73a431-e0ff-c783-19ab-8f4135336520
+
+	/// Diesel realizado R$ dividido pelos litros apontados (preço médio pago). Em branco com filtro de talhão, atividade ou centro de custo (o valor do ERP não tem talhão nem atividade).
+	measure 'Custo do diesel por litro' =
+			IF (
+			    NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dAtividade ) || ISFILTERED ( dCentroCusto ) ),
+			    DIVIDE ( [Diesel realizado R$], [Litros de diesel] )
+			)
+		formatString: """R$"" #,0.000"" /l"""
+		displayFolder: Diesel
+		lineageTag: 6efcf290-004e-2e0d-f3b5-c58c9ba99bd7
+
+	/// Custo do diesel por litro menos o preço médio de revenda ANP (S10, MT) no mesmo período. Negativo = a fazenda pagou menos que a bomba.
+	measure 'Preço pago vs ANP S10 MT (R$/l)' =
+			VAR Pago = [Custo do diesel por litro]
+			VAR Anp = [Preço ANP diesel S10 MT]
+			RETURN
+			    IF ( NOT ISBLANK ( Pago ) && NOT ISBLANK ( Anp ), Pago - Anp )
+		formatString: """R$"" #,0.000"" /l"""
+		displayFolder: Diesel
+		lineageTag: ce3fb291-120c-868d-d5f1-60c68393366c
+
+	/// Litros de diesel apontados por hectare plantado. Funciona também por talhão.
+	measure 'Diesel por ha' = DIVIDE ( [Litros de diesel], [Área plantada (ha)] )
+		formatString: #,0.0 "l/ha"
+		displayFolder: Diesel
+		lineageTag: 64cf5a88-791e-e4d4-b42b-00a262898314
+
+	/// Orçado do diesel nos meses fechados dividido pelo preço orçado da safra (premissa DIESEL de fPremissas).
+	measure 'Litros orçados (meses fechados)' =
+			VAR Resultado =
+			    SUMX (
+			        VALUES ( dCalendario[AnoSafra] ),
+			        VAR Safra = dCalendario[AnoSafra]
+			        VAR PrecoOrc =
+			            CALCULATE (
+			                AVERAGE ( fPremissas[preco_unitario] ),
+			                REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra,
+			                fPremissas[cod_item] = "DIESEL"
+			            )
+			        VAR Orc = CALCULATE ( [Diesel orçado R$], KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        RETURN
+			            DIVIDE ( Orc, PrecoOrc )
+			    )
+			RETURN
+			    IF ( NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dAtividade ) || ISFILTERED ( dCentroCusto ) ), Resultado )
+		formatString: #,0 "l"
+		displayFolder: Diesel
+		lineageTag: 82330b25-6681-8e43-35e6-e1f14bb29a88
+
+	/// Parte do desvio do diesel causada por preço: (preço pago por litro - preço orçado) x litros apontados. Meses fechados. Efeito preço + efeito quantidade = diesel realizado - diesel orçado.
+	measure 'Efeito preço diesel R$' =
+			VAR Resultado =
+			    SUMX (
+			        VALUES ( dCalendario[AnoSafra] ),
+			        VAR Safra = dCalendario[AnoSafra]
+			        VAR PrecoOrc =
+			            CALCULATE (
+			                AVERAGE ( fPremissas[preco_unitario] ),
+			                REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra,
+			                fPremissas[cod_item] = "DIESEL"
+			            )
+			        VAR Litros = CALCULATE ( [Litros de diesel], KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        VAR Valor = CALCULATE ( [Diesel realizado R$], KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        RETURN
+			            IF ( NOT ISBLANK ( PrecoOrc ), Valor - PrecoOrc * Litros )
+			    )
+			RETURN
+			    IF ( NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dAtividade ) || ISFILTERED ( dCentroCusto ) ), Resultado )
+		formatString: "R$" #,0.00
+		displayFolder: Diesel
+		lineageTag: 7a81318d-f431-5705-2ecb-c156758f97fb
+
+	/// Parte do desvio do diesel causada por litros: (litros apontados - litros orçados) x preço orçado. Meses fechados.
+	measure 'Efeito quantidade diesel R$' =
+			VAR Resultado =
+			    SUMX (
+			        VALUES ( dCalendario[AnoSafra] ),
+			        VAR Safra = dCalendario[AnoSafra]
+			        VAR PrecoOrc =
+			            CALCULATE (
+			                AVERAGE ( fPremissas[preco_unitario] ),
+			                REMOVEFILTERS ( dCalendario ), dCalendario[AnoSafra] = Safra,
+			                fPremissas[cod_item] = "DIESEL"
+			            )
+			        VAR Litros = CALCULATE ( [Litros de diesel], KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        VAR Orc = CALCULATE ( [Diesel orçado R$], KEEPFILTERS ( dCalendario[MesFechado] = TRUE () ) )
+			        RETURN
+			            IF ( NOT ISBLANK ( PrecoOrc ), PrecoOrc * Litros - Orc )
+			    )
+			RETURN
+			    IF ( NOT ( ISFILTERED ( dTalhao ) || ISFILTERED ( dAtividade ) || ISFILTERED ( dCentroCusto ) ), Resultado )
+		formatString: "R$" #,0.00
+		displayFolder: Diesel
+		lineageTag: b30f09a3-4709-01f8-5813-6d868142a808
+
+	column 'Coluna oculta'
+		isHidden
+		lineageTag: c613ebba-2f3d-7689-50cf-15bfba60015d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Coluna oculta]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna oculta", BLANK () )
+

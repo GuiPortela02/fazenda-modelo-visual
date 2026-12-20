@@ -1,0 +1,205 @@
+safra;cod_cultura;cod_talhao;area_ha;produtividade_orcada_sc_ha;produtividade_realizada_sc_ha;producao_realizada_sc;status
+2024/25;SOJ;FZ01-T01;361,8;62,0;60,6;21925;Realizada
+2024/25;MIL;FZ01-T01;361,8;110,0;115,0;41607;Realizada
+2024/25;SOJ;FZ01-T02;406,2;62,0;65,0;26403;Realizada
+2024/25;SOJ;FZ01-T03;232,7;62,0;61,7;14358;Realizada
+2024/25;SOJ;FZ01-T04;175,4;62,0;65,6;11506;Realizada
+2024/25;MIL;FZ01-T04;175,4;110,0;123,0;21574;Realizada
+2024/25;SOJ;FZ01-T05;493,4;62,0;65,1;32120;Realizada
+2024/25;MIL;FZ01-T05;493,4;110,0;111,5;55014;Realizada
+2024/25;SOJ;FZ01-T06;263,3;62,0;66,7;17562;Realizada
+2024/25;MIL;FZ01-T06;263,3;110,0;111,0;29226;Realizada
+2024/25;SOJ;FZ01-T07;324,6;62,0;65,3;21196;Realizada
+2024/25;MIL;FZ01-T07;324,6;110,0;104,8;34018;Realizada
+2024/25;SOJ;FZ01-T08;627,7;62,0;65,8;41303;Realizada
+2024/25;MIL;FZ01-T08;627,7;110,0;110,3;69235;Realizada
+2024/25;SOJ;FZ01-T09;378,5;62,0;66,6;25208;Realizada
+2024/25;SOJ;FZ01-T10;177,6;62,0;65,3;11597;Realizada
+2024/25;MIL;FZ01-T10;177,6;110,0;99,2;17618;Realizada
+2024/25;SOJ;FZ01-T11;377,6;62,0;63,6;24015;Realizada
+2024/25;MIL;FZ01-T11;377,6;110,0;119,2;45010;Realizada
+2024/25;SOJ;FZ01-T12;186,9;62,0;65,2;12186;Realizada
+2024/25;MIL;FZ01-T12;186,9;110,0;115,5;21587;Realizada
+2024/25;SOJ;FZ01-T13;208,6;62,0;61,3;12787;Realizada
+2024/25;SOJ;FZ01-T14;256,5;62,0;67,5;17314;Realizada
+2024/25;MIL;FZ01-T14;256,5;110,0;124,5;31934;Realizada
+2024/25;SOJ;FZ01-T15;266,5;62,0;63,3;16869;Realizada
+2024/25;MIL;FZ01-T15;266,5;110,0;111,3;29661;Realizada
+2024/25;SOJ;FZ01-T16;262,7;62,0;62,4;16392;Realizada
+2024/25;SOJ;FZ02-T01;249,1;62,0;55,9;13925;Realizada
+2024/25;MIL;FZ02-T01;249,1;110,0;97,2;24213;Realizada
+2024/25;SOJ;FZ02-T02;385,2;62,0;64,4;24807;Realizada
+2024/25;MIL;FZ02-T02;385,2;110,0;118,8;45762;Realizada
+2024/25;SOJ;FZ02-T03;161,5;62,0;65,6;10594;Realizada
+2024/25;SOJ;FZ02-T04;586,5;62,0;62,8;36832;Realizada
+2024/25;MIL;FZ02-T04;586,5;110,0;111,6;65453;Realizada
+2024/25;SOJ;FZ02-T05;469,8;62,0;56,6;26591;Realizada
+2024/25;MIL;FZ02-T05;469,8;110,0;115,1;54074;Realizada
+2024/25;SOJ;FZ02-T06;399,7;62,0;67,7;27060;Realizada
+2024/25;MIL;FZ02-T06;399,7;110,0;110,6;44207;Realizada
+2024/25;SOJ;FZ02-T07;300,0;62,0;66,2;19860;Realizada
+2024/25;MIL;FZ02-T07;300,0;110,0;109,3;32790;Realizada
+2024/25;SOJ;FZ02-T08;211,1;62,0;64,6;13637;Realizada
+2024/25;MIL;FZ02-T08;211,1;110,0;113,2;23897;Realizada
+2024/25;SOJ;FZ02-T09;186,3;62,0;64,8;12072;Realizada
+2024/25;SOJ;FZ02-T10;166,3;62,0;65,6;10909;Realizada
+2024/25;SOJ;FZ02-T11;305,6;62,0;64,4;19681;Realizada
+2024/25;MIL;FZ02-T11;305,6;110,0;104,3;31874;Realizada
+2024/25;SOJ;FZ02-T12;340,4;62,0;65,1;22160;Realizada
+2024/25;SOJ;FZ02-T13;223,7;62,0;65,5;14652;Realizada
+2024/25;MIL;FZ02-T13;223,7;110,0;105,8;23667;Realizada
+2024/25;SOJ;FZ02-T14;214,8;62,0;64,1;13769;Realizada
+2024/25;MIL;FZ02-T14;214,8;110,0;116,0;24917;Realizada
+2024/25;SOJ;FZ03-T01;384,2;62,0;66,6;25588;Realizada
+2024/25;MIL;FZ03-T01;384,2;110,0;111,3;42761;Realizada
+2024/25;SOJ;FZ03-T02;295,0;62,0;61,2;18054;Realizada
+2024/25;MIL;FZ03-T02;295,0;110,0;111,7;32952;Realizada
+2024/25;SOJ;FZ03-T03;342,0;62,0;61,1;20896;Realizada
+2024/25;SOJ;FZ03-T04;298,0;62,0;61,4;18297;Realizada
+2024/25;MIL;FZ03-T04;298,0;110,0;110,7;32989;Realizada
+2024/25;SOJ;FZ03-T05;250,0;62,0;68,1;17025;Realizada
+2024/25;SOJ;FZ03-T06;287,0;62,0;66,6;19114;Realizada
+2024/25;SOJ;FZ03-T07;323,6;62,0;67,5;21843;Realizada
+2024/25;MIL;FZ03-T07;323,6;110,0;109,0;35272;Realizada
+2024/25;SOJ;FZ03-T08;284,6;62,0;60,8;17304;Realizada
+2024/25;MIL;FZ03-T08;284,6;110,0;116,3;33099;Realizada
+2024/25;SOJ;FZ03-T09;223,2;62,0;72,7;16227;Realizada
+2024/25;MIL;FZ03-T09;223,2;110,0;107,1;23905;Realizada
+2024/25;SOJ;FZ03-T10;112,4;62,0;64,5;7250;Realizada
+2024/25;MIL;FZ03-T10;112,4;110,0;117,9;13252;Realizada
+2025/26;SOJ;FZ01-T01;361,8;62,0;54,5;19718;Realizada
+2025/26;MIL;FZ01-T01;361,8;110,0;99,7;36071;Realizada
+2025/26;SOJ;FZ01-T02;406,2;62,0;56,5;22950;Realizada
+2025/26;SOJ;FZ01-T03;232,7;62,0;60,5;14078;Realizada
+2025/26;SOJ;FZ01-T04;175,4;62,0;57,6;10103;Realizada
+2025/26;MIL;FZ01-T04;175,4;110,0;106,9;18750;Realizada
+2025/26;SOJ;FZ01-T05;493,4;62,0;53,8;26545;Realizada
+2025/26;MIL;FZ01-T05;493,4;110,0;110,2;54373;Realizada
+2025/26;SOJ;FZ01-T06;263,3;62,0;55,7;14666;Realizada
+2025/26;MIL;FZ01-T06;263,3;110,0;99,1;26093;Realizada
+2025/26;SOJ;FZ01-T07;324,6;62,0;64,3;20872;Realizada
+2025/26;MIL;FZ01-T07;324,6;110,0;100,4;32590;Realizada
+2025/26;SOJ;FZ01-T08;627,7;62,0;61,8;38792;Realizada
+2025/26;MIL;FZ01-T08;627,7;110,0;111,5;69989;Realizada
+2025/26;SOJ;FZ01-T09;378,5;62,0;56,2;21272;Realizada
+2025/26;SOJ;FZ01-T10;177,6;62,0;59,0;10478;Realizada
+2025/26;MIL;FZ01-T10;177,6;110,0;86,1;15291;Realizada
+2025/26;SOJ;FZ01-T11;377,6;62,0;57,1;21561;Realizada
+2025/26;MIL;FZ01-T11;377,6;110,0;96,8;36552;Realizada
+2025/26;SOJ;FZ01-T12;186,9;62,0;54,2;10130;Realizada
+2025/26;MIL;FZ01-T12;186,9;110,0;99,8;18653;Realizada
+2025/26;SOJ;FZ01-T13;208,6;62,0;61,9;12912;Realizada
+2025/26;SOJ;FZ01-T14;256,5;62,0;58,9;15108;Realizada
+2025/26;MIL;FZ01-T14;256,5;110,0;107,6;27599;Realizada
+2025/26;SOJ;FZ01-T15;266,5;62,0;57,0;15190;Realizada
+2025/26;MIL;FZ01-T15;266,5;110,0;100,5;26783;Realizada
+2025/26;SOJ;FZ01-T16;262,7;62,0;57,9;15210;Realizada
+2025/26;SOJ;FZ02-T01;249,1;62,0;51,1;12729;Realizada
+2025/26;MIL;FZ02-T01;249,1;110,0;97,2;24213;Realizada
+2025/26;SOJ;FZ02-T02;385,2;62,0;53,7;20685;Realizada
+2025/26;MIL;FZ02-T02;385,2;110,0;108,1;41640;Realizada
+2025/26;SOJ;FZ02-T03;161,5;62,0;56,7;9157;Realizada
+2025/26;SOJ;FZ02-T04;586,5;62,0;62,2;36480;Realizada
+2025/26;MIL;FZ02-T04;586,5;110,0;106,2;62286;Realizada
+2025/26;SOJ;FZ02-T05;469,8;62,0;56,0;26309;Realizada
+2025/26;MIL;FZ02-T05;469,8;110,0;100,6;47262;Realizada
+2025/26;SOJ;FZ02-T06;399,7;62,0;58,1;23223;Realizada
+2025/26;MIL;FZ02-T06;399,7;110,0;106,5;42568;Realizada
+2025/26;SOJ;FZ02-T07;300,0;62,0;57,6;17280;Realizada
+2025/26;MIL;FZ02-T07;300,0;110,0;99,1;29730;Realizada
+2025/26;SOJ;FZ02-T08;211,1;62,0;57,8;12202;Realizada
+2025/26;MIL;FZ02-T08;211,1;110,0;96,8;20434;Realizada
+2025/26;SOJ;FZ02-T09;186,3;62,0;50,6;9427;Realizada
+2025/26;SOJ;FZ02-T10;166,3;62,0;56,5;9396;Realizada
+2025/26;SOJ;FZ02-T11;305,6;62,0;59,3;18122;Realizada
+2025/26;MIL;FZ02-T11;305,6;110,0;102,8;31416;Realizada
+2025/26;SOJ;FZ02-T12;340,4;62,0;61,4;20901;Realizada
+2025/26;SOJ;FZ02-T13;223,7;62,0;56,3;12594;Realizada
+2025/26;MIL;FZ02-T13;223,7;110,0;103,5;23153;Realizada
+2025/26;SOJ;FZ02-T14;214,8;62,0;61,7;13253;Realizada
+2025/26;MIL;FZ02-T14;214,8;110,0;107,3;23048;Realizada
+2025/26;SOJ;FZ03-T01;384,2;62,0;60,6;23283;Realizada
+2025/26;MIL;FZ03-T01;384,2;110,0;103,0;39573;Realizada
+2025/26;SOJ;FZ03-T02;295,0;62,0;58,1;17140;Realizada
+2025/26;MIL;FZ03-T02;295,0;110,0;94,4;27848;Realizada
+2025/26;SOJ;FZ03-T03;342,0;62,0;54,1;18502;Realizada
+2025/26;SOJ;FZ03-T04;298,0;62,0;58,3;17373;Realizada
+2025/26;MIL;FZ03-T04;298,0;110,0;105,7;31499;Realizada
+2025/26;SOJ;FZ03-T05;250,0;62,0;61,9;15475;Realizada
+2025/26;SOJ;FZ03-T06;287,0;62,0;50,5;14494;Realizada
+2025/26;SOJ;FZ03-T07;323,6;62,0;53,4;17280;Realizada
+2025/26;MIL;FZ03-T07;323,6;110,0;104,4;33784;Realizada
+2025/26;SOJ;FZ03-T08;284,6;62,0;63,2;17987;Realizada
+2025/26;MIL;FZ03-T08;284,6;110,0;103,6;29485;Realizada
+2025/26;SOJ;FZ03-T09;223,2;62,0;56,5;12611;Realizada
+2025/26;MIL;FZ03-T09;223,2;110,0;104,0;23213;Realizada
+2025/26;SOJ;FZ03-T10;112,4;62,0;59,0;6632;Realizada
+2025/26;MIL;FZ03-T10;112,4;110,0;101,7;11431;Realizada
+2026/27;SOJ;FZ01-T01;361,8;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T01;361,8;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T02;406,2;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T03;232,7;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T04;175,4;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T04;175,4;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T05;493,4;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T05;493,4;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T06;263,3;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T06;263,3;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T07;324,6;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T07;324,6;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T08;627,7;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T08;627,7;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T09;378,5;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T10;177,6;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T10;177,6;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T11;377,6;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T11;377,6;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T12;186,9;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T12;186,9;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T13;208,6;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T14;256,5;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T14;256,5;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T15;266,5;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ01-T15;266,5;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ01-T16;262,7;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T01;249,1;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T01;249,1;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T02;385,2;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T02;385,2;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T03;161,5;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T04;586,5;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T04;586,5;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T05;469,8;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T05;469,8;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T06;399,7;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T06;399,7;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T07;300,0;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T07;300,0;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T08;211,1;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T08;211,1;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T09;186,3;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T10;166,3;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T11;305,6;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T11;305,6;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T12;340,4;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T13;223,7;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T13;223,7;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ02-T14;214,8;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ02-T14;214,8;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T01;384,2;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ03-T01;384,2;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T02;295,0;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ03-T02;295,0;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T03;342,0;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T04;298,0;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ03-T04;298,0;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T05;250,0;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T06;287,0;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T07;323,6;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ03-T07;323,6;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T08;284,6;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ03-T08;284,6;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T09;223,2;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ03-T09;223,2;112,0;;;Em andamento (estimativa = orcamento)
+2026/27;SOJ;FZ03-T10;112,4;63,0;;;Em andamento (estimativa = orcamento)
+2026/27;MIL;FZ03-T10;112,4;112,0;;;Em andamento (estimativa = orcamento)

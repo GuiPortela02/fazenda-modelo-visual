@@ -1,0 +1,89 @@
+/// Premissas do orçamento por safra e cultura: quantidade e preço por hectare de cada item. Grão de safra (data de ligação = 01/09).
+table fPremissas
+	lineageTag: 1aa728c9-7f74-5d21-bd86-db8d2f9dd6c9
+
+	column safra
+		dataType: string
+		isHidden
+		lineageTag: 109412c1-099a-5b0a-8994-c5bc8c8a7667
+		summarizeBy: none
+		sourceColumn: safra
+
+	column cod_cultura
+		dataType: string
+		isHidden
+		lineageTag: 6775c056-5b4f-558d-8439-692461a16cfb
+		summarizeBy: none
+		sourceColumn: cod_cultura
+
+	/// Código do item (insumo, serviço ou produtividade). Sem relacionamento: nem todo item existe em dInsumo.
+	column cod_item
+		dataType: string
+		lineageTag: 3f626bf5-393f-5e0c-8b80-0e557b1b5eab
+		summarizeBy: none
+		sourceColumn: cod_item
+
+	/// Descrição do item.
+	column descricao
+		dataType: string
+		lineageTag: ea0b22e6-ed88-5379-8957-5eeb4133d24d
+		summarizeBy: none
+		sourceColumn: descricao
+
+	/// Categoria do item.
+	column categoria
+		dataType: string
+		lineageTag: 9b6a4e6f-f92c-5806-952a-72588df23306
+		summarizeBy: none
+		sourceColumn: categoria
+
+	/// Unidade de medida.
+	column unidade
+		dataType: string
+		lineageTag: 09418a3f-dcaa-554b-ad6c-6b405a5f16ff
+		summarizeBy: none
+		sourceColumn: unidade
+
+	/// Quantidade prevista por hectare.
+	column quantidade_por_ha
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1ce26271-c7ff-5076-b31b-fa73a8a44238
+		summarizeBy: none
+		sourceColumn: quantidade_por_ha
+
+	/// Preço unitário previsto, em reais.
+	column preco_unitario
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 851d9443-e92b-5584-88f3-bb16a3c73c93
+		summarizeBy: none
+		sourceColumn: preco_unitario
+
+	column data_safra
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: d417cbaa-f9a9-4a7e-988f-ff3446806e94
+		summarizeBy: none
+		sourceColumn: data_safra
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fPremissas = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+					// Premissas do orçamento: quantidade e preço por hectare de cada item (explicam o orçado de insumos).
+					// data_safra = 1º dia da safra (01/09): liga a premissa ao calendário no grão de safra.
+					Fonte = stg_OrcamentoPremissas,
+					Resultado = Table.TransformColumns(Fonte, {{"quantidade_por_ha", fnTextoParaNumero, type nullable number}, {"preco_unitario", fnTextoParaNumero, type nullable number}}),
+					ComDataSafra = Table.AddColumn(Resultado, "data_safra", each #date(Number.FromText(Text.Start([safra], 4)), 9, 1), type date),
+					ColunasOrdenadas = Table.SelectColumns(ComDataSafra, {"safra", "data_safra", "cod_cultura", "cod_item", "descricao", "categoria", "unidade", "quantidade_por_ha", "preco_unitario"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"safra", type text}, {"data_safra", type date}, {"cod_cultura", type text}, {"cod_item", type text}, {"descricao", type text}, {"categoria", type text}, {"unidade", type text}, {"quantidade_por_ha", type number}, {"preco_unitario", type number}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

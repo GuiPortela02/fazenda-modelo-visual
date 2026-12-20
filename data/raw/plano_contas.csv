@@ -1,0 +1,59 @@
+cod_conta;descricao;cod_conta_pai;nivel;grupo;tipo_conta;ativo;data_inativacao;tipo_custo;criterio_rateio
+1;Custos tecnicos (insumos agronomicos);;1;Tecnicas;Sintetica;S;;;
+2;Custos operacionais;;1;Operacionais;Sintetica;S;;;
+3;Despesas administrativas;;1;Administrativas;Sintetica;S;;;
+1.01;Sementes e tratamentos;1;2;Tecnicas;Sintetica;S;;;
+1.02;Fertilizantes e corretivos;1;2;Tecnicas;Sintetica;S;;;
+1.03;Defensivos agricolas;1;2;Tecnicas;Sintetica;S;;;
+1.04;Assistencia tecnica;1;2;Tecnicas;Sintetica;S;;;
+1.99;Contas legadas (tecnicas);1;2;Tecnicas;Sintetica;S;;;
+2.01;Combustiveis e lubrificantes;2;2;Operacionais;Sintetica;S;;;
+2.02;Maquinas e implementos;2;2;Operacionais;Sintetica;S;;;
+2.03;Mao de obra operacional;2;2;Operacionais;Sintetica;S;;;
+2.04;Servicos terceirizados;2;2;Operacionais;Sintetica;S;;;
+2.05;Arrendamentos;2;2;Operacionais;Sintetica;S;;;
+2.99;Contas legadas (operacionais);2;2;Operacionais;Sintetica;S;;;
+3.01;Pessoal administrativo;3;2;Administrativas;Sintetica;S;;;
+3.02;Servicos e utilidades;3;2;Administrativas;Sintetica;S;;;
+3.03;Impostos e taxas;3;2;Administrativas;Sintetica;S;;;
+3.99;Contas legadas (administrativas);3;2;Administrativas;Sintetica;S;;;
+1.01.001;Sementes de soja;1.01;3;Tecnicas;Analitica;S;;Direto;
+1.01.002;Sementes de milho;1.01;3;Tecnicas;Analitica;S;;Direto;
+1.01.003;Tratamento de sementes e inoculantes;1.01;3;Tecnicas;Analitica;S;;Direto;
+1.02.001;Fertilizantes fosfatados;1.02;3;Tecnicas;Analitica;S;;Direto;
+1.02.002;Fertilizantes potassicos;1.02;3;Tecnicas;Analitica;S;;Direto;
+1.02.003;Fertilizantes nitrogenados;1.02;3;Tecnicas;Analitica;S;;Direto;
+1.02.004;Calcario e gesso;1.02;3;Tecnicas;Analitica;S;;Direto;
+1.02.005;Micronutrientes e foliares;1.02;3;Tecnicas;Analitica;S;;Direto;
+1.03.001;Herbicidas;1.03;3;Tecnicas;Analitica;S;;Direto;
+1.03.002;Fungicidas;1.03;3;Tecnicas;Analitica;S;;Direto;
+1.03.003;Inseticidas;1.03;3;Tecnicas;Analitica;S;;Direto;
+1.03.004;Adjuvantes e oleos;1.03;3;Tecnicas;Analitica;S;;Direto;
+1.04.001;Consultoria agronomica;1.04;3;Tecnicas;Analitica;S;;Direto;
+1.04.002;Analises de solo e foliares;1.04;3;Tecnicas;Analitica;S;;Direto;
+2.01.001;Diesel S10;2.01;3;Operacionais;Analitica;S;;Direto;
+2.01.002;Lubrificantes e graxas;2.01;3;Operacionais;Analitica;S;;Indireto (rateio);Area cultivada por cultura
+2.02.001;Pecas e componentes;2.02;3;Operacionais;Analitica;S;;Indireto (rateio);Area cultivada por cultura
+2.02.002;Pneus e esteiras;2.02;3;Operacionais;Analitica;S;;Indireto (rateio);Area cultivada por cultura
+2.02.003;Oficina terceirizada;2.02;3;Operacionais;Analitica;S;;Indireto (rateio);Area cultivada por cultura
+2.03.001;Salarios de operadores;2.03;3;Operacionais;Analitica;S;;Indireto (rateio);Area cultivada por cultura
+2.03.002;Safristas e diaristas;2.03;3;Operacionais;Analitica;S;;Direto;
+2.03.003;Alimentacao e alojamento;2.03;3;Operacionais;Analitica;S;;Direto;
+2.04.001;Aplicacao aerea;2.04;3;Operacionais;Analitica;S;;Direto;
+2.04.002;Colheita terceirizada;2.04;3;Operacionais;Analitica;S;;Direto;
+2.04.003;Frete e transporte;2.04;3;Operacionais;Analitica;S;;Direto;
+2.04.004;Secagem e armazenagem;2.04;3;Operacionais;Analitica;S;;Direto;
+2.05.001;Arrendamento de terras;2.05;3;Operacionais;Analitica;S;;Direto;
+3.01.001;Salarios administrativos;3.01;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.01.002;Beneficios;3.01;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.02.001;Contabilidade e juridico;3.02;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.02.002;TI e software;3.02;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.02.003;Comunicacao;3.02;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.02.004;Energia eletrica;3.02;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.02.005;Seguros;3.02;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.02.006;Viagens e hospedagem;3.02;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.03.001;ITR e IPTU;3.03;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+3.03.002;Taxas e licencas;3.03;3;Administrativas;Analitica;S;;Administrativo;Area total das fazendas
+1.99.001;Defensivos - conta antiga (desativada);1.99;3;Tecnicas;Analitica;N;31/12/2023;;
+2.99.001;Manutencao geral - conta antiga (desativada);2.99;3;Operacionais;Analitica;N;31/12/2023;;
+3.99.001;Despesas diversas - conta antiga (desativada);3.99;3;Administrativas;Analitica;N;31/12/2023;;

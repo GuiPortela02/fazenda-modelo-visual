@@ -1,0 +1,41 @@
+cod_talhao;cod_fazenda;area_ha;regime_posse;tipo_solo;tem_milho_2a_safra;aplicacao_aerea;colheita_terceirizada
+FZ01-T01;FZ01;361,8;Propria;Argiloso;S;S;S
+FZ01-T02;FZ01;406,2;Arrendada;Argiloso;N;S;N
+FZ01-T03;FZ01;232,7;Propria;Argiloso;N;N;N
+FZ01-T04;FZ01;175,4;Propria;Textura media;S;N;N
+FZ01-T05;FZ01;493,4;Arrendada;Argiloso;S;N;N
+FZ01-T06;FZ01;263,3;Arrendada;Textura media;S;N;S
+FZ01-T07;FZ01;324,6;Arrendada;Textura media;S;N;N
+FZ01-T08;FZ01;627,7;Arrendada;Textura media;S;N;N
+FZ01-T09;FZ01;378,5;Propria;Argiloso;N;N;N
+FZ01-T10;FZ01;177,6;Propria;Arenoso;S;N;N
+FZ01-T11;FZ01;377,6;Arrendada;Textura media;S;N;S
+FZ01-T12;FZ01;186,9;Propria;Textura media;S;S;N
+FZ01-T13;FZ01;208,6;Arrendada;Argiloso;N;S;N
+FZ01-T14;FZ01;256,5;Propria;Argiloso;S;S;N
+FZ01-T15;FZ01;266,5;Propria;Argiloso;S;N;S
+FZ01-T16;FZ01;262,7;Propria;Textura media;N;N;N
+FZ02-T01;FZ02;249,1;Propria;Arenoso;S;S;S
+FZ02-T02;FZ02;385,2;Arrendada;Textura media;S;S;N
+FZ02-T03;FZ02;161,5;Propria;Textura media;N;N;S
+FZ02-T04;FZ02;586,5;Propria;Textura media;S;N;N
+FZ02-T05;FZ02;469,8;Propria;Argiloso;S;S;N
+FZ02-T06;FZ02;399,7;Propria;Argiloso;S;N;S
+FZ02-T07;FZ02;300,0;Propria;Textura media;S;S;S
+FZ02-T08;FZ02;211,1;Propria;Argiloso;S;N;S
+FZ02-T09;FZ02;186,3;Arrendada;Arenoso;N;N;N
+FZ02-T10;FZ02;166,3;Propria;Textura media;N;N;S
+FZ02-T11;FZ02;305,6;Arrendada;Argiloso;S;N;N
+FZ02-T12;FZ02;340,4;Propria;Argiloso;N;S;N
+FZ02-T13;FZ02;223,7;Arrendada;Textura media;S;N;N
+FZ02-T14;FZ02;214,8;Arrendada;Textura media;S;S;S
+FZ03-T01;FZ03;384,2;Arrendada;Textura media;S;S;S
+FZ03-T02;FZ03;295,0;Propria;Argiloso;S;N;N
+FZ03-T03;FZ03;342,0;Arrendada;Arenoso;N;N;N
+FZ03-T04;FZ03;298,0;Propria;Argiloso;S;N;S
+FZ03-T05;FZ03;250,0;Arrendada;Argiloso;N;N;N
+FZ03-T06;FZ03;287,0;Propria;Arenoso;N;N;N
+FZ03-T07;FZ03;323,6;Propria;Argiloso;S;N;N
+FZ03-T08;FZ03;284,6;Propria;Textura media;S;S;N
+FZ03-T09;FZ03;223,2;Propria;Argiloso;S;N;S
+FZ03-T10;FZ03;112,4;Propria;Textura media;S;N;N

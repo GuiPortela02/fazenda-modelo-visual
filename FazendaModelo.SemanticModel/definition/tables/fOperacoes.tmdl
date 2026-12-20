@@ -1,0 +1,96 @@
+/// Apontamentos de máquina por talhão e atividade: área trabalhada, horas e diesel. Uma linha por apontamento.
+table fOperacoes
+	lineageTag: e164a534-9f86-5ea0-86de-d984ef3a7b98
+
+	column id_apontamento
+		dataType: string
+		isHidden
+		lineageTag: 576252ad-fe4d-51f6-a193-c4a91d5d60f4
+		summarizeBy: none
+		sourceColumn: id_apontamento
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: fd528538-1e7e-5565-b51b-c615af35aeeb
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cod_talhao
+		dataType: string
+		isHidden
+		lineageTag: 5f13a63e-e3bb-53fa-88f6-0c21d7d19518
+		summarizeBy: none
+		sourceColumn: cod_talhao
+
+	column cod_cultura
+		dataType: string
+		isHidden
+		lineageTag: f8289dcd-13b5-500e-a7a5-b12417284e41
+		summarizeBy: none
+		sourceColumn: cod_cultura
+
+	column cod_atividade
+		dataType: string
+		isHidden
+		lineageTag: d2c0eb23-c4a4-55fd-8c31-b05bdcf55764
+		summarizeBy: none
+		sourceColumn: cod_atividade
+
+	/// Área trabalhada no apontamento, em hectares.
+	column area_trabalhada_ha
+		dataType: double
+		formatString: #,0.0 "ha"
+		lineageTag: 25095c4d-57c9-545f-b563-ec32d35a6c25
+		summarizeBy: sum
+		sourceColumn: area_trabalhada_ha
+
+	/// Horas de máquina.
+	column horas_maquina
+		dataType: double
+		formatString: #,0.0 "h"
+		lineageTag: 7d19c119-1ba5-538f-8168-79d563d2e726
+		summarizeBy: sum
+		sourceColumn: horas_maquina
+
+	/// Diesel consumido, em litros.
+	column litros_diesel
+		dataType: double
+		formatString: #,0.0 "l"
+		lineageTag: 6bfe3179-e4c3-51cc-9359-e3a1502ce6fd
+		summarizeBy: sum
+		sourceColumn: litros_diesel
+
+	/// Quem executou a operação: Própria, Terceirizada ou Terceirizada (aérea).
+	column execucao
+		dataType: string
+		lineageTag: 4bff6268-840a-5f66-8770-5d311142f9ec
+		summarizeBy: none
+		sourceColumn: execucao
+
+	/// Correções aplicadas ao apontamento na limpeza (trilha de auditoria).
+	column ajustes
+		dataType: string
+		displayFolder: Auditoria
+		lineageTag: 62593231-8285-579b-87d9-f3b2b6a745a5
+		summarizeBy: none
+		sourceColumn: ajustes
+
+	partition fOperacoes = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+					// Operacoes: apontamentos de campo ja limpos. Uma linha por dia x talhao x operacao.
+					Tratados = stg_ApontamentosTratados,
+					Resultado = Table.RenameColumns(Tratados, {{"data_ok", "data"}, {"cod_talhao_ok", "cod_talhao"}, {"area_ok", "area_trabalhada_ha"}, {"horas_num", "horas_maquina"}, {"litros_num", "litros_diesel"}}),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"id_apontamento", "data", "cod_talhao", "cod_cultura", "cod_atividade", "area_trabalhada_ha", "horas_maquina", "litros_diesel", "execucao", "ajustes"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"id_apontamento", type text}, {"data", type date}, {"cod_talhao", type text}, {"cod_cultura", type text}, {"cod_atividade", type text}, {"area_trabalhada_ha", type number}, {"horas_maquina", type number}, {"litros_diesel", type number}, {"execucao", type text}, {"ajustes", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

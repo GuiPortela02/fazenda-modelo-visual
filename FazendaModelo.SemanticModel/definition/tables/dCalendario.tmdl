@@ -1,0 +1,157 @@
+/// Calendário diário de 01/09/2022 a 31/08/2027, com ANO-SAFRA de setembro a agosto (safra 2025/26 = 01/09/2025 a 31/08/2026). Marcada como tabela de datas. Use os campos desta tabela nos filtros e eixos em vez das datas das fatos.
+table dCalendario
+	lineageTag: 43b78952-9c98-595e-bf9f-a9dd0cc588fe
+	dataCategory: Time
+
+	/// Dia do calendário (chave da tabela de datas).
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: a0d95fd9-2e91-54c1-8965-8ab8f3f8eacd
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InicioMes
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: eb6c61b8-2d07-5568-ac77-36e214b421bb
+		summarizeBy: none
+		sourceColumn: InicioMes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Ano civil (jan a dez).
+	column AnoCivil
+		dataType: int64
+		lineageTag: 84130d09-6c4d-5d0e-b544-1915c18df113
+		summarizeBy: none
+		sourceColumn: AnoCivil
+
+	column MesNumero
+		dataType: int64
+		isHidden
+		lineageTag: 5816eccb-cd04-5937-b991-7f9c503d8a39
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	/// Mês abreviado (jan, fev...), ordenado pela ordem da safra.
+	column MesAbrev
+		dataType: string
+		lineageTag: 303e5416-095b-5d44-8e01-c567aa6429a8
+		summarizeBy: none
+		sourceColumn: MesAbrev
+		sortByColumn: MesSafra
+
+	/// Mês e ano civil (ex.: set/26), em ordem cronológica.
+	column MesAno
+		dataType: string
+		lineageTag: 3fceb463-bf2e-5018-9f32-2938f913d515
+		summarizeBy: none
+		sourceColumn: MesAno
+		sortByColumn: MesAnoOrdem
+
+	column MesAnoOrdem
+		dataType: int64
+		isHidden
+		lineageTag: d3677993-25d8-536c-901b-7993812b9308
+		summarizeBy: none
+		sourceColumn: MesAnoOrdem
+
+	/// Ano-safra de setembro a agosto, no formato 2026/27.
+	column AnoSafra
+		dataType: string
+		lineageTag: c5fccf48-6800-5069-a872-09647e9adb2a
+		summarizeBy: none
+		sourceColumn: AnoSafra
+
+	column AnoSafraInicio
+		dataType: int64
+		isHidden
+		lineageTag: 41db87a7-3fc0-5189-9c76-e59412f241f5
+		summarizeBy: none
+		sourceColumn: AnoSafraInicio
+
+	/// Número do mês dentro da safra: setembro = 1 ... agosto = 12.
+	column MesSafra
+		dataType: int64
+		lineageTag: 626ad4c7-cb73-59c3-9dc9-9c0026c3e3a9
+		summarizeBy: none
+		sourceColumn: MesSafra
+
+	/// Trimestre dentro da safra: T1 = set a nov, T2 = dez a fev, T3 = mar a mai, T4 = jun a ago.
+	column TrimestreSafra
+		dataType: string
+		lineageTag: 37a11aad-37d7-5563-a660-659582b4d31c
+		summarizeBy: none
+		sourceColumn: TrimestreSafra
+
+	/// Nome do mês por extenso, ordenado pela ordem da safra (setembro primeiro).
+	column NomeMes
+		dataType: string
+		lineageTag: afb1dad7-fd14-4123-a1a9-0cc22120b7bb
+		summarizeBy: none
+		sourceColumn: NomeMes
+		sortByColumn: MesSafra
+
+	/// Verdadeiro quando o mês inteiro já está realizado, ou seja, termina na data de corte (parâmetro pDataCorte, 30/11/2026).
+	column MesFechado
+		dataType: boolean
+		lineageTag: 8090fec0-fd33-4b69-8961-c030facdae76
+		summarizeBy: none
+		sourceColumn: MesFechado
+
+	hierarchy Safra
+		lineageTag: bfe037c5-498d-485a-85db-5ad7b2204a44
+
+		level AnoSafra
+			lineageTag: 769b84a6-ab06-4863-b230-e14fae5fe5e3
+			column: AnoSafra
+
+		level TrimestreSafra
+			lineageTag: dbab8d14-855c-4fa7-9fbf-17b858951904
+			column: TrimestreSafra
+
+		level NomeMes
+			lineageTag: 35aca6c2-1571-445d-a3bd-71c83df8d6c5
+			column: NomeMes
+
+	partition dCalendario = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+					// Calendário com ANO-SAFRA de setembro a agosto (a safra 2025/26 vai de 01/09/2025 a 31/08/2026).
+					// Começa em 01/09/2022 (safra 2022/23 inteira) para cobrir o diesel da ANP, que vai desde jan/2023.
+					Inicio = #date(2022, 9, 1),
+					Fim = #date(2027, 8, 31),
+					MesesAbrev = {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"},
+					MesesNome = {"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"},
+					Dias = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+					Tabela = Table.FromList(Dias, Splitter.SplitByNothing(), {"Data"}, null, ExtraValues.Error),
+					TipoData = Table.TransformColumnTypes(Tabela, {{"Data", type date}}),
+					ComInicioMes = Table.AddColumn(TipoData, "InicioMes", each Date.StartOfMonth([Data]), type date),
+					ComAnoCivil = Table.AddColumn(ComInicioMes, "AnoCivil", each Date.Year([Data]), Int64.Type),
+					ComMes = Table.AddColumn(ComAnoCivil, "MesNumero", each Date.Month([Data]), Int64.Type),
+					ComMesAbrev = Table.AddColumn(ComMes, "MesAbrev", each MesesAbrev{[MesNumero] - 1}, type text),
+					ComNomeMes = Table.AddColumn(ComMesAbrev, "NomeMes", each MesesNome{[MesNumero] - 1}, type text),
+					ComMesAno = Table.AddColumn(ComNomeMes, "MesAno", each [MesAbrev] & "/" & Text.End(Text.From([AnoCivil]), 2), type text),
+					ComOrdem = Table.AddColumn(ComMesAno, "MesAnoOrdem", each [AnoCivil] * 100 + [MesNumero], Int64.Type),
+					// Ano-safra: setembro a dezembro pertencem à safra que COMEÇA naquele ano; janeiro a agosto, à que começou no ano anterior.
+					ComSafraInicio = Table.AddColumn(ComOrdem, "AnoSafraInicio", each if [MesNumero] >= 9 then [AnoCivil] else [AnoCivil] - 1, Int64.Type),
+					ComSafra = Table.AddColumn(ComSafraInicio, "AnoSafra", each Text.From([AnoSafraInicio]) & "/" & Text.End(Text.From([AnoSafraInicio] + 1), 2), type text),
+					// Mês-safra: setembro = 1 ... agosto = 12 (é a ordem usada para ordenar os nomes dos meses).
+					ComMesSafra = Table.AddColumn(ComSafra, "MesSafra", each if [MesNumero] >= 9 then [MesNumero] - 8 else [MesNumero] + 4, Int64.Type),
+					ComTrimestre = Table.AddColumn(ComMesSafra, "TrimestreSafra", each "T" & Text.From(Number.RoundUp([MesSafra] / 3)), type text),
+					// Mês fechado: o mês inteiro está no passado em relação à data de corte do realizado (parâmetro pDataCorte).
+					Resultado = Table.AddColumn(ComTrimestre, "MesFechado", each Date.EndOfMonth([Data]) <= pDataCorte, type logical),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"Data", "InicioMes", "AnoCivil", "MesNumero", "MesAbrev", "NomeMes", "MesAno", "MesAnoOrdem", "AnoSafra", "AnoSafraInicio", "MesSafra", "TrimestreSafra", "MesFechado"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"Data", type date}, {"InicioMes", type date}, {"AnoCivil", Int64.Type}, {"MesNumero", Int64.Type}, {"MesAbrev", type text}, {"NomeMes", type text}, {"MesAno", type text}, {"MesAnoOrdem", Int64.Type}, {"AnoSafra", type text}, {"AnoSafraInicio", Int64.Type}, {"MesSafra", Int64.Type}, {"TrimestreSafra", type text}, {"MesFechado", type logical}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+/// Atividades de campo (plantio, pulverização, colheita etc.) e o grupo de cada uma.
+table dAtividade
+	lineageTag: 9cd36691-ca95-56bd-b834-66bb368e969b
+
+	/// Código da atividade.
+	column cod_atividade
+		dataType: string
+		lineageTag: 5808e1bc-7458-5a15-a9f9-b019b7924e3c
+		summarizeBy: none
+		sourceColumn: cod_atividade
+
+	/// Nome da atividade.
+	column descricao
+		dataType: string
+		lineageTag: 31f9ef07-ce9d-569a-8829-2bc960c5f530
+		summarizeBy: none
+		sourceColumn: descricao
+
+	/// Grupo da atividade.
+	column grupo
+		dataType: string
+		lineageTag: 5428754f-9376-50f2-b4ca-be85f4289cf8
+		summarizeBy: none
+		sourceColumn: grupo
+
+	partition dAtividade = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+					// Cadastro de atividades de campo (preparo, plantio, tratos, colheita).
+					Resultado = stg_Atividades,
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"cod_atividade", "descricao", "grupo"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"cod_atividade", type text}, {"descricao", type text}, {"grupo", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

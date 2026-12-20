@@ -1,0 +1,52 @@
+/// Orçamento por mês, conta e centro de custo, em reais. Grão mensal: a data é sempre o dia 01 do mês; use mês ou safra do calendário, não o dia.
+table fOrcado
+	lineageTag: 030d7d75-93f5-5f23-a893-4f04a7e161b1
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 3e9b4698-857b-5cb2-8e01-2cddbd900d01
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cod_conta
+		dataType: string
+		isHidden
+		lineageTag: f9af6371-2819-5923-89eb-773dc1426761
+		summarizeBy: none
+		sourceColumn: cod_conta
+
+	column cod_cc
+		dataType: string
+		isHidden
+		lineageTag: 27ac8311-6e0c-5b06-baf3-172f0f4a8ea1
+		summarizeBy: none
+		sourceColumn: cod_cc
+
+	/// Valor orçado em reais.
+	column valor
+		dataType: decimal
+		formatString: "R$" #,0.00
+		lineageTag: 74174bce-9f0d-5eb7-babe-3319b06f12e1
+		summarizeBy: sum
+		sourceColumn: valor
+
+	partition fOrcado = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+					// Orcado: uma linha por conta x centro de custo x mes (grao mensal), das 3 abas de safra.
+					Abas = stg_Orcamento,
+					Despivotadas = Table.AddColumn(Abas, "linhas", each fnDespivotarAbaOrcamento([tabela])),
+					Resultado = Table.Combine(Despivotadas[linhas]),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"data", "cod_conta", "cod_cc", "valor"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"data", type date}, {"cod_conta", type text}, {"cod_cc", type text}, {"valor", Currency.Type}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

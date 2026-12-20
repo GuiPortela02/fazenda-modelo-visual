@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p5_insumos_diesel_rodape",
+  "position": {
+    "x": 24,
+    "y": 686,
+    "z": 2000,
+    "height": 26,
+    "width": 1232,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Dados fictícios ilustrativos (só o preço do diesel ANP é dado público real) · Meses fechados até nov/2026 · Desvio = realizado − orçado: positivo (vermelho) é gasto acima do orçado · Guilherme Portela · Dados no Agro",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8pt",
+                      "color": "#4B5C53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

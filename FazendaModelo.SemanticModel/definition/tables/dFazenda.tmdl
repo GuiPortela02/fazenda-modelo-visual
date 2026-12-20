@@ -1,0 +1,61 @@
+/// Fazendas da Agro Santa Aurora (fictícia), mais os membros CORP (custos corporativos, sem fazenda) e SEM CADASTRO (código que não existe no cadastro). Filtra centros de custo e talhões ao mesmo tempo.
+table dFazenda
+	lineageTag: d25b8c6f-aa38-4106-803a-cf3429f65166
+
+	/// Código da fazenda (FZ01, FZ02, FZ03), CORP ou SEM CADASTRO.
+	column cod_fazenda
+		dataType: string
+		lineageTag: 776f1cfb-ba55-4280-865c-e21ddb6980e3
+		summarizeBy: none
+		sourceColumn: cod_fazenda
+
+	/// Nome da fazenda.
+	column fazenda
+		dataType: string
+		lineageTag: 1d0dc44e-f1da-4954-8574-84768e9a2b73
+		summarizeBy: none
+		sourceColumn: fazenda
+
+	/// Município da sede.
+	column municipio
+		dataType: string
+		lineageTag: dec9bcad-7294-456a-8e92-dd9cb5baac91
+		summarizeBy: none
+		sourceColumn: municipio
+
+	/// Estado.
+	column uf
+		dataType: string
+		lineageTag: 0f349e28-4250-4372-8ae0-1600d44bc7de
+		summarizeBy: none
+		sourceColumn: uf
+
+	/// Área total cadastrada da fazenda, em hectares.
+	column area_total_ha
+		dataType: double
+		formatString: #,0.0 "ha"
+		lineageTag: 2e93da61-251b-4d12-b0fd-5ba1c1061fe1
+		summarizeBy: none
+		sourceColumn: area_total_ha
+
+	partition dFazenda = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+					// Dimensão compartilhada de fazendas: filtra, de uma vez, centros de custo (custos) e talhões (operações, insumos, produção).
+					// Dois membros extras: "CORP" (custos corporativos, sem fazenda) e "SEM CADASTRO" (código que não existe no cadastro).
+					Fazendas = stg_Fazendas,
+					Renomeada = Table.RenameColumns(Fazendas, {{"nome_fazenda", "fazenda"}}),
+					AreaNumero = Table.TransformColumns(Renomeada, {{"area_total_ha", fnTextoParaNumero, type nullable number}}),
+					ComEspeciais = Table.InsertRows(AreaNumero, Table.RowCount(AreaNumero), {
+						[cod_fazenda = "CORP", fazenda = "Corporativo", municipio = null, uf = null, area_total_ha = null],
+						[cod_fazenda = "SEM CADASTRO", fazenda = "SEM CADASTRO", municipio = null, uf = null, area_total_ha = null]}),
+					Resultado = Table.Sort(ComEspeciais, {{"cod_fazenda", Order.Ascending}}),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"cod_fazenda", "fazenda", "municipio", "uf", "area_total_ha"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"cod_fazenda", type text}, {"fazenda", type text}, {"municipio", type text}, {"uf", type text}, {"area_total_ha", type number}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

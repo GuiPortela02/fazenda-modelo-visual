@@ -1,0 +1,454 @@
+expression pPastaDados = "C:\FazendaModelo\data\raw" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2c7e20c9-9fce-523d-b48d-033afdc01a0d
+	queryGroup: Parâmetros
+
+	annotation PBI_ResultType = Text
+
+expression fnCaminhoArquivo =
+		(arquivo as text) as text =>
+		let
+			// Junta a pasta do parametro pPastaDados com o nome do arquivo (aceita a pasta com ou sem "\" no fim).
+			Caminho = Text.TrimEnd(pPastaDados, "\") & "\" & arquivo
+		in
+			Caminho
+	lineageTag: 5179144c-8a79-5d38-a1f4-814c96fda077
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression fnLerCsv =
+		(arquivo as text) as table =>
+		let
+			// Le um CSV do "ERP" (separador ;, UTF-8) como TEXTO PURO.
+			// Nada de tipo automatico: quem converte data e numero sao os passos nomeados mais adiante.
+			Bruto = Csv.Document(File.Contents(fnCaminhoArquivo(arquivo)), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+			ComCabecalho = Table.PromoteHeaders(Bruto, [PromoteAllScalars = true])
+		in
+			ComCabecalho
+	lineageTag: 5f1a9619-2978-52db-95d3-5412cc6f3aec
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression fnTextoParaData =
+		(texto as nullable text) as nullable date =>
+		let
+			// Converte as 4 formas de data que aparecem no export:
+			//   dd/MM/aaaa (padrao), dd/MM/aa, dd.MM.aaaa e aaaa-MM-dd.
+			// Devolve nulo se nao der para interpretar (o chamador manda para a tabela de excecoes).
+			t = Text.Trim(texto ?? ""),
+			ehIso = Text.Contains(t, "-"),
+			partes = if t = "" then {} else if ehIso then Text.Split(t, "-") else Text.Split(Text.Replace(t, ".", "/"), "/"),
+			converter = () =>
+				let
+					p0 = Number.FromText(partes{0}, "en-US"),
+					p1 = Number.FromText(partes{1}, "en-US"),
+					p2 = Number.FromText(partes{2}, "en-US"),
+					dia = if ehIso then p2 else p0,
+					ano0 = if ehIso then p0 else p2,
+					// ano de 2 digitos: todos os dados sao deste seculo
+					ano = if ano0 < 100 then 2000 + ano0 else ano0
+				in
+					#date(ano, p1, dia),
+			resultado = if List.Count(partes) = 3 then try converter() otherwise null else null
+		in
+			resultado
+	lineageTag: 5fe36ce6-c73c-583a-a09e-dcce31238828
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression fnTextoParaNumero =
+		(texto as nullable text) as nullable number =>
+		let
+			// Converte numero em texto. Aceita "1234,56" (padrao BR), "R$ 20.196,70" e "9843.76" (ponto decimal).
+			// Regra: se tem virgula, o ponto e separador de milhar; se nao tem, o ponto e decimal.
+			t0 = Text.Trim(texto ?? ""),
+			t1 = Text.Trim(Text.Replace(Text.Replace(Text.Replace(t0, "R$", ""), " ", ""), "#(00A0)", "")),
+			t2 = if Text.Contains(t1, ",") then Text.Replace(Text.Replace(t1, ".", ""), ",", ".") else t1,
+			resultado = if t2 = "" then null else try Number.FromText(t2, "en-US") otherwise null
+		in
+			resultado
+	lineageTag: 3acb210e-9687-50f4-a06a-c6084f1e05df
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression fnNormalizarCodigo =
+		(codigo as nullable text, validos as list, semCadastro as text) as text =>
+		let
+			// Padroniza um codigo (centro de custo ou talhao): maiusculas, sem espacos nas pontas,
+			// espaco vira hifen e "F01-..." vira "FZ01-...". Se ainda assim nao existir no cadastro,
+			// devolve o marcador "SEM CADASTRO" (o erro fica visivel no relatorio, nao some).
+			t0 = Text.Upper(Text.Trim(codigo ?? "")),
+			t1 = Text.Replace(t0, " ", "-"),
+			t2 = if Text.StartsWith(t1, "F") and not Text.StartsWith(t1, "FZ") then "FZ" & Text.Middle(t1, 1) else t1,
+			resultado = if List.Contains(validos, t2) then t2 else semCadastro
+		in
+			resultado
+	lineageTag: a8921e6a-dfe5-53d3-8e2d-5c6d84b4ca06
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression fnLimparEspacos =
+		(texto as nullable text) as text =>
+		let
+			// Tira espacos das pontas e junta espacos repetidos no meio.
+			palavras = List.Select(Text.Split(Text.Trim(texto ?? ""), " "), each _ <> ""),
+			resultado = Text.Combine(palavras, " ")
+		in
+			resultado
+	lineageTag: dcb55b99-5916-5ed0-bd77-b61308821a9b
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression fnChaveFornecedor =
+		(nome as nullable text) as text =>
+		let
+			// Chave de comparacao do fornecedor: MAIUSCULAS, so letras e numeros.
+			// "Defensivos Planalto S.A." e "DEFENSIVOS PLANALTO SA " geram a mesma chave.
+			resultado = Text.Select(Text.Upper(nome ?? ""), {"A".."Z", "0".."9"})
+		in
+			resultado
+	lineageTag: 21b7981e-159f-5bb9-8675-3ce18f4c1fbf
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression fnDespivotarAbaOrcamento =
+		(tabelaAba as table) as table =>
+		let
+			MesesAbrev = {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"},
+			// A aba tem titulo e aviso no alto. O cabecalho verdadeiro e a linha cuja 1a coluna e "Conta".
+			PosicaoCabecalho = List.PositionOf(Table.Column(tabelaAba, "Column1"), "Conta"),
+			SemTitulo = Table.Skip(tabelaAba, PosicaoCabecalho),
+			ComCabecalho = Table.PromoteHeaders(SemTitulo, [PromoteAllScalars = true]),
+			// A ultima linha (Conta = "TOTAL") e soma estatica: sai, senao o total seria contado duas vezes.
+			SemLinhaTotal = Table.SelectRows(ComCabecalho, each [Conta] <> null and [Conta] <> "TOTAL"),
+			// A coluna "Total safra" tambem e soma estatica, e a descricao ja existe em dConta.
+			SemColunasTotais = Table.RemoveColumns(SemLinhaTotal, {"Total safra", "Descricao da conta"}),
+			// Meses em colunas viram linhas (uma linha por conta x centro de custo x mes).
+			MesesEmLinhas = Table.UnpivotOtherColumns(SemColunasTotais, {"Conta", "Centro de custo"}, "mes_texto", "valor"),
+			// Celula vazia = sem orcamento naquele mes: nao gera linha.
+			SemVazios = Table.SelectRows(MesesEmLinhas, each [valor] <> null),
+			// "set/24" -> 01/09/2024
+			ComData = Table.AddColumn(SemVazios, "data", each
+				let
+					partes = Text.Split(Text.Trim(Text.From([mes_texto])), "/"),
+					mes = List.PositionOf(MesesAbrev, Text.Lower(partes{0})) + 1,
+					ano = 2000 + Number.FromText(partes{1}, "en-US")
+				in
+					#date(ano, mes, 1), type date),
+			Renomeado = Table.RenameColumns(ComData, {{"Conta", "cod_conta"}, {"Centro de custo", "cod_cc"}}),
+			Resultado = Table.SelectColumns(Renomeado, {"data", "cod_conta", "cod_cc", "valor"})
+		in
+			Resultado
+	lineageTag: 723853c9-4826-56b8-bcb8-a1e108ef76e6
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Function
+
+expression stg_Lancamentos =
+		let
+			// Fonte bruta: lancamentos_realizados.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("lancamentos_realizados.csv")
+		in
+			Fonte
+	lineageTag: 0b29e9fb-0fba-5676-8828-cd5daade7398
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Apontamentos =
+		let
+			// Fonte bruta: apontamentos_operacionais.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("apontamentos_operacionais.csv")
+		in
+			Fonte
+	lineageTag: e5252d59-9a58-59c0-8199-6022eecc9b9a
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_InsumosMov =
+		let
+			// Fonte bruta: insumos_movimentacao.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("insumos_movimentacao.csv")
+		in
+			Fonte
+	lineageTag: 7b530892-b980-5310-ae26-8a395ed75d06
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Producao =
+		let
+			// Fonte bruta: producao.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("producao.csv")
+		in
+			Fonte
+	lineageTag: 17cc134b-407c-50f3-b7c8-cdef7acf9a93
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_PlanoContas =
+		let
+			// Fonte bruta: plano_contas.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("plano_contas.csv")
+		in
+			Fonte
+	lineageTag: a6448971-bc32-5766-a343-d8bfaf5dfddd
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_CentrosCusto =
+		let
+			// Fonte bruta: cadastro_centros_custo.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("cadastro_centros_custo.csv")
+		in
+			Fonte
+	lineageTag: 553db84c-4fd5-5d8f-94a9-e160e8dae448
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Talhoes =
+		let
+			// Fonte bruta: cadastro_talhoes.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("cadastro_talhoes.csv")
+		in
+			Fonte
+	lineageTag: 86d71628-a177-5ae2-9d49-044b9d135e5e
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Fazendas =
+		let
+			// Fonte bruta: cadastro_fazendas.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("cadastro_fazendas.csv")
+		in
+			Fonte
+	lineageTag: a703cccd-2fe9-5c63-bce4-144f8dcb8df0
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Culturas =
+		let
+			// Fonte bruta: cadastro_culturas.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("cadastro_culturas.csv")
+		in
+			Fonte
+	lineageTag: 34d96bdf-3ae3-53bf-921d-b59e311c2f19
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Atividades =
+		let
+			// Fonte bruta: cadastro_atividades.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("cadastro_atividades.csv")
+		in
+			Fonte
+	lineageTag: 70d007bf-133f-570b-8441-78d3c7bfa034
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Insumos =
+		let
+			// Fonte bruta: cadastro_insumos.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("cadastro_insumos.csv")
+		in
+			Fonte
+	lineageTag: 2b688952-4177-51eb-9e53-19206f8249cb
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_PrecoDiesel =
+		let
+			// Fonte bruta: precos_diesel_anp.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("precos_diesel_anp.csv")
+		in
+			Fonte
+	lineageTag: a12f5a15-7315-57c9-a630-a7fc0474299f
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_OrcamentoPremissas =
+		let
+			// Fonte bruta: orcamento_premissas.csv, tudo como texto. Sem nenhuma correcao (a limpeza fica nas consultas "Tratados" e nas finais).
+			Fonte = fnLerCsv("orcamento_premissas.csv")
+		in
+			Fonte
+	lineageTag: 409d9d8c-8f9d-5c6f-ac98-8aaa24bbcbe5
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_Orcamento =
+		let
+			// Fonte bruta: orcamento.xlsx (uma aba por safra). Aqui so se abre o arquivo e se listam as abas;
+			// o recorte de cabecalho, o unpivot e a remocao dos totais ficam em fnDespivotarAbaOrcamento.
+			Arquivo = Excel.Workbook(File.Contents(fnCaminhoArquivo("orcamento.xlsx")), false, true),
+			SoAbas = Table.SelectRows(Arquivo, each [Kind] = "Sheet"),
+			Renomeado = Table.RenameColumns(Table.SelectColumns(SoAbas, {"Name", "Data"}), {{"Name", "aba"}, {"Data", "tabela"}})
+		in
+			Renomeado
+	lineageTag: 2d6b415f-1bee-5e96-8292-5e03c41ed16e
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_FornecedoresPadrao =
+		let
+			// Tabela "chave -> nome padrao" dos fornecedores.
+			// O ERP grava o mesmo fornecedor de varios jeitos (caixa alta, "LTDA." com ponto, espacos sobrando).
+			// Nome padrao = a grafia mais frequente do grupo (em empate, a primeira em ordem alfabetica).
+			Fonte = stg_Lancamentos,
+			SoFornecedor = Table.SelectColumns(Fonte, {"fornecedor"}),
+			Limpo = Table.TransformColumns(SoFornecedor, {{"fornecedor", fnLimparEspacos, type text}}),
+			ComChave = Table.AddColumn(Limpo, "chave", each fnChaveFornecedor([fornecedor]), type text),
+			ContagemPorGrafia = Table.Group(ComChave, {"chave", "fornecedor"}, {{"n", each Table.RowCount(_), Int64.Type}}),
+			OrdenadoPorFrequencia = Table.Sort(ContagemPorGrafia, {{"chave", Order.Ascending}, {"n", Order.Descending}, {"fornecedor", Order.Ascending}}),
+			Buffer = Table.Buffer(OrdenadoPorFrequencia),
+			// Uma linha por chave: a primeira, que e a grafia mais frequente
+			UmaPorChave = Table.Distinct(Buffer, {"chave"}),
+			Resultado = Table.RenameColumns(Table.SelectColumns(UmaPorChave, {"chave", "fornecedor"}), {{"fornecedor", "fornecedor_padrao"}})
+		in
+			Resultado
+	lineageTag: 4ffad8cb-0dd8-5b85-b597-e5e97bcc99f3
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_LancamentosTratados =
+		let
+			// ============ LANCAMENTOS DO ERP: limpeza em passos nomeados ============
+			// Saida: TODOS os lancamentos verdadeiros (sem duplicidade), com a coluna "motivo_excecao" preenchida
+			// quando o registro nao pode entrar no realizado. fRealizado e fExcecoes sao dois filtros desta consulta.
+		
+			Fonte = stg_Lancamentos,
+			CentrosValidos = stg_CentrosCusto[cod_cc],
+			ContasAtivas = Table.SelectRows(stg_PlanoContas, each [tipo_conta] = "Analitica" and [ativo] = "S")[cod_conta],
+		
+			// PASSO 1 - Duplicidade exata: o ERP exportou a mesma linha duas vezes (mesmo id_lancamento). Fica a primeira.
+			SemDuplicidadeExata = Table.Distinct(Fonte, {"id_lancamento"}),
+		
+			// PASSO 2 - Datas em texto: 4 formatos diferentes viram data de verdade.
+			DataConvertida = Table.AddColumn(SemDuplicidadeExata, "data", each fnTextoParaData([data_lancamento]), type nullable date),
+		
+			// PASSO 3 - Valores: "R$ 20.196,70" e "9843.76" viram numero. Valor vazio continua nulo (nao inventamos valor).
+			ValorConvertido = Table.AddColumn(DataConvertida, "valor_num", each fnTextoParaNumero([valor]), type nullable number),
+		
+			// PASSO 4 - Centro de custo: padroniza a grafia; o que nao existir no cadastro vira "SEM CADASTRO".
+			CentroNormalizado = Table.AddColumn(ValorConvertido, "cod_cc_ok", each fnNormalizarCodigo([cod_cc], CentrosValidos, "SEM CADASTRO"), type text),
+		
+			// PASSO 5 - Conta inativa (contas legadas x.99.001): descobre a conta certa pelo historico.
+			// 5a) Mapa "historico -> conta", montado so com lancamentos de contas ativas.
+			LinhasComContaAtiva = Table.SelectRows(CentroNormalizado, each List.Contains(ContasAtivas, [cod_conta])),
+			MapaHistoricoConta = Table.Distinct(Table.SelectColumns(LinhasComContaAtiva, {"historico", "cod_conta"})),
+			MapaAgrupado = Table.Group(MapaHistoricoConta, {"historico"}, {{"qtd_contas", each Table.RowCount(_), Int64.Type}, {"cod_conta_inferido", each List.First([cod_conta]), type text}}),
+			// 5b) So vale o historico que aponta para UMA conta; se apontasse para duas, a regra seria ambigua e nao usamos.
+			MapaSemAmbiguidade = Table.SelectRows(MapaAgrupado, each [qtd_contas] = 1),
+			// 5c) Aplica o mapa nos lancamentos
+			ComMapa = Table.NestedJoin(CentroNormalizado, {"historico"}, MapaSemAmbiguidade, {"historico"}, "mapa", JoinKind.LeftOuter),
+			MapaExpandido = Table.ExpandTableColumn(ComMapa, "mapa", {"cod_conta_inferido"}),
+			ContaCorrigida = Table.AddColumn(MapaExpandido, "cod_conta_ok", each
+				if List.Contains(ContasAtivas, [cod_conta]) then [cod_conta]
+				else if [cod_conta_inferido] <> null then [cod_conta_inferido]
+				else [cod_conta], type text),
+		
+			// PASSO 6 - Fornecedor: troca qualquer grafia pelo nome padrao (stg_FornecedoresPadrao).
+			FornecedorComChave = Table.AddColumn(ContaCorrigida, "chave_fornecedor", each fnChaveFornecedor([fornecedor]), type text),
+			FornecedorJuntado = Table.NestedJoin(FornecedorComChave, {"chave_fornecedor"}, stg_FornecedoresPadrao, {"chave"}, "padrao", JoinKind.LeftOuter),
+			FornecedorExpandido = Table.ExpandTableColumn(FornecedorJuntado, "padrao", {"fornecedor_padrao"}),
+			FornecedorOk = Table.AddColumn(FornecedorExpandido, "fornecedor_ok", each [fornecedor_padrao] ?? fnLimparEspacos([fornecedor]), type text),
+		
+			// PASSO 7 - Duplicidade por documento: mesmo documento, data, conta, centro de custo e valor com id novo
+			// (re-lancamento). Ordena por id e mantem o mais antigo. Table.Buffer fixa a ordem antes do Distinct.
+			OrdenadoPorId = Table.Buffer(Table.Sort(FornecedorOk, {{"id_lancamento", Order.Ascending}})),
+			SemDuplicidadeDocumento = Table.Distinct(OrdenadoPorId, {"documento", "data", "cod_conta_ok", "cod_cc_ok", "valor_num"}),
+		
+			// PASSO 8 - Motivo de excecao: valor ou data que nao puderam ser lidos NAO entram no realizado.
+			ComMotivo = Table.AddColumn(SemDuplicidadeDocumento, "motivo_excecao", each
+				if [valor_num] = null then "Valor nulo no ERP (sem informacao; nao foi inventado valor)"
+				else if [data] = null then "Data invalida"
+				else null, type nullable text),
+		
+			// PASSO 9 - Coluna "ajustes": registra, linha a linha, o que foi corrigido (rastreabilidade).
+			TemFormatoDeDataPadrao = (t as text) as logical => Text.Length(t) = 10 and Text.At(t, 2) = "/" and Text.At(t, 5) = "/",
+			ComAjustes = Table.AddColumn(ComMotivo, "ajustes", each
+				Text.Combine(List.RemoveNulls({
+					if not TemFormatoDeDataPadrao(Text.Trim([data_lancamento] ?? "")) then "data: formato """ & [data_lancamento] & """ convertido" else null,
+					if Text.Contains([valor] ?? "", "R$") or Text.Contains([valor] ?? "", ".") then "valor: formato """ & [valor] & """ convertido" else null,
+					if [cod_conta_ok] <> [cod_conta] then "conta: " & [cod_conta] & " (inativa) > " & [cod_conta_ok] & " (pelo historico)" else null,
+					if [cod_cc_ok] <> [cod_cc] then "centro de custo: """ & [cod_cc] & """ > " & [cod_cc_ok] else null,
+					if [fornecedor] <> [fornecedor_ok] then "fornecedor: """ & [fornecedor] & """ > """ & [fornecedor_ok] & """" else null
+				}), "; "), type text),
+		
+			Resultado = Table.SelectColumns(ComAjustes, {"id_lancamento", "data", "cod_conta_ok", "cod_cc_ok", "fornecedor_ok", "documento", "origem", "historico", "valor", "valor_num", "motivo_excecao", "ajustes"})
+		in
+			Resultado
+	lineageTag: bfa92ad8-426e-5ea8-b0be-f94f95774b87
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stg_ApontamentosTratados =
+		let
+			// ============ APONTAMENTOS OPERACIONAIS: limpeza em passos nomeados ============
+			Fonte = stg_Apontamentos,
+			TalhoesValidos = stg_Talhoes[cod_talhao],
+			AreasDosTalhoes = Table.SelectColumns(Table.TransformColumns(stg_Talhoes, {{"area_ha", fnTextoParaNumero, type nullable number}}), {"cod_talhao", "area_ha"}),
+		
+			// PASSO 1 - Datas em texto (dd/MM/aa e outros formatos) viram data.
+			DataConvertida = Table.AddColumn(Fonte, "data_ok", each fnTextoParaData([data]), type nullable date),
+		
+			// PASSO 2 - Talhao: corrige maiuscula/minuscula e espaco no fim ("fz02-t09 " > FZ02-T09).
+			// Codigos que nao existem no cadastro (ex.: FZ01T99) viram "SEM CADASTRO": nao da para adivinhar o talhao.
+			TalhaoNormalizado = Table.AddColumn(DataConvertida, "cod_talhao_ok", each fnNormalizarCodigo([cod_talhao], TalhoesValidos, "SEM CADASTRO"), type text),
+		
+			// PASSO 3 - Numeros do padrao BR (virgula decimal) viram numero. Horas vazias (servico terceirizado) ficam nulas.
+			AreaNumero = Table.AddColumn(TalhaoNormalizado, "area_num", each fnTextoParaNumero([area_trabalhada_ha]), type nullable number),
+			HorasNumero = Table.AddColumn(AreaNumero, "horas_num", each fnTextoParaNumero([horas_maquina]), type nullable number),
+			LitrosNumero = Table.AddColumn(HorasNumero, "litros_num", each fnTextoParaNumero([litros_diesel]), type nullable number),
+		
+			// PASSO 4 - Area acima da area do talhao (virgula deslocada, x10): se a area dividida por 10 cabe no talhao, corrige.
+			ComAreaDoTalhao = Table.NestedJoin(LitrosNumero, {"cod_talhao_ok"}, AreasDosTalhoes, {"cod_talhao"}, "talhao", JoinKind.LeftOuter),
+			AreaTalhaoExpandida = Table.ExpandTableColumn(ComAreaDoTalhao, "talhao", {"area_ha"}, {"area_talhao_ha"}),
+			AreaCorrigida = Table.AddColumn(AreaTalhaoExpandida, "area_ok", each
+				if [area_num] <> null and [area_talhao_ha] <> null and [area_num] > [area_talhao_ha] and [area_num] / 10 <= [area_talhao_ha]
+				then Number.Round([area_num] / 10, 1)
+				else [area_num], type nullable number),
+		
+			// PASSO 5 - Coluna "ajustes" para rastrear o que foi mexido.
+			TemFormatoDeDataPadrao = (t as text) as logical => Text.Length(t) = 10 and Text.At(t, 2) = "/" and Text.At(t, 5) = "/",
+			ComAjustes = Table.AddColumn(AreaCorrigida, "ajustes", each
+				Text.Combine(List.RemoveNulls({
+					if not TemFormatoDeDataPadrao(Text.Trim([data] ?? "")) then "data: formato """ & [data] & """ convertido" else null,
+					if [cod_talhao_ok] <> [cod_talhao] then "talhao: """ & [cod_talhao] & """ > " & [cod_talhao_ok] else null,
+					if [area_ok] <> [area_num] then "area: " & Text.From([area_num], "en-US") & " > " & Text.From([area_ok], "en-US") & " (virgula deslocada, x10)" else null
+				}), "; "), type text),
+		
+			Resultado = Table.SelectColumns(ComAjustes, {"id_apontamento", "data_ok", "cod_talhao_ok", "cod_cultura", "cod_atividade", "area_ok", "horas_num", "litros_num", "execucao", "ajustes"})
+		in
+			Resultado
+	lineageTag: c04b4008-0c4b-5354-9884-8fe6a969f090
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression pDataCorte = #date(2026, 11, 30) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 2e179312-83fd-4869-b934-de5dfd4f4965
+	queryGroup: Parâmetros
+
+	annotation PBI_ResultType = Date
+

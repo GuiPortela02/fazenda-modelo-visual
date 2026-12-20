@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p3_custo_ha_tabela_talhao",
+  "position": {
+    "x": 24,
+    "y": 372,
+    "z": 7000,
+    "height": 308,
+    "width": 640,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dFazenda"
+                    }
+                  },
+                  "Property": "fazenda"
+                }
+              },
+              "queryRef": "dFazenda.fazenda",
+              "nativeQueryRef": "fazenda",
+              "displayName": "Fazenda"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dTalhao"
+                    }
+                  },
+                  "Property": "cod_talhao"
+                }
+              },
+              "queryRef": "dTalhao.cod_talhao",
+              "nativeQueryRef": "cod_talhao",
+              "displayName": "Talhão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dCultura"
+                    }
+                  },
+                  "Property": "descricao"
+                }
+              },
+              "queryRef": "dCultura.descricao",
+              "nativeQueryRef": "descricao",
+              "displayName": "Cultura"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Área plantada (ha)"
+                }
+              },
+              "queryRef": "_Medidas.Área plantada (ha)",
+              "nativeQueryRef": "Área plantada (ha)",
+              "displayName": "Área"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Insumos por ha"
+                }
+              },
+              "queryRef": "_Medidas.Insumos por ha",
+              "nativeQueryRef": "Insumos por ha",
+              "displayName": "Insumos R$/ha"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Diesel por ha"
+                }
+              },
+              "queryRef": "_Medidas.Diesel por ha",
+              "nativeQueryRef": "Diesel por ha",
+              "displayName": "Diesel l/ha"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Produtividade realizada (sc/ha)"
+                }
+              },
+              "queryRef": "_Medidas.Produtividade realizada (sc/ha)",
+              "nativeQueryRef": "Produtividade realizada (sc/ha)",
+              "displayName": "sc/ha"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Insumos por ha"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Por talhão (insumos e diesel apontados)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'O ERP não lança custo por talhão: insumos vêm da movimentação de estoque e diesel dos apontamentos.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

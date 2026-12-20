@@ -1,0 +1,110 @@
+/// Movimentos de insumos aplicados por talhão, atividade e insumo, com quantidade, preço e valor.
+table fInsumos
+	lineageTag: f71e55a5-0c04-5257-aeab-e83081c24522
+
+	column id_movimento
+		dataType: string
+		isHidden
+		lineageTag: 3d7fdcf3-ebbb-594f-9b8a-7fdea85c5fa5
+		summarizeBy: none
+		sourceColumn: id_movimento
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: aafaec00-c8cf-591b-95e7-9aff9efa3aa3
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cod_talhao
+		dataType: string
+		isHidden
+		lineageTag: 126225aa-b45a-58a2-92d8-e74cc6ac0d19
+		summarizeBy: none
+		sourceColumn: cod_talhao
+
+	column cod_fazenda
+		dataType: string
+		isHidden
+		lineageTag: 99cdcedd-d620-515a-84cd-241f28d23ab4
+		summarizeBy: none
+		sourceColumn: cod_fazenda
+
+	column cod_cultura
+		dataType: string
+		isHidden
+		lineageTag: ae558fef-e35c-5197-b17c-a2aedb5eb2e5
+		summarizeBy: none
+		sourceColumn: cod_cultura
+
+	column cod_atividade
+		dataType: string
+		isHidden
+		lineageTag: 220729f6-7956-5e06-aa39-e501ecec20f8
+		summarizeBy: none
+		sourceColumn: cod_atividade
+
+	column cod_insumo
+		dataType: string
+		isHidden
+		lineageTag: 01118642-a573-589a-85e6-af6e8a09b7de
+		summarizeBy: none
+		sourceColumn: cod_insumo
+
+	/// Quantidade aplicada, na unidade do insumo.
+	column quantidade
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f22f8daf-716b-5304-b490-d2fde92e9767
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+	/// Unidade de medida do movimento.
+	column unidade
+		dataType: string
+		lineageTag: 601f2b2f-1d69-53f5-8c4e-30487270fbc2
+		summarizeBy: none
+		sourceColumn: unidade
+
+	/// Preço unitário em reais por unidade.
+	column preco_unitario
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: d899bdcb-9f3c-53e1-ab86-557f21e2e8dd
+		summarizeBy: none
+		sourceColumn: preco_unitario
+
+	/// Valor do movimento em reais.
+	column valor
+		dataType: decimal
+		formatString: "R$" #,0.00
+		lineageTag: 0546916d-d925-5139-9815-a11487199265
+		summarizeBy: sum
+		sourceColumn: valor
+
+	column id_lancamento
+		dataType: string
+		isHidden
+		lineageTag: 263dfcbc-4fea-5d98-9093-6969640316f7
+		summarizeBy: none
+		sourceColumn: id_lancamento
+
+	partition fInsumos = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+					// Insumos: movimentacao de insumo por lancamento (quantidade x preco). Esta fonte veio sem erros injetados.
+					Fonte = stg_InsumosMov,
+					Resultado = Table.TransformColumns(Fonte, {{"data", fnTextoParaData, type nullable date}, {"quantidade", fnTextoParaNumero, type nullable number},
+						{"preco_unitario", fnTextoParaNumero, type nullable number}, {"valor", fnTextoParaNumero, type nullable number}}),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"id_movimento", "data", "cod_talhao", "cod_fazenda", "cod_cultura", "cod_atividade", "cod_insumo", "quantidade", "unidade", "preco_unitario", "valor", "id_lancamento"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"id_movimento", type text}, {"data", type date}, {"cod_talhao", type text}, {"cod_fazenda", type text}, {"cod_cultura", type text}, {"cod_atividade", type text}, {"cod_insumo", type text}, {"quantidade", type number}, {"unidade", type text}, {"preco_unitario", type number}, {"valor", Currency.Type}, {"id_lancamento", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

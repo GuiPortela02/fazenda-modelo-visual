@@ -1,0 +1,23 @@
+# Power BI Desktop / PBIP: nunca versionar cache nem configuracao local
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+*.abf
+*.pbix
+*.pbit.tmp
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Arquivos temporarios do Office e do sistema
+~$*
+*.tmp
+Thumbs.db
+.DS_Store
+# Downloads brutos (a ANP e baixada por scripts/gerador/baixar_anp.py; so o recorte entra no repo)
+scripts/gerador/_cache/
+# Configuracao do editor do Power BI Desktop (gerada de novo ao abrir)
+**/.pbi/
+

@@ -1,0 +1,53 @@
+/// Insumos (sementes, fertilizantes, defensivos...) com categoria, unidade e conta contábil de referência.
+table dInsumo
+	lineageTag: 9f356e69-f584-552f-8a0a-263a1dd44c93
+
+	/// Código do insumo.
+	column cod_insumo
+		dataType: string
+		lineageTag: f24065f5-b060-5d0d-b274-881616dbbaa6
+		summarizeBy: none
+		sourceColumn: cod_insumo
+
+	/// Nome do insumo.
+	column descricao
+		dataType: string
+		lineageTag: 37e2f121-7395-5537-91b4-36eb9debe9f0
+		summarizeBy: none
+		sourceColumn: descricao
+
+	/// Categoria do insumo.
+	column categoria
+		dataType: string
+		lineageTag: abd9a58d-5f6e-5ead-8fd9-fe270737d4b9
+		summarizeBy: none
+		sourceColumn: categoria
+
+	/// Unidade de medida.
+	column unidade
+		dataType: string
+		lineageTag: 4539c46f-5b37-5cb7-b57a-0765af6da46d
+		summarizeBy: none
+		sourceColumn: unidade
+
+	/// Conta contábil de referência (sem relacionamento: o caminho oficial para a conta é o lançamento).
+	column cod_conta
+		dataType: string
+		lineageTag: 142b7522-dc30-5711-ba3c-a7cf17ab36f5
+		summarizeBy: none
+		sourceColumn: cod_conta
+
+	partition dInsumo = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+					// Cadastro de insumos, com a conta contabil de cada um.
+					Resultado = stg_Insumos,
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"cod_insumo", "descricao", "categoria", "unidade", "cod_conta"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"cod_insumo", type text}, {"descricao", type text}, {"categoria", type text}, {"unidade", type text}, {"cod_conta", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

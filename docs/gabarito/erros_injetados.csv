@@ -1,0 +1,689 @@
+arquivo;id_registro;tipo_erro;campo;valor_original;valor_com_erro;observacao
+lancamentos_realizados.csv;L000048;data_em_texto;data_lancamento;12/09/2024;12/09/24;dd/MM/aa
+lancamentos_realizados.csv;L000155;data_em_texto;data_lancamento;19/09/2024;2024-09-19;AAAA-MM-DD
+lancamentos_realizados.csv;L000186;data_em_texto;data_lancamento;21/09/2024;21/09/24;dd/MM/aa
+lancamentos_realizados.csv;L000194;data_em_texto;data_lancamento;21/09/2024;2024-09-21;AAAA-MM-DD
+lancamentos_realizados.csv;L000246;data_em_texto;data_lancamento;26/09/2024;2024-09-26;AAAA-MM-DD
+lancamentos_realizados.csv;L000279;data_em_texto;data_lancamento;28/09/2024;2024-09-28;AAAA-MM-DD
+lancamentos_realizados.csv;L000293;data_em_texto;data_lancamento;29/09/2024;29/09/24;dd/MM/aa
+lancamentos_realizados.csv;L000388;data_em_texto;data_lancamento;12/10/2024;12.10.2024;dd.MM.aaaa
+lancamentos_realizados.csv;L000474;data_em_texto;data_lancamento;19/10/2024;19/10/24;dd/MM/aa
+lancamentos_realizados.csv;L000497;data_em_texto;data_lancamento;21/10/2024;21.10.2024;dd.MM.aaaa
+lancamentos_realizados.csv;L000503;data_em_texto;data_lancamento;21/10/2024;2024-10-21;AAAA-MM-DD
+lancamentos_realizados.csv;L000573;data_em_texto;data_lancamento;27/10/2024;2024-10-27;AAAA-MM-DD
+lancamentos_realizados.csv;L000598;data_em_texto;data_lancamento;28/10/2024;2024-10-28;AAAA-MM-DD
+lancamentos_realizados.csv;L000621;data_em_texto;data_lancamento;30/10/2024;30.10.2024;dd.MM.aaaa
+lancamentos_realizados.csv;L000682;data_em_texto;data_lancamento;08/11/2024;08.11.2024;dd.MM.aaaa
+lancamentos_realizados.csv;L000752;data_em_texto;data_lancamento;15/11/2024;15.11.2024;dd.MM.aaaa
+lancamentos_realizados.csv;L000788;data_em_texto;data_lancamento;18/11/2024;18.11.2024;dd.MM.aaaa
+lancamentos_realizados.csv;L000872;data_em_texto;data_lancamento;01/12/2024;2024-12-01;AAAA-MM-DD
+lancamentos_realizados.csv;L001096;data_em_texto;data_lancamento;18/12/2024;2024-12-18;AAAA-MM-DD
+lancamentos_realizados.csv;L001178;data_em_texto;data_lancamento;23/12/2024;23/12/24;dd/MM/aa
+lancamentos_realizados.csv;L001203;data_em_texto;data_lancamento;24/12/2024;2024-12-24;AAAA-MM-DD
+lancamentos_realizados.csv;L001243;data_em_texto;data_lancamento;27/12/2024;27.12.2024;dd.MM.aaaa
+lancamentos_realizados.csv;L001494;data_em_texto;data_lancamento;21/01/2025;21.01.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L001517;data_em_texto;data_lancamento;22/01/2025;2025-01-22;AAAA-MM-DD
+lancamentos_realizados.csv;L001558;data_em_texto;data_lancamento;24/01/2025;2025-01-24;AAAA-MM-DD
+lancamentos_realizados.csv;L001765;data_em_texto;data_lancamento;04/02/2025;04.02.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L001766;data_em_texto;data_lancamento;04/02/2025;04/02/25;dd/MM/aa
+lancamentos_realizados.csv;L001826;data_em_texto;data_lancamento;06/02/2025;2025-02-06;AAAA-MM-DD
+lancamentos_realizados.csv;L001831;data_em_texto;data_lancamento;07/02/2025;07/02/25;dd/MM/aa
+lancamentos_realizados.csv;L001864;data_em_texto;data_lancamento;08/02/2025;08.02.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L001897;data_em_texto;data_lancamento;10/02/2025;2025-02-10;AAAA-MM-DD
+lancamentos_realizados.csv;L001906;data_em_texto;data_lancamento;10/02/2025;10/02/25;dd/MM/aa
+lancamentos_realizados.csv;L001923;data_em_texto;data_lancamento;11/02/2025;11/02/25;dd/MM/aa
+lancamentos_realizados.csv;L001970;data_em_texto;data_lancamento;12/02/2025;2025-02-12;AAAA-MM-DD
+lancamentos_realizados.csv;L002014;data_em_texto;data_lancamento;13/02/2025;13/02/25;dd/MM/aa
+lancamentos_realizados.csv;L002017;data_em_texto;data_lancamento;14/02/2025;14.02.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L002144;data_em_texto;data_lancamento;18/02/2025;18.02.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L002215;data_em_texto;data_lancamento;20/02/2025;2025-02-20;AAAA-MM-DD
+lancamentos_realizados.csv;L002225;data_em_texto;data_lancamento;20/02/2025;2025-02-20;AAAA-MM-DD
+lancamentos_realizados.csv;L002357;data_em_texto;data_lancamento;25/02/2025;2025-02-25;AAAA-MM-DD
+lancamentos_realizados.csv;L002360;data_em_texto;data_lancamento;26/02/2025;2025-02-26;AAAA-MM-DD
+lancamentos_realizados.csv;L002420;data_em_texto;data_lancamento;01/03/2025;01/03/25;dd/MM/aa
+lancamentos_realizados.csv;L002441;data_em_texto;data_lancamento;01/03/2025;2025-03-01;AAAA-MM-DD
+lancamentos_realizados.csv;L002477;data_em_texto;data_lancamento;03/03/2025;03.03.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L002480;data_em_texto;data_lancamento;03/03/2025;03/03/25;dd/MM/aa
+lancamentos_realizados.csv;L002521;data_em_texto;data_lancamento;06/03/2025;06/03/25;dd/MM/aa
+lancamentos_realizados.csv;L002570;data_em_texto;data_lancamento;08/03/2025;2025-03-08;AAAA-MM-DD
+lancamentos_realizados.csv;L002760;data_em_texto;data_lancamento;20/03/2025;2025-03-20;AAAA-MM-DD
+lancamentos_realizados.csv;L002782;data_em_texto;data_lancamento;23/03/2025;2025-03-23;AAAA-MM-DD
+lancamentos_realizados.csv;L002816;data_em_texto;data_lancamento;25/03/2025;25/03/25;dd/MM/aa
+lancamentos_realizados.csv;L002838;data_em_texto;data_lancamento;26/03/2025;26/03/25;dd/MM/aa
+lancamentos_realizados.csv;L002968;data_em_texto;data_lancamento;03/04/2025;03.04.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L003067;data_em_texto;data_lancamento;09/04/2025;09/04/25;dd/MM/aa
+lancamentos_realizados.csv;L003133;data_em_texto;data_lancamento;13/04/2025;13.04.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L003262;data_em_texto;data_lancamento;22/04/2025;22/04/25;dd/MM/aa
+lancamentos_realizados.csv;L003342;data_em_texto;data_lancamento;27/04/2025;27/04/25;dd/MM/aa
+lancamentos_realizados.csv;L003418;data_em_texto;data_lancamento;05/05/2025;2025-05-05;AAAA-MM-DD
+lancamentos_realizados.csv;L003480;data_em_texto;data_lancamento;11/05/2025;11/05/25;dd/MM/aa
+lancamentos_realizados.csv;L003482;data_em_texto;data_lancamento;11/05/2025;11/05/25;dd/MM/aa
+lancamentos_realizados.csv;L003563;data_em_texto;data_lancamento;05/06/2025;05.06.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L003618;data_em_texto;data_lancamento;28/06/2025;28/06/25;dd/MM/aa
+lancamentos_realizados.csv;L003635;data_em_texto;data_lancamento;04/07/2025;2025-07-04;AAAA-MM-DD
+lancamentos_realizados.csv;L003677;data_em_texto;data_lancamento;12/07/2025;12.07.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L003690;data_em_texto;data_lancamento;15/07/2025;2025-07-15;AAAA-MM-DD
+lancamentos_realizados.csv;L004128;data_em_texto;data_lancamento;22/09/2025;22/09/25;dd/MM/aa
+lancamentos_realizados.csv;L004148;data_em_texto;data_lancamento;24/09/2025;2025-09-24;AAAA-MM-DD
+lancamentos_realizados.csv;L004238;data_em_texto;data_lancamento;11/10/2025;11.10.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L004305;data_em_texto;data_lancamento;20/10/2025;20/10/25;dd/MM/aa
+lancamentos_realizados.csv;L004413;data_em_texto;data_lancamento;28/10/2025;28/10/25;dd/MM/aa
+lancamentos_realizados.csv;L004431;data_em_texto;data_lancamento;29/10/2025;2025-10-29;AAAA-MM-DD
+lancamentos_realizados.csv;L004489;data_em_texto;data_lancamento;03/11/2025;03/11/25;dd/MM/aa
+lancamentos_realizados.csv;L004519;data_em_texto;data_lancamento;05/11/2025;2025-11-05;AAAA-MM-DD
+lancamentos_realizados.csv;L004641;data_em_texto;data_lancamento;17/11/2025;17.11.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L004660;data_em_texto;data_lancamento;18/11/2025;18/11/25;dd/MM/aa
+lancamentos_realizados.csv;L004679;data_em_texto;data_lancamento;20/11/2025;2025-11-20;AAAA-MM-DD
+lancamentos_realizados.csv;L004841;data_em_texto;data_lancamento;03/12/2025;03/12/25;dd/MM/aa
+lancamentos_realizados.csv;L004939;data_em_texto;data_lancamento;19/12/2025;19.12.2025;dd.MM.aaaa
+lancamentos_realizados.csv;L005159;data_em_texto;data_lancamento;01/01/2026;01/01/26;dd/MM/aa
+lancamentos_realizados.csv;L005303;data_em_texto;data_lancamento;19/01/2026;2026-01-19;AAAA-MM-DD
+lancamentos_realizados.csv;L005311;data_em_texto;data_lancamento;19/01/2026;19.01.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L005384;data_em_texto;data_lancamento;24/01/2026;24.01.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L005413;data_em_texto;data_lancamento;26/01/2026;26/01/26;dd/MM/aa
+lancamentos_realizados.csv;L005500;data_em_texto;data_lancamento;30/01/2026;30/01/26;dd/MM/aa
+lancamentos_realizados.csv;L005547;data_em_texto;data_lancamento;01/02/2026;01/02/26;dd/MM/aa
+lancamentos_realizados.csv;L005555;data_em_texto;data_lancamento;02/02/2026;02/02/26;dd/MM/aa
+lancamentos_realizados.csv;L005556;data_em_texto;data_lancamento;02/02/2026;02/02/26;dd/MM/aa
+lancamentos_realizados.csv;L005574;data_em_texto;data_lancamento;03/02/2026;03/02/26;dd/MM/aa
+lancamentos_realizados.csv;L005676;data_em_texto;data_lancamento;08/02/2026;2026-02-08;AAAA-MM-DD
+lancamentos_realizados.csv;L005710;data_em_texto;data_lancamento;10/02/2026;10/02/26;dd/MM/aa
+lancamentos_realizados.csv;L005726;data_em_texto;data_lancamento;12/02/2026;2026-02-12;AAAA-MM-DD
+lancamentos_realizados.csv;L005727;data_em_texto;data_lancamento;12/02/2026;12.02.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L005732;data_em_texto;data_lancamento;12/02/2026;12.02.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L005800;data_em_texto;data_lancamento;14/02/2026;2026-02-14;AAAA-MM-DD
+lancamentos_realizados.csv;L005847;data_em_texto;data_lancamento;16/02/2026;16/02/26;dd/MM/aa
+lancamentos_realizados.csv;L005850;data_em_texto;data_lancamento;16/02/2026;16/02/26;dd/MM/aa
+lancamentos_realizados.csv;L006038;data_em_texto;data_lancamento;22/02/2026;22.02.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L006110;data_em_texto;data_lancamento;24/02/2026;2026-02-24;AAAA-MM-DD
+lancamentos_realizados.csv;L006112;data_em_texto;data_lancamento;24/02/2026;24/02/26;dd/MM/aa
+lancamentos_realizados.csv;L006135;data_em_texto;data_lancamento;25/02/2026;2026-02-25;AAAA-MM-DD
+lancamentos_realizados.csv;L006262;data_em_texto;data_lancamento;01/03/2026;2026-03-01;AAAA-MM-DD
+lancamentos_realizados.csv;L006298;data_em_texto;data_lancamento;02/03/2026;02/03/26;dd/MM/aa
+lancamentos_realizados.csv;L006347;data_em_texto;data_lancamento;04/03/2026;04.03.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L006368;data_em_texto;data_lancamento;05/03/2026;05/03/26;dd/MM/aa
+lancamentos_realizados.csv;L006472;data_em_texto;data_lancamento;09/03/2026;09.03.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L006491;data_em_texto;data_lancamento;10/03/2026;10.03.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L006512;data_em_texto;data_lancamento;11/03/2026;11.03.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L006634;data_em_texto;data_lancamento;18/03/2026;2026-03-18;AAAA-MM-DD
+lancamentos_realizados.csv;L006702;data_em_texto;data_lancamento;22/03/2026;22.03.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L006772;data_em_texto;data_lancamento;27/03/2026;27/03/26;dd/MM/aa
+lancamentos_realizados.csv;L006811;data_em_texto;data_lancamento;29/03/2026;2026-03-29;AAAA-MM-DD
+lancamentos_realizados.csv;L006875;data_em_texto;data_lancamento;03/04/2026;03/04/26;dd/MM/aa
+lancamentos_realizados.csv;L006877;data_em_texto;data_lancamento;03/04/2026;2026-04-03;AAAA-MM-DD
+lancamentos_realizados.csv;L007036;data_em_texto;data_lancamento;14/04/2026;14/04/26;dd/MM/aa
+lancamentos_realizados.csv;L007220;data_em_texto;data_lancamento;25/04/2026;25.04.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L007253;data_em_texto;data_lancamento;27/04/2026;27.04.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L007260;data_em_texto;data_lancamento;27/04/2026;27/04/26;dd/MM/aa
+lancamentos_realizados.csv;L007458;data_em_texto;data_lancamento;13/05/2026;13.05.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L007604;data_em_texto;data_lancamento;17/06/2026;17/06/26;dd/MM/aa
+lancamentos_realizados.csv;L007648;data_em_texto;data_lancamento;01/07/2026;01.07.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L007657;data_em_texto;data_lancamento;04/07/2026;04/07/26;dd/MM/aa
+lancamentos_realizados.csv;L007660;data_em_texto;data_lancamento;04/07/2026;2026-07-04;AAAA-MM-DD
+lancamentos_realizados.csv;L007698;data_em_texto;data_lancamento;14/07/2026;14.07.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L007843;data_em_texto;data_lancamento;07/08/2026;07/08/26;dd/MM/aa
+lancamentos_realizados.csv;L008256;data_em_texto;data_lancamento;03/10/2026;03/10/26;dd/MM/aa
+lancamentos_realizados.csv;L008269;data_em_texto;data_lancamento;05/10/2026;05.10.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L008280;data_em_texto;data_lancamento;07/10/2026;2026-10-07;AAAA-MM-DD
+lancamentos_realizados.csv;L008406;data_em_texto;data_lancamento;22/10/2026;22/10/26;dd/MM/aa
+lancamentos_realizados.csv;L008546;data_em_texto;data_lancamento;31/10/2026;31/10/26;dd/MM/aa
+lancamentos_realizados.csv;L008603;data_em_texto;data_lancamento;07/11/2026;2026-11-07;AAAA-MM-DD
+lancamentos_realizados.csv;L008674;data_em_texto;data_lancamento;13/11/2026;13.11.2026;dd.MM.aaaa
+lancamentos_realizados.csv;L008713;data_em_texto;data_lancamento;17/11/2026;2026-11-17;AAAA-MM-DD
+lancamentos_realizados.csv;L008722;data_em_texto;data_lancamento;18/11/2026;18/11/26;dd/MM/aa
+lancamentos_realizados.csv;L008798;data_em_texto;data_lancamento;25/11/2026;25/11/26;dd/MM/aa
+lancamentos_realizados.csv;L000099;conta_inativa;cod_conta;1.02.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L000244;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L000288;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L000561;conta_inativa;cod_conta;1.01.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L000726;conta_inativa;cod_conta;1.03.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L000781;conta_inativa;cod_conta;1.03.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001016;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001186;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001345;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001380;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001442;conta_inativa;cod_conta;1.03.003;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001564;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001578;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001858;conta_inativa;cod_conta;2.04.002;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L001865;conta_inativa;cod_conta;2.04.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002108;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002122;conta_inativa;cod_conta;2.04.004;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002141;conta_inativa;cod_conta;2.04.003;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002199;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002296;conta_inativa;cod_conta;1.01.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002377;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002528;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002654;conta_inativa;cod_conta;2.02.003;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002774;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L002885;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003017;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003071;conta_inativa;cod_conta;1.03.003;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003112;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003140;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003474;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003546;conta_inativa;cod_conta;2.03.003;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003551;conta_inativa;cod_conta;2.03.002;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003575;conta_inativa;cod_conta;1.04.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003583;conta_inativa;cod_conta;2.03.002;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003765;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L003818;conta_inativa;cod_conta;2.04.004;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004029;conta_inativa;cod_conta;1.03.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004090;conta_inativa;cod_conta;2.03.003;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004379;conta_inativa;cod_conta;1.02.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004420;conta_inativa;cod_conta;1.01.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004447;conta_inativa;cod_conta;1.01.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004488;conta_inativa;cod_conta;1.02.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004517;conta_inativa;cod_conta;1.01.003;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004749;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004766;conta_inativa;cod_conta;1.03.001;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L004981;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005133;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005369;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005394;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005403;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005458;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005539;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005561;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005861;conta_inativa;cod_conta;1.01.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005865;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005870;conta_inativa;cod_conta;2.04.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L005880;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L006026;conta_inativa;cod_conta;1.03.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L006382;conta_inativa;cod_conta;2.04.004;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L006451;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L006473;conta_inativa;cod_conta;2.04.004;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L006698;conta_inativa;cod_conta;1.03.003;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L007129;conta_inativa;cod_conta;2.04.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L007184;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L007295;conta_inativa;cod_conta;1.04.002;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L007697;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L008243;conta_inativa;cod_conta;2.02.003;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L008376;conta_inativa;cod_conta;1.01.003;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L008490;conta_inativa;cod_conta;2.03.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L008501;conta_inativa;cod_conta;2.01.001;2.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L008738;conta_inativa;cod_conta;1.03.004;1.99.001;lancamento em conta desativada em 31/12/2023
+lancamentos_realizados.csv;L000060;cc_sem_cadastro;cod_cc;FZ03-SOJ;FZ03 SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L000689;cc_sem_cadastro;cod_cc;FZ03-SOJ;FZ03 SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L000754;cc_sem_cadastro;cod_cc;FZ03-FRT;FZ03-FRT ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L000769;cc_sem_cadastro;cod_cc;FZ03-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L000899;cc_sem_cadastro;cod_cc;FZ02-SOJ;fz02-soj;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L001234;cc_sem_cadastro;cod_cc;ADM-CEN;ADM CEN;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L001253;cc_sem_cadastro;cod_cc;FZ02-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L001952;cc_sem_cadastro;cod_cc;FZ01-SOJ;F01-SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L002008;cc_sem_cadastro;cod_cc;FZ03-FRT;F03-FRT;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L002033;cc_sem_cadastro;cod_cc;FZ03-FRT;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L002341;cc_sem_cadastro;cod_cc;FZ01-MIL;fz01-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L002428;cc_sem_cadastro;cod_cc;FZ02-FRT;fz02-frt;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L002694;cc_sem_cadastro;cod_cc;FZ03-MIL;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L002751;cc_sem_cadastro;cod_cc;FZ03-MIL;fz03-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003062;cc_sem_cadastro;cod_cc;FZ01-MIL;F01-MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003121;cc_sem_cadastro;cod_cc;FZ03-MIL;FZ03-MIL ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003123;cc_sem_cadastro;cod_cc;FZ01-FRT;fz01-frt;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003172;cc_sem_cadastro;cod_cc;FZ03-MIL;fz03-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003275;cc_sem_cadastro;cod_cc;FZ03-MIL;fz03-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003316;cc_sem_cadastro;cod_cc;FZ01-MIL;F01-MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003380;cc_sem_cadastro;cod_cc;FZ02-MIL;fz02-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003424;cc_sem_cadastro;cod_cc;FZ01-MIL;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003458;cc_sem_cadastro;cod_cc;FZ03-MIL;F03-MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003459;cc_sem_cadastro;cod_cc;FZ01-MIL;F01-MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003461;cc_sem_cadastro;cod_cc;FZ01-MIL;FZ01 MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L003830;cc_sem_cadastro;cod_cc;FZ01-MIL;fz01-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L004144;cc_sem_cadastro;cod_cc;FZ03-SOJ;fz03-soj;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L004237;cc_sem_cadastro;cod_cc;FZ03-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L004654;cc_sem_cadastro;cod_cc;FZ01-SOJ;fz01-soj;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L004825;cc_sem_cadastro;cod_cc;FZ01-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L004917;cc_sem_cadastro;cod_cc;FZ01-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005024;cc_sem_cadastro;cod_cc;FZ02-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005119;cc_sem_cadastro;cod_cc;FZ02-SOJ;FZ02 SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005235;cc_sem_cadastro;cod_cc;FZ03-SOJ;FZ03 SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005667;cc_sem_cadastro;cod_cc;FZ01-MIL;F01-MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005794;cc_sem_cadastro;cod_cc;FZ02-MIL;F02-MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005832;cc_sem_cadastro;cod_cc;FZ01-MIL;fz01-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005897;cc_sem_cadastro;cod_cc;FZ03-SOJ;F03-SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L005931;cc_sem_cadastro;cod_cc;FZ01-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L006448;cc_sem_cadastro;cod_cc;FZ03-MIL;FZ03-MIL ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L006495;cc_sem_cadastro;cod_cc;FZ02-SOJ;FZ02-SOJ ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L007169;cc_sem_cadastro;cod_cc;FZ03-MIL;FZ03 MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L007222;cc_sem_cadastro;cod_cc;FZ01-MIL;fz01-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L007224;cc_sem_cadastro;cod_cc;FZ02-MIL;F02-MIL;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L007225;cc_sem_cadastro;cod_cc;FZ02-MIL;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L007537;cc_sem_cadastro;cod_cc;FZ03-MIL;fz03-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L007752;cc_sem_cadastro;cod_cc;FZ01-MIL;fz01-mil;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L007924;cc_sem_cadastro;cod_cc;FZ03-MIL;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L008090;cc_sem_cadastro;cod_cc;FZ03-SOJ;F03-SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L008132;cc_sem_cadastro;cod_cc;FZ02-SOJ;F02-SOJ;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L008551;cc_sem_cadastro;cod_cc;FZ02-SOJ;fz02-soj;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L008640;cc_sem_cadastro;cod_cc;FZ01-SOJ;FZ00-GER;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L008835;cc_sem_cadastro;cod_cc;FZ02-SOJ;fz02-soj;codigo nao existe em cadastro_centros_custo.csv
+lancamentos_realizados.csv;L000568;valor_formato;valor;9843,76;9843.76;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L000578;valor_formato;valor;20196,70;R$ 20.196,70;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L000988;valor_formato;valor;2431,13;2431.13;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L001647;valor_formato;valor;22731,14;22731.14;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L001904;valor_formato;valor;4202,30;R$ 4.202,30;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L002257;valor_formato;valor;1168,01;R$ 1.168,01;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L002467;valor_formato;valor;6231,26;R$ 6.231,26;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L002956;valor_formato;valor;17672,46;17672.46;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L002988;valor_formato;valor;12015,13;12015.13;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L003078;valor_formato;valor;6555,33;6555.33;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L003737;valor_formato;valor;48765,81;48765.81;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L003863;valor_formato;valor;11717,83;11717.83;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L004060;valor_formato;valor;20762,43;20762.43;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L004288;valor_formato;valor;45063,88;45063.88;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L004829;valor_formato;valor;1590,95;R$ 1.590,95;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L005135;valor_formato;valor;18417,72;18417.72;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L005635;valor_formato;valor;19430,33;R$ 19.430,33;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L005881;valor_formato;valor;45960,94;45960.94;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L005906;valor_formato;valor;2396,88;2396.88;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L006435;valor_formato;valor;4885,61;R$ 4.885,61;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L006790;valor_formato;valor;10289,76;10289.76;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L007418;valor_formato;valor;728,59;728.59;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L007477;valor_formato;valor;23812,77;R$ 23.812,77;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L007782;valor_formato;valor;11295,17;11295.17;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L007894;valor_formato;valor;1943,00;1943.00;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L008131;valor_formato;valor;14180,56;14180.56;ponto decimal em vez de virgula
+lancamentos_realizados.csv;L008763;valor_formato;valor;6166,34;R$ 6.166,34;prefixo R$ com separador de milhar
+lancamentos_realizados.csv;L000804;valor_nulo;valor;9380,34;;valor em branco
+lancamentos_realizados.csv;L001153;valor_nulo;valor;1108,14;;valor em branco
+lancamentos_realizados.csv;L001356;valor_nulo;valor;584,56;;valor em branco
+lancamentos_realizados.csv;L002290;valor_nulo;valor;61317,79;;valor em branco
+lancamentos_realizados.csv;L002854;valor_nulo;valor;1125,32;;valor em branco
+lancamentos_realizados.csv;L003695;valor_nulo;valor;22568,11;;valor em branco
+lancamentos_realizados.csv;L007232;valor_nulo;valor;17491,23;;valor em branco
+lancamentos_realizados.csv;L007778;valor_nulo;valor;22622,87;;valor em branco
+lancamentos_realizados.csv;L008208;valor_nulo;valor;1257,53;;valor em branco
+lancamentos_realizados.csv;L000016;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000102;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;CASA DO PRODUTOR RURAL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000119;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000144;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000193;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000196;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000209;fornecedor_variacao;fornecedor;Sistemas Agro TI Ltda;Sistemas Agro TI LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000224;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000287;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000292;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000308;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000338;fornecedor_variacao;fornecedor;Agro Fosfatos Centro-Oeste;AGRO FOSFATOS CENTRO-OESTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000341;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;CERRADO SEMENTES LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000342;fornecedor_variacao;fornecedor;Genetica Centro-Oeste Ltda;GENETICA CENTRO-OESTE LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000354;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;Agenciamento de Mao de Obra Safra LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000451;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000516;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;CERRADO SEMENTES LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000519;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000535;fornecedor_variacao;fornecedor;Genetica Centro-Oeste Ltda;Genetica Centro-Oeste Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000541;fornecedor_variacao;fornecedor;Sementes Planalto S.A.;Sementes Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000558;fornecedor_variacao;fornecedor;Telecom Centro-Oeste S.A.;Telecom Centro-Oeste SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000579;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000593;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;NUTRICAO CERRADO COMERCIO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000597;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;CERRADO SEMENTES LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000634;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;Nutricao Cerrado Comercio LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000675;fornecedor_variacao;fornecedor;Agro Fosfatos Centro-Oeste;Agro Fosfatos Centro-Oeste ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000695;fornecedor_variacao;fornecedor;Consultoria Agro Horizonte;Consultoria Agro Horizonte ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000739;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000742;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000748;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000767;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AGROCAMPO INSUMOS LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000784;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000901;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000931;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L000936;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001052;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;CASA DO PRODUTOR RURAL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001073;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001088;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001090;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001102;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001119;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001120;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001197;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001205;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001225;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001237;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001341;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001417;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001434;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;Laboratorio Solo Fertil ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001495;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001528;fornecedor_variacao;fornecedor;Aeroagricola Chapada Ltda;Aeroagricola Chapada Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001533;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001561;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001661;fornecedor_variacao;fornecedor;Colheitas Sul MT Servicos;COLHEITAS SUL MT SERVICOS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001699;fornecedor_variacao;fornecedor;Transportes Rodovia Sul Ltda;Transportes Rodovia Sul LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001710;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001722;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001728;fornecedor_variacao;fornecedor;Restaurante e Alojamento Safra Ltda;RESTAURANTE E ALOJAMENTO SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001729;fornecedor_variacao;fornecedor;Colheitas Sul MT Servicos;COLHEITAS SUL MT SERVICOS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001733;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AGROCAMPO INSUMOS LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001754;fornecedor_variacao;fornecedor;Aeroagricola Chapada Ltda;Aeroagricola Chapada Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001756;fornecedor_variacao;fornecedor;Consultoria Agro Horizonte;CONSULTORIA AGRO HORIZONTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001829;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001837;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001877;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001911;fornecedor_variacao;fornecedor;Restaurante e Alojamento Safra Ltda;RESTAURANTE E ALOJAMENTO SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001938;fornecedor_variacao;fornecedor;Aeroagricola Chapada Ltda;Aeroagricola Chapada Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L001947;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002048;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002089;fornecedor_variacao;fornecedor;Sementes Planalto S.A.;SEMENTES PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002117;fornecedor_variacao;fornecedor;Agro Fosfatos Centro-Oeste;Agro Fosfatos Centro-Oeste ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002134;fornecedor_variacao;fornecedor;Armazens Boa Safra Ltda;ARMAZENS BOA SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002138;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002140;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002198;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002218;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002302;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002306;fornecedor_variacao;fornecedor;Colheitas Sul MT Servicos;COLHEITAS SUL MT SERVICOS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002379;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;Agenciamento de Mao de Obra Safra LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002382;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;Laboratorio Solo Fertil ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002429;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002431;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;Nutricao Cerrado Comercio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002618;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002621;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;DEFENSIVOS PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002668;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002674;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002686;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002724;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002732;fornecedor_variacao;fornecedor;Restaurante e Alojamento Safra Ltda;RESTAURANTE E ALOJAMENTO SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002752;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;Nutricao Cerrado Comercio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002768;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002776;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002802;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L002871;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AGROCAMPO INSUMOS LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003007;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003081;fornecedor_variacao;fornecedor;Restaurante e Alojamento Safra Ltda;Restaurante e Alojamento Safra LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003088;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003153;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003241;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003332;fornecedor_variacao;fornecedor;Folha de pagamento;FOLHA DE PAGAMENTO;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003443;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;DEFENSIVOS PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003471;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;DEFENSIVOS PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003491;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;Laboratorio Solo Fertil ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003547;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;Mecanica Diesel Rondon Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003567;fornecedor_variacao;fornecedor;Pneus e Cia Centro-Oeste;PNEUS E CIA CENTRO-OESTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003568;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;LABORATORIO SOLO FERTIL;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003594;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;LABORATORIO SOLO FERTIL;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003604;fornecedor_variacao;fornecedor;Lubrificantes do Cerrado Ltda;LUBRIFICANTES DO CERRADO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003664;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003678;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;Mecanica Diesel Rondon Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003701;fornecedor_variacao;fornecedor;Armazens Boa Safra Ltda;Armazens Boa Safra Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003714;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003773;fornecedor_variacao;fornecedor;Transportes Rodovia Sul Ltda;Transportes Rodovia Sul Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003775;fornecedor_variacao;fornecedor;Transportes Rodovia Sul Ltda;TRANSPORTES RODOVIA SUL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003840;fornecedor_variacao;fornecedor;Consultoria Agro Horizonte;CONSULTORIA AGRO HORIZONTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003896;fornecedor_variacao;fornecedor;Escritorio Contabil Horizonte;Escritorio Contabil Horizonte ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003905;fornecedor_variacao;fornecedor;Pneus e Cia Centro-Oeste;PNEUS E CIA CENTRO-OESTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003920;fornecedor_variacao;fornecedor;Calcario Sul de Mato Grosso Ltda;Calcario Sul de Mato Grosso Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L003948;fornecedor_variacao;fornecedor;Lubrificantes do Cerrado Ltda;LUBRIFICANTES DO CERRADO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004034;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004079;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;DEFENSIVOS PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004163;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004190;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004234;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;Agenciamento de Mao de Obra Safra Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004239;fornecedor_variacao;fornecedor;Sementes Planalto S.A.;Sementes Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004241;fornecedor_variacao;fornecedor;Agro Fosfatos Centro-Oeste;Agro Fosfatos Centro-Oeste ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004249;fornecedor_variacao;fornecedor;Consultoria Agro Horizonte;CONSULTORIA AGRO HORIZONTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004269;fornecedor_variacao;fornecedor;Genetica Centro-Oeste Ltda;Genetica Centro-Oeste Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004283;fornecedor_variacao;fornecedor;Agro Fosfatos Centro-Oeste;AGRO FOSFATOS CENTRO-OESTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004396;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004424;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004493;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;NUTRICAO CERRADO COMERCIO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004559;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004583;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004638;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004648;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004782;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AGROCAMPO INSUMOS LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004806;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;Mecanica Diesel Rondon Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004835;fornecedor_variacao;fornecedor;Consultoria Agro Horizonte;CONSULTORIA AGRO HORIZONTE;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004837;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;Mecanica Diesel Rondon Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004848;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004868;fornecedor_variacao;fornecedor;Proprietarios arrendadores (contratos);Proprietarios arrendadores (contratos) ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004870;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004875;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;NUTRICAO CERRADO COMERCIO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004888;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004909;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;DEFENSIVOS PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004927;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;NUTRICAO CERRADO COMERCIO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L004984;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005007;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005017;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005089;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005099;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005102;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;FERTILIZANTES VALE DO RIO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005138;fornecedor_variacao;fornecedor;Agro Fosfatos Centro-Oeste;Agro Fosfatos Centro-Oeste ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005144;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005184;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;CASA DO PRODUTOR RURAL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005297;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;DEFENSIVOS PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005308;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;LABORATORIO SOLO FERTIL;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005322;fornecedor_variacao;fornecedor;Colheitas Sul MT Servicos;COLHEITAS SUL MT SERVICOS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005326;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005329;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;Agenciamento de Mao de Obra Safra LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005459;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005487;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005568;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;CASA DO PRODUTOR RURAL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005615;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005646;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AGROCAMPO INSUMOS LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005694;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005700;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;Agenciamento de Mao de Obra Safra Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005737;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005753;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005779;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005831;fornecedor_variacao;fornecedor;Sementes Planalto S.A.;SEMENTES PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L005882;fornecedor_variacao;fornecedor;Aeroagricola Chapada Ltda;AEROAGRICOLA CHAPADA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006032;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006116;fornecedor_variacao;fornecedor;Sementes Planalto S.A.;SEMENTES PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006136;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006140;fornecedor_variacao;fornecedor;Armazens Boa Safra Ltda;Armazens Boa Safra LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006152;fornecedor_variacao;fornecedor;Sementes Planalto S.A.;SEMENTES PLANALTO S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006167;fornecedor_variacao;fornecedor;Folha de pagamento;Folha de pagamento ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006213;fornecedor_variacao;fornecedor;Genetica Centro-Oeste Ltda;Genetica Centro-Oeste LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006229;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006259;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006430;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;Nutricao Cerrado Comercio LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006437;fornecedor_variacao;fornecedor;Sementes Planalto S.A.;Sementes Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006498;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006562;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006577;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;CASA DO PRODUTOR RURAL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006588;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006712;fornecedor_variacao;fornecedor;Nutricao Cerrado Comercio Ltda;NUTRICAO CERRADO COMERCIO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006729;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006787;fornecedor_variacao;fornecedor;Folha de pagamento;Folha de pagamento ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006792;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006810;fornecedor_variacao;fornecedor;Fertilizantes Vale do Rio Ltda;Fertilizantes Vale do Rio LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006816;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006822;fornecedor_variacao;fornecedor;Restaurante e Alojamento Safra Ltda;Restaurante e Alojamento Safra Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006836;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006894;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006929;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006931;fornecedor_variacao;fornecedor;Armazens Boa Safra Ltda;ARMAZENS BOA SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006959;fornecedor_variacao;fornecedor;Agro Fosfatos Centro-Oeste;Agro Fosfatos Centro-Oeste ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L006971;fornecedor_variacao;fornecedor;Consultoria Agro Horizonte;Consultoria Agro Horizonte ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007065;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007081;fornecedor_variacao;fornecedor;Armazens Boa Safra Ltda;ARMAZENS BOA SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007099;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;Agenciamento de Mao de Obra Safra LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007115;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007130;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;MECANICA DIESEL RONDON LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007149;fornecedor_variacao;fornecedor;Colheitas Sul MT Servicos;COLHEITAS SUL MT SERVICOS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007160;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007293;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007307;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007336;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007348;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007406;fornecedor_variacao;fornecedor;Armazens Boa Safra Ltda;ARMAZENS BOA SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007433;fornecedor_variacao;fornecedor;Orgaos de licenciamento;Orgaos de licenciamento ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007512;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007520;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007553;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;Agenciamento de Mao de Obra Safra LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007554;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;LABORATORIO SOLO FERTIL;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007558;fornecedor_variacao;fornecedor;Consultoria Agro Horizonte;Consultoria Agro Horizonte ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007616;fornecedor_variacao;fornecedor;Pneus e Cia Centro-Oeste;Pneus e Cia Centro-Oeste ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007680;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007685;fornecedor_variacao;fornecedor;Laboratorio Solo Fertil;LABORATORIO SOLO FERTIL;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007763;fornecedor_variacao;fornecedor;Transportes Rodovia Sul Ltda;TRANSPORTES RODOVIA SUL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007770;fornecedor_variacao;fornecedor;Colheitas Sul MT Servicos;Colheitas Sul MT Servicos ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007780;fornecedor_variacao;fornecedor;Lubrificantes do Cerrado Ltda;LUBRIFICANTES DO CERRADO LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007897;fornecedor_variacao;fornecedor;Agenciamento de Mao de Obra Safra Ltda;AGENCIAMENTO DE MAO DE OBRA SAFRA LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007901;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;Mecanica Diesel Rondon LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007904;fornecedor_variacao;fornecedor;Folha de pagamento;FOLHA DE PAGAMENTO;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007906;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007922;fornecedor_variacao;fornecedor;Pneus e Cia Centro-Oeste;Pneus e Cia Centro-Oeste ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007955;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007977;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L007979;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008000;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;MECANICA DIESEL RONDON LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008019;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008031;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008036;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008050;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008055;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;CASA DO PRODUTOR RURAL LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008114;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AGROCAMPO INSUMOS LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008116;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008119;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008121;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008144;fornecedor_variacao;fornecedor;Lubrificantes do Cerrado Ltda;Lubrificantes do Cerrado Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008227;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;Mecanica Diesel Rondon LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008229;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008295;fornecedor_variacao;fornecedor;Telecom Centro-Oeste S.A.;TELECOM CENTRO-OESTE S.A.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008307;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;CERRADO SEMENTES LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008339;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008374;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008375;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008387;fornecedor_variacao;fornecedor;Mecanica Diesel Rondon Ltda;Mecanica Diesel Rondon Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008423;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;Cerrado Sementes Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008443;fornecedor_variacao;fornecedor;Cerrado Sementes Ltda;CERRADO SEMENTES LTDA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008525;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;DISTRIBUIDORA PLANALTO DE COMBUSTIVEIS;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008547;fornecedor_variacao;fornecedor;Lubrificantes do Cerrado Ltda;Lubrificantes do Cerrado Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008591;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural LTDA.;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008593;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008606;fornecedor_variacao;fornecedor;Restaurante e Alojamento Safra Ltda;Restaurante e Alojamento Safra Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008616;fornecedor_variacao;fornecedor;AgroCampo Insumos Ltda;AgroCampo Insumos Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008655;fornecedor_variacao;fornecedor;Lubrificantes do Cerrado Ltda;Lubrificantes do Cerrado Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008677;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto SA;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008720;fornecedor_variacao;fornecedor;Casa do Produtor Rural Ltda;Casa do Produtor Rural Ltda ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008752;fornecedor_variacao;fornecedor;Defensivos Planalto S.A.;Defensivos Planalto S.A. ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008793;fornecedor_variacao;fornecedor;Distribuidora Planalto de Combustiveis;Distribuidora Planalto de Combustiveis ;caixa/espacos/pontuacao
+lancamentos_realizados.csv;L008836;duplicidade_documento;(linha inteira);L000133;L008836;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L000139;duplicidade_exata;(linha inteira);L000139;L000139;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L000171;duplicidade_exata;(linha inteira);L000171;L000171;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L000184;duplicidade_exata;(linha inteira);L000184;L000184;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L000271;duplicidade_exata;(linha inteira);L000271;L000271;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008837;duplicidade_documento;(linha inteira);L000897;L008837;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L001131;duplicidade_exata;(linha inteira);L001131;L001131;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008838;duplicidade_documento;(linha inteira);L001233;L008838;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008839;duplicidade_documento;(linha inteira);L001351;L008839;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008840;duplicidade_documento;(linha inteira);L001430;L008840;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L001520;duplicidade_exata;(linha inteira);L001520;L001520;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L001659;duplicidade_exata;(linha inteira);L001659;L001659;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L001848;duplicidade_exata;(linha inteira);L001848;L001848;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008841;duplicidade_documento;(linha inteira);L001878;L008841;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L001914;duplicidade_exata;(linha inteira);L001914;L001914;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L001994;duplicidade_exata;(linha inteira);L001994;L001994;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008842;duplicidade_documento;(linha inteira);L002132;L008842;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L002591;duplicidade_exata;(linha inteira);L002591;L002591;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008843;duplicidade_documento;(linha inteira);L002712;L008843;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L002835;duplicidade_exata;(linha inteira);L002835;L002835;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008844;duplicidade_documento;(linha inteira);L003109;L008844;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L003184;duplicidade_exata;(linha inteira);L003184;L003184;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L003320;duplicidade_exata;(linha inteira);L003320;L003320;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008845;duplicidade_documento;(linha inteira);L003530;L008845;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008846;duplicidade_documento;(linha inteira);L003620;L008846;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L003776;duplicidade_exata;(linha inteira);L003776;L003776;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008847;duplicidade_documento;(linha inteira);L003868;L008847;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008848;duplicidade_documento;(linha inteira);L004083;L008848;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L004304;duplicidade_exata;(linha inteira);L004304;L004304;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L004549;duplicidade_exata;(linha inteira);L004549;L004549;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L004822;duplicidade_exata;(linha inteira);L004822;L004822;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008849;duplicidade_documento;(linha inteira);L004929;L008849;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008850;duplicidade_documento;(linha inteira);L005025;L008850;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L005244;duplicidade_exata;(linha inteira);L005244;L005244;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008851;duplicidade_documento;(linha inteira);L005393;L008851;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L005404;duplicidade_exata;(linha inteira);L005404;L005404;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008852;duplicidade_documento;(linha inteira);L005439;L008852;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L005871;duplicidade_exata;(linha inteira);L005871;L005871;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008853;duplicidade_documento;(linha inteira);L005909;L008853;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L006286;duplicidade_exata;(linha inteira);L006286;L006286;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L006460;duplicidade_exata;(linha inteira);L006460;L006460;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L006474;duplicidade_exata;(linha inteira);L006474;L006474;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L006511;duplicidade_exata;(linha inteira);L006511;L006511;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L006534;duplicidade_exata;(linha inteira);L006534;L006534;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L006753;duplicidade_exata;(linha inteira);L006753;L006753;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008854;duplicidade_documento;(linha inteira);L006927;L008854;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008855;duplicidade_documento;(linha inteira);L006946;L008855;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L007061;duplicidade_exata;(linha inteira);L007061;L007061;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008856;duplicidade_documento;(linha inteira);L007243;L008856;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008857;duplicidade_documento;(linha inteira);L007334;L008857;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L007491;duplicidade_exata;(linha inteira);L007491;L007491;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008858;duplicidade_documento;(linha inteira);L007620;L008858;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L007636;duplicidade_exata;(linha inteira);L007636;L007636;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L007677;duplicidade_exata;(linha inteira);L007677;L007677;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008859;duplicidade_documento;(linha inteira);L007764;L008859;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L007920;duplicidade_exata;(linha inteira);L007920;L007920;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008860;duplicidade_documento;(linha inteira);L008189;L008860;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008861;duplicidade_documento;(linha inteira);L008202;L008861;mesmo documento/data/conta/cc/valor com id novo
+lancamentos_realizados.csv;L008408;duplicidade_exata;(linha inteira);L008408;L008408;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008409;duplicidade_exata;(linha inteira);L008409;L008409;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008570;duplicidade_exata;(linha inteira);L008570;L008570;mesma linha repetida com o mesmo id
+lancamentos_realizados.csv;L008862;duplicidade_documento;(linha inteira);L008747;L008862;mesmo documento/data/conta/cc/valor com id novo
+apontamentos_operacionais.csv;A000236;data_em_texto;data;21/10/2024;21/10/24;
+apontamentos_operacionais.csv;A000240;data_em_texto;data;22/10/2024;2024-10-22;
+apontamentos_operacionais.csv;A000289;data_em_texto;data;10/11/2024;2024-11-10;
+apontamentos_operacionais.csv;A000663;data_em_texto;data;15/01/2025;2025-01-15;
+apontamentos_operacionais.csv;A000740;data_em_texto;data;24/01/2025;2025-01-24;
+apontamentos_operacionais.csv;A000881;data_em_texto;data;07/02/2025;2025-02-07;
+apontamentos_operacionais.csv;A000983;data_em_texto;data;15/02/2025;15/02/25;
+apontamentos_operacionais.csv;A001062;data_em_texto;data;26/02/2025;2025-02-26;
+apontamentos_operacionais.csv;A001102;data_em_texto;data;03/03/2025;2025-03-03;
+apontamentos_operacionais.csv;A001115;data_em_texto;data;05/03/2025;05/03/25;
+apontamentos_operacionais.csv;A001133;data_em_texto;data;08/03/2025;2025-03-08;
+apontamentos_operacionais.csv;A001168;data_em_texto;data;13/03/2025;13/03/25;
+apontamentos_operacionais.csv;A001186;data_em_texto;data;15/03/2025;2025-03-15;
+apontamentos_operacionais.csv;A001314;data_em_texto;data;07/04/2025;07/04/25;
+apontamentos_operacionais.csv;A001342;data_em_texto;data;13/04/2025;13/04/25;
+apontamentos_operacionais.csv;A001374;data_em_texto;data;19/04/2025;2025-04-19;
+apontamentos_operacionais.csv;A001442;data_em_texto;data;08/05/2025;2025-05-08;
+apontamentos_operacionais.csv;A001606;data_em_texto;data;17/09/2025;2025-09-17;
+apontamentos_operacionais.csv;A001614;data_em_texto;data;18/09/2025;18/09/25;
+apontamentos_operacionais.csv;A001930;data_em_texto;data;19/12/2025;2025-12-19;
+apontamentos_operacionais.csv;A002066;data_em_texto;data;28/12/2025;2025-12-28;
+apontamentos_operacionais.csv;A002227;data_em_texto;data;28/01/2026;28/01/26;
+apontamentos_operacionais.csv;A002249;data_em_texto;data;30/01/2026;2026-01-30;
+apontamentos_operacionais.csv;A002271;data_em_texto;data;01/02/2026;2026-02-01;
+apontamentos_operacionais.csv;A002286;data_em_texto;data;03/02/2026;2026-02-03;
+apontamentos_operacionais.csv;A002387;data_em_texto;data;15/02/2026;2026-02-15;
+apontamentos_operacionais.csv;A002475;data_em_texto;data;22/02/2026;22/02/26;
+apontamentos_operacionais.csv;A002517;data_em_texto;data;25/02/2026;25/02/26;
+apontamentos_operacionais.csv;A002591;data_em_texto;data;07/03/2026;2026-03-07;
+apontamentos_operacionais.csv;A002596;data_em_texto;data;07/03/2026;2026-03-07;
+apontamentos_operacionais.csv;A002887;data_em_texto;data;24/04/2026;24/04/26;
+apontamentos_operacionais.csv;A003077;data_em_texto;data;12/09/2026;12/09/26;
+apontamentos_operacionais.csv;A003248;data_em_texto;data;16/10/2026;2026-10-16;
+apontamentos_operacionais.csv;A003319;data_em_texto;data;08/11/2026;2026-11-08;
+apontamentos_operacionais.csv;A000099;talhao_sem_cadastro;cod_talhao;FZ01-T10;FZ01-T10 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A000114;talhao_sem_cadastro;cod_talhao;FZ02-T01;FZ02-T01 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A000390;talhao_sem_cadastro;cod_talhao;FZ02-T09;fz02-t09;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A000545;talhao_sem_cadastro;cod_talhao;FZ01-T01;FZ01T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A000745;talhao_sem_cadastro;cod_talhao;FZ02-T08;FZ02T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A000811;talhao_sem_cadastro;cod_talhao;FZ01-T06;FZ01-T06 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001324;talhao_sem_cadastro;cod_talhao;FZ01-T11;FZ01T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001417;talhao_sem_cadastro;cod_talhao;FZ02-T11;FZ02T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001451;talhao_sem_cadastro;cod_talhao;FZ02-T06;FZ02T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001491;talhao_sem_cadastro;cod_talhao;FZ02-T11;FZ02-T11 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001596;talhao_sem_cadastro;cod_talhao;FZ02-T13;FZ02-T13 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001710;talhao_sem_cadastro;cod_talhao;FZ02-T08;FZ02-T08 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001723;talhao_sem_cadastro;cod_talhao;FZ01-T02;FZ01-T02 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001742;talhao_sem_cadastro;cod_talhao;FZ01-T11;FZ01T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001855;talhao_sem_cadastro;cod_talhao;FZ02-T04;fz02-t04;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A001936;talhao_sem_cadastro;cod_talhao;FZ02-T01;FZ02-T01 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002015;talhao_sem_cadastro;cod_talhao;FZ02-T08;FZ02T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002301;talhao_sem_cadastro;cod_talhao;FZ01-T13;FZ01T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002386;talhao_sem_cadastro;cod_talhao;FZ01-T06;FZ01-T06 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002568;talhao_sem_cadastro;cod_talhao;FZ02-T14;fz02-t14;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002638;talhao_sem_cadastro;cod_talhao;FZ01-T05;fz01-t05;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002888;talhao_sem_cadastro;cod_talhao;FZ02-T05;FZ02-T05 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002935;talhao_sem_cadastro;cod_talhao;FZ01-T10;FZ01-T10 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A002975;talhao_sem_cadastro;cod_talhao;FZ03-T04;fz03-t04;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A003016;talhao_sem_cadastro;cod_talhao;FZ01-T11;FZ01T99;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A003313;talhao_sem_cadastro;cod_talhao;FZ01-T16;FZ01-T16 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A003383;talhao_sem_cadastro;cod_talhao;FZ03-T06;FZ03-T06 ;codigo nao existe em cadastro_talhoes.csv
+apontamentos_operacionais.csv;A000910;area_acima_do_talhao;area_trabalhada_ha;149,0;1490,0;virgula deslocada (x10)
+apontamentos_operacionais.csv;A001273;area_acima_do_talhao;area_trabalhada_ha;120,1;1201,0;virgula deslocada (x10)
+apontamentos_operacionais.csv;A001458;area_acima_do_talhao;area_trabalhada_ha;89,7;897,0;virgula deslocada (x10)
+apontamentos_operacionais.csv;A001861;area_acima_do_talhao;area_trabalhada_ha;237,8;2378,0;virgula deslocada (x10)
+apontamentos_operacionais.csv;A002558;area_acima_do_talhao;area_trabalhada_ha;122,2;1222,0;virgula deslocada (x10)
+apontamentos_operacionais.csv;A002611;area_acima_do_talhao;area_trabalhada_ha;192,6;1926,0;virgula deslocada (x10)
+apontamentos_operacionais.csv;A002715;area_acima_do_talhao;area_trabalhada_ha;177,6;1776,0;virgula deslocada (x10)

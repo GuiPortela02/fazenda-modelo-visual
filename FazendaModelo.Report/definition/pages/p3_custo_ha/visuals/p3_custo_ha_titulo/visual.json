@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p3_custo_ha_titulo",
+  "position": {
+    "x": 24,
+    "y": 10,
+    "z": 1000,
+    "height": 64,
+    "width": 960,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Quanto custa cada hectare, por cultura, fazenda e talhão?",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Black",
+                      "fontSize": "20pt",
+                      "color": "#143D2B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "R$/ha com rateio de frota e administração pela área. Safra inteira. Em 2026/27 a área do milho ainda é planejada.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#4B5C53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

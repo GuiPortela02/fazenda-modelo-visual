@@ -1,0 +1,92 @@
+/// Produção por talhão e safra: área, produtividade orçada e realizada e sacas colhidas. Grão de safra: a data de ligação com o calendário é 01/09 de cada safra.
+table fProducao
+	lineageTag: a29064d5-820a-5536-aedc-c07125b630a0
+
+	column safra
+		dataType: string
+		isHidden
+		lineageTag: f6456dca-48f9-5eb2-b71a-049f062c1dc9
+		summarizeBy: none
+		sourceColumn: safra
+
+	column cod_cultura
+		dataType: string
+		isHidden
+		lineageTag: 4fb21385-7444-5da2-be95-0fc27eed9445
+		summarizeBy: none
+		sourceColumn: cod_cultura
+
+	column cod_talhao
+		dataType: string
+		isHidden
+		lineageTag: cb5923d4-c351-5713-ad68-8d2955e93504
+		summarizeBy: none
+		sourceColumn: cod_talhao
+
+	/// Área plantada do talhão na safra, em hectares.
+	column area_ha
+		dataType: double
+		formatString: #,0.0 "ha"
+		lineageTag: fe807a67-715d-57dd-8419-ad93ded00264
+		summarizeBy: sum
+		sourceColumn: area_ha
+
+	/// Produtividade orçada, em sacas por hectare.
+	column produtividade_orcada_sc_ha
+		dataType: double
+		formatString: #,0.0 "sc/ha"
+		lineageTag: ba8140a5-af54-502d-9edb-5057863d4c16
+		summarizeBy: none
+		sourceColumn: produtividade_orcada_sc_ha
+
+	/// Produtividade realizada, em sacas por hectare.
+	column produtividade_realizada_sc_ha
+		dataType: double
+		formatString: #,0.0 "sc/ha"
+		lineageTag: 8584cda8-dc4e-52d5-bb9e-972b0103789f
+		summarizeBy: none
+		sourceColumn: produtividade_realizada_sc_ha
+
+	/// Produção realizada, em sacas.
+	column producao_realizada_sc
+		dataType: double
+		formatString: #,0 "sc"
+		lineageTag: 76317d01-2c43-5a1e-991a-3b7a40c75580
+		summarizeBy: sum
+		sourceColumn: producao_realizada_sc
+
+	/// Situação da safra no talhão: Realizada ou Em andamento (estimativa = orçamento).
+	column status
+		dataType: string
+		lineageTag: 2d0bc32b-c6ea-5299-8ccc-291c0ef02782
+		summarizeBy: none
+		sourceColumn: status
+
+	column data_safra
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: def77c91-65af-4f24-894d-c682a8237de2
+		summarizeBy: none
+		sourceColumn: data_safra
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fProducao = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+					// Produção: produtividade orçada x realizada por talhão e safra (base do custo por saca).
+					// data_safra = 1º dia da safra (01/09): é a "data" que liga a produção ao calendário no grão de safra.
+					Fonte = stg_Producao,
+					Resultado = Table.TransformColumns(Fonte, {{"area_ha", fnTextoParaNumero, type nullable number}, {"produtividade_orcada_sc_ha", fnTextoParaNumero, type nullable number},
+						{"produtividade_realizada_sc_ha", fnTextoParaNumero, type nullable number}, {"producao_realizada_sc", fnTextoParaNumero, type nullable number}}),
+					ComDataSafra = Table.AddColumn(Resultado, "data_safra", each #date(Number.FromText(Text.Start([safra], 4)), 9, 1), type date),
+					ColunasOrdenadas = Table.SelectColumns(ComDataSafra, {"safra", "data_safra", "cod_cultura", "cod_talhao", "area_ha", "produtividade_orcada_sc_ha", "produtividade_realizada_sc_ha", "producao_realizada_sc", "status"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"safra", type text}, {"data_safra", type date}, {"cod_cultura", type text}, {"cod_talhao", type text}, {"area_ha", type number}, {"produtividade_orcada_sc_ha", type number}, {"produtividade_realizada_sc_ha", type number}, {"producao_realizada_sc", type number}, {"status", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

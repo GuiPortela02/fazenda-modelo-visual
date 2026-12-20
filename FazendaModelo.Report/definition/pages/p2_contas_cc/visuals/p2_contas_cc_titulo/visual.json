@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p2_contas_cc_titulo",
+  "position": {
+    "x": 24,
+    "y": 10,
+    "z": 1000,
+    "height": 64,
+    "width": 960,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Quais contas e centros de custo explicam o desvio?",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Black",
+                      "fontSize": "20pt",
+                      "color": "#143D2B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Abra os grupos de contas (+) para ver subgrupo e conta. Meses fechados. Vermelho: acima do orçado.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#4B5C53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,115 @@
+safra;cod_cultura;cod_item;descricao;categoria;unidade;quantidade_por_ha;preco_unitario
+2024/25;SOJ;INS013;Calcario dolomitico;Corretivos;t;0,600;145,00
+2024/25;SOJ;INS020;Herbicida glifosato;Defensivos;l;5,500;24,00
+2024/25;SOJ;INS022;Herbicida de manejo (2,4-D);Defensivos;l;0,800;28,00
+2024/25;SOJ;INS050;Adjuvante / oleo mineral;Defensivos;l;3,800;14,00
+2024/25;SOJ;INS001;Semente de soja;Sementes;kg;60,000;6,80
+2024/25;SOJ;INS003;Tratamento de sementes e inoculante - soja;Sementes;dose;1,000;82,00
+2024/25;SOJ;INS010;Fosfatado MAP;Fertilizantes;kg;330,000;3,85
+2024/25;SOJ;INS011;Cloreto de potassio (KCl);Fertilizantes;kg;150,000;2,95
+2024/25;SOJ;INS021;Herbicida pos-emergente (soja);Defensivos;l;0,350;62,00
+2024/25;SOJ;INS014;Micronutrientes e foliar;Fertilizantes;l;2,000;38,00
+2024/25;SOJ;INS030;Fungicida carboxamida + triazol;Defensivos;l;1,450;285,00
+2024/25;SOJ;INS031;Fungicida multissitio;Defensivos;l;3,600;58,00
+2024/25;SOJ;INS040;Inseticida / acaricida;Defensivos;l;0,800;190,00
+2024/25;SOJ;INS041;Inseticida biologico;Defensivos;l;0,600;75,00
+2024/25;SOJ;DIESEL;Diesel S10 (media ANP MT jun-ago, com desconto);Combustivel;l;48,700;5,84
+2024/25;SOJ;PRODUTIVIDADE;Produtividade orcada;Producao;sc/ha;62,000;0,00
+2024/25;SOJ;SRV-AEREA;Aplicacao aerea;Servico;ha;1,000;42,00
+2024/25;SOJ;SRV-COLHEITA-TERC;Colheita terceirizada;Servico;ha;1,000;260,00
+2024/25;SOJ;SRV-FRETE;Frete;Servico;sc;1,000;3,40
+2024/25;SOJ;SRV-SECAGEM;Secagem e armazenagem;Servico;sc;1,000;0,90
+2024/25;MIL;INS002;Semente de milho hibrido (saco 60 mil sementes);Sementes;saco;1,000;510,00
+2024/25;MIL;INS004;Tratamento de sementes - milho;Sementes;dose;1,000;58,00
+2024/25;MIL;INS010;Fosfatado MAP;Fertilizantes;kg;140,000;3,85
+2024/25;MIL;INS011;Cloreto de potassio (KCl);Fertilizantes;kg;80,000;2,95
+2024/25;MIL;INS023;Herbicida atrazina (milho);Defensivos;l;3,000;26,00
+2024/25;MIL;INS022;Herbicida de manejo (2,4-D);Defensivos;l;0,500;28,00
+2024/25;MIL;INS050;Adjuvante / oleo mineral;Defensivos;l;2,500;14,00
+2024/25;MIL;INS040;Inseticida / acaricida;Defensivos;l;0,600;190,00
+2024/25;MIL;INS012;Ureia;Fertilizantes;kg;200,000;3,35
+2024/25;MIL;INS041;Inseticida biologico;Defensivos;l;0,500;75,00
+2024/25;MIL;INS030;Fungicida carboxamida + triazol;Defensivos;l;0,800;285,00
+2024/25;MIL;INS031;Fungicida multissitio;Defensivos;l;2,000;58,00
+2024/25;MIL;DIESEL;Diesel S10 (media ANP MT jun-ago, com desconto);Combustivel;l;40,700;5,84
+2024/25;MIL;PRODUTIVIDADE;Produtividade orcada;Producao;sc/ha;110,000;0,00
+2024/25;MIL;SRV-AEREA;Aplicacao aerea;Servico;ha;1,000;42,00
+2024/25;MIL;SRV-COLHEITA-TERC;Colheita terceirizada;Servico;ha;1,000;230,00
+2024/25;MIL;SRV-FRETE;Frete;Servico;sc;1,000;3,60
+2024/25;MIL;SRV-SECAGEM;Secagem e armazenagem;Servico;sc;1,000;1,60
+2025/26;SOJ;INS013;Calcario dolomitico;Corretivos;t;0,600;152,25
+2025/26;SOJ;INS020;Herbicida glifosato;Defensivos;l;5,500;24,48
+2025/26;SOJ;INS022;Herbicida de manejo (2,4-D);Defensivos;l;0,800;28,56
+2025/26;SOJ;INS050;Adjuvante / oleo mineral;Defensivos;l;3,800;14,28
+2025/26;SOJ;INS001;Semente de soja;Sementes;kg;60,000;7,14
+2025/26;SOJ;INS003;Tratamento de sementes e inoculante - soja;Sementes;dose;1,000;86,10
+2025/26;SOJ;INS010;Fosfatado MAP;Fertilizantes;kg;330,000;4,00
+2025/26;SOJ;INS011;Cloreto de potassio (KCl);Fertilizantes;kg;150,000;3,07
+2025/26;SOJ;INS021;Herbicida pos-emergente (soja);Defensivos;l;0,350;63,24
+2025/26;SOJ;INS014;Micronutrientes e foliar;Fertilizantes;l;2,000;39,52
+2025/26;SOJ;INS030;Fungicida carboxamida + triazol;Defensivos;l;1,450;290,70
+2025/26;SOJ;INS031;Fungicida multissitio;Defensivos;l;3,600;59,16
+2025/26;SOJ;INS040;Inseticida / acaricida;Defensivos;l;0,800;193,80
+2025/26;SOJ;INS041;Inseticida biologico;Defensivos;l;0,600;76,50
+2025/26;SOJ;DIESEL;Diesel S10 (media ANP MT jun-ago, com desconto);Combustivel;l;48,700;5,89
+2025/26;SOJ;PRODUTIVIDADE;Produtividade orcada;Producao;sc/ha;62,000;0,00
+2025/26;SOJ;SRV-AEREA;Aplicacao aerea;Servico;ha;1,000;44,52
+2025/26;SOJ;SRV-COLHEITA-TERC;Colheita terceirizada;Servico;ha;1,000;275,60
+2025/26;SOJ;SRV-FRETE;Frete;Servico;sc;1,000;3,60
+2025/26;SOJ;SRV-SECAGEM;Secagem e armazenagem;Servico;sc;1,000;0,95
+2025/26;MIL;INS002;Semente de milho hibrido (saco 60 mil sementes);Sementes;saco;1,000;535,50
+2025/26;MIL;INS004;Tratamento de sementes - milho;Sementes;dose;1,000;60,90
+2025/26;MIL;INS010;Fosfatado MAP;Fertilizantes;kg;140,000;4,00
+2025/26;MIL;INS011;Cloreto de potassio (KCl);Fertilizantes;kg;80,000;3,07
+2025/26;MIL;INS023;Herbicida atrazina (milho);Defensivos;l;3,000;26,52
+2025/26;MIL;INS022;Herbicida de manejo (2,4-D);Defensivos;l;0,500;28,56
+2025/26;MIL;INS050;Adjuvante / oleo mineral;Defensivos;l;2,500;14,28
+2025/26;MIL;INS040;Inseticida / acaricida;Defensivos;l;0,600;193,80
+2025/26;MIL;INS012;Ureia;Fertilizantes;kg;200,000;3,48
+2025/26;MIL;INS041;Inseticida biologico;Defensivos;l;0,500;76,50
+2025/26;MIL;INS030;Fungicida carboxamida + triazol;Defensivos;l;0,800;290,70
+2025/26;MIL;INS031;Fungicida multissitio;Defensivos;l;2,000;59,16
+2025/26;MIL;DIESEL;Diesel S10 (media ANP MT jun-ago, com desconto);Combustivel;l;40,700;5,89
+2025/26;MIL;PRODUTIVIDADE;Produtividade orcada;Producao;sc/ha;110,000;0,00
+2025/26;MIL;SRV-AEREA;Aplicacao aerea;Servico;ha;1,000;44,52
+2025/26;MIL;SRV-COLHEITA-TERC;Colheita terceirizada;Servico;ha;1,000;243,80
+2025/26;MIL;SRV-FRETE;Frete;Servico;sc;1,000;3,82
+2025/26;MIL;SRV-SECAGEM;Secagem e armazenagem;Servico;sc;1,000;1,70
+2026/27;SOJ;INS013;Calcario dolomitico;Corretivos;t;0,600;158,05
+2026/27;SOJ;INS020;Herbicida glifosato;Defensivos;l;5,500;24,24
+2026/27;SOJ;INS022;Herbicida de manejo (2,4-D);Defensivos;l;0,800;28,28
+2026/27;SOJ;INS050;Adjuvante / oleo mineral;Defensivos;l;3,800;14,14
+2026/27;SOJ;INS001;Semente de soja;Sementes;kg;60,000;7,34
+2026/27;SOJ;INS003;Tratamento de sementes e inoculante - soja;Sementes;dose;1,000;88,56
+2026/27;SOJ;INS010;Fosfatado MAP;Fertilizantes;kg;330,000;3,73
+2026/27;SOJ;INS011;Cloreto de potassio (KCl);Fertilizantes;kg;150,000;2,86
+2026/27;SOJ;INS021;Herbicida pos-emergente (soja);Defensivos;l;0,350;62,62
+2026/27;SOJ;INS014;Micronutrientes e foliar;Fertilizantes;l;2,000;36,86
+2026/27;SOJ;INS030;Fungicida carboxamida + triazol;Defensivos;l;1,450;287,85
+2026/27;SOJ;INS031;Fungicida multissitio;Defensivos;l;3,600;58,58
+2026/27;SOJ;INS040;Inseticida / acaricida;Defensivos;l;0,800;191,90
+2026/27;SOJ;INS041;Inseticida biologico;Defensivos;l;0,600;75,75
+2026/27;SOJ;DIESEL;Diesel S10 (media ANP MT jun-ago, com desconto);Combustivel;l;48,700;6,70
+2026/27;SOJ;PRODUTIVIDADE;Produtividade orcada;Producao;sc/ha;63,000;0,00
+2026/27;SOJ;SRV-AEREA;Aplicacao aerea;Servico;ha;1,000;46,20
+2026/27;SOJ;SRV-COLHEITA-TERC;Colheita terceirizada;Servico;ha;1,000;286,00
+2026/27;SOJ;SRV-FRETE;Frete;Servico;sc;1,000;3,74
+2026/27;SOJ;SRV-SECAGEM;Secagem e armazenagem;Servico;sc;1,000;0,99
+2026/27;MIL;INS002;Semente de milho hibrido (saco 60 mil sementes);Sementes;saco;1,000;550,80
+2026/27;MIL;INS004;Tratamento de sementes - milho;Sementes;dose;1,000;62,64
+2026/27;MIL;INS010;Fosfatado MAP;Fertilizantes;kg;140,000;3,73
+2026/27;MIL;INS011;Cloreto de potassio (KCl);Fertilizantes;kg;80,000;2,86
+2026/27;MIL;INS023;Herbicida atrazina (milho);Defensivos;l;3,000;26,26
+2026/27;MIL;INS022;Herbicida de manejo (2,4-D);Defensivos;l;0,500;28,28
+2026/27;MIL;INS050;Adjuvante / oleo mineral;Defensivos;l;2,500;14,14
+2026/27;MIL;INS040;Inseticida / acaricida;Defensivos;l;0,600;191,90
+2026/27;MIL;INS012;Ureia;Fertilizantes;kg;200,000;3,25
+2026/27;MIL;INS041;Inseticida biologico;Defensivos;l;0,500;75,75
+2026/27;MIL;INS030;Fungicida carboxamida + triazol;Defensivos;l;0,800;287,85
+2026/27;MIL;INS031;Fungicida multissitio;Defensivos;l;2,000;58,58
+2026/27;MIL;DIESEL;Diesel S10 (media ANP MT jun-ago, com desconto);Combustivel;l;40,700;6,70
+2026/27;MIL;PRODUTIVIDADE;Produtividade orcada;Producao;sc/ha;112,000;0,00
+2026/27;MIL;SRV-AEREA;Aplicacao aerea;Servico;ha;1,000;46,20
+2026/27;MIL;SRV-COLHEITA-TERC;Colheita terceirizada;Servico;ha;1,000;253,00
+2026/27;MIL;SRV-FRETE;Frete;Servico;sc;1,000;3,96
+2026/27;MIL;SRV-SECAGEM;Secagem e armazenagem;Servico;sc;1,000;1,76

@@ -1,0 +1,49 @@
+/// Culturas (soja e milho 2ª safra) e os membros NA (custo que não pertence a uma cultura, como frota e administração) e SEM CADASTRO.
+table dCultura
+	lineageTag: 1d01620a-73d1-5ab3-95bb-50c02a953d57
+
+	/// Código da cultura (SOJ, MIL), NA ou SEM CADASTRO.
+	column cod_cultura
+		dataType: string
+		lineageTag: e91e7d8d-9d9b-5570-9a97-1cc09a6380ee
+		summarizeBy: none
+		sourceColumn: cod_cultura
+
+	/// Nome da cultura.
+	column descricao
+		dataType: string
+		lineageTag: cd26e92b-72fd-5188-8c3e-be69c0864d8f
+		summarizeBy: none
+		sourceColumn: descricao
+
+	/// Ciclo: 1ª safra (soja) ou 2ª safra (milho).
+	column ciclo
+		dataType: string
+		lineageTag: 2e750cfb-b594-57c0-a7be-39a702af39b8
+		summarizeBy: none
+		sourceColumn: ciclo
+
+	/// Unidade em que a produção é medida (saca de 60 kg).
+	column unidade_producao
+		dataType: string
+		lineageTag: 999d3cb4-631c-50a7-8df7-4fa12300601a
+		summarizeBy: none
+		sourceColumn: unidade_producao
+
+	partition dCultura = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+					// Cadastro de culturas (soja e milho 2ª safra) + dois membros extras:
+					// "NA" (custos que não pertencem a uma cultura, como frota e administração) e "SEM CADASTRO".
+					Culturas = Table.SelectColumns(stg_Culturas, {"cod_cultura", "descricao", "ciclo", "unidade_producao"}),
+					ComEspeciais = Table.InsertRows(Culturas, Table.RowCount(Culturas), {
+						[cod_cultura = "NA", descricao = "Não se aplica", ciclo = "Não se aplica", unidade_producao = null],
+						[cod_cultura = "SEM CADASTRO", descricao = "SEM CADASTRO", ciclo = "SEM CADASTRO", unidade_producao = null]}),
+					TiposDefinidos = Table.TransformColumnTypes(ComEspeciais, {{"cod_cultura", type text}, {"descricao", type text}, {"ciclo", type text}, {"unidade_producao", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+

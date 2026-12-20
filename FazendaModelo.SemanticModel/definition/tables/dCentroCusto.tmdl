@@ -1,0 +1,67 @@
+/// Centros de custo com fazenda e cultura (por código), mais a linha SEM CADASTRO que recebe lançamentos de centro inexistente, para o valor não sumir.
+table dCentroCusto
+	lineageTag: e9b8f490-fe40-5ed5-9fca-3187202e2b64
+
+	/// Código do centro de custo.
+	column cod_cc
+		dataType: string
+		lineageTag: e1adfcdd-d8cc-597b-8954-ada76270005d
+		summarizeBy: none
+		sourceColumn: cod_cc
+
+	/// Descrição do centro de custo.
+	column descricao
+		dataType: string
+		lineageTag: 4241062f-378b-5818-8305-7192e7e1a57b
+		summarizeBy: none
+		sourceColumn: descricao
+
+	/// Fazenda do centro (liga com dFazenda). CORP = corporativo.
+	column cod_fazenda
+		dataType: string
+		lineageTag: 8f3133d4-51e4-56f8-bdad-cb9bc5102f00
+		summarizeBy: none
+		sourceColumn: cod_fazenda
+
+	/// Cultura do centro (liga com dCultura). NA = não se aplica.
+	column cod_cultura
+		dataType: string
+		lineageTag: a26114c0-150e-557c-aa57-3bf0506f002d
+		summarizeBy: none
+		sourceColumn: cod_cultura
+
+	/// Tipo do centro de custo: Produtivo, Indireto (frota) ou Administrativo.
+	column tipo_cc
+		dataType: string
+		lineageTag: 27c8f495-20e5-52f1-917b-a121950701b5
+		summarizeBy: none
+		sourceColumn: tipo_cc
+
+	/// Critério usado para ratear o custo, quando existir.
+	column criterio_rateio
+		dataType: string
+		lineageTag: 45672706-7286-561e-afaa-55a3d2220cac
+		summarizeBy: none
+		sourceColumn: criterio_rateio
+
+	partition dCentroCusto = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+					// Centros de custo. A fazenda e a cultura por extenso vêm das dimensões dFazenda e dCultura (relacionamentos).
+					// Centro sem fazenda (administração central) usa "CORP"; centro sem cultura (frota, administração) usa "NA" (não se aplica).
+					// Linha extra "SEM CADASTRO" recebe os lançamentos cujo centro de custo não existe no cadastro
+					// (assim eles aparecem no relatório em vez de sumir).
+					Cc = stg_CentrosCusto,
+					CodigoFazenda = Table.TransformColumns(Cc, {{"cod_fazenda", each if Text.Trim(_ ?? "") = "" then "CORP" else Text.Trim(_), type text}}),
+					CodigoCultura = Table.TransformColumns(CodigoFazenda, {{"cod_cultura", each if Text.Trim(_ ?? "") = "" then "NA" else Text.Trim(_), type text}}),
+					ComSemCad = Table.InsertRows(CodigoCultura, Table.RowCount(CodigoCultura), {[cod_cc = "SEM CADASTRO", descricao = "SEM CADASTRO", cod_fazenda = "SEM CADASTRO", cod_cultura = "SEM CADASTRO", tipo_cc = "SEM CADASTRO", criterio_rateio = null]}),
+					Resultado = Table.Sort(ComSemCad, {{"cod_cc", Order.Ascending}}),
+					ColunasOrdenadas = Table.SelectColumns(Resultado, {"cod_cc", "descricao", "cod_fazenda", "cod_cultura", "tipo_cc", "criterio_rateio"}),
+					TiposDefinidos = Table.TransformColumnTypes(ColunasOrdenadas, {{"cod_cc", type text}, {"descricao", type text}, {"cod_fazenda", type text}, {"cod_cultura", type text}, {"tipo_cc", type text}, {"criterio_rateio", type text}})
+				in
+					TiposDefinidos
+
+	annotation PBI_ResultType = Table
+
